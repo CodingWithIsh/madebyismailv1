@@ -12,7 +12,7 @@ export default {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
         headline: ['DM Serif Display', 'serif'],
-        code: ['monospace', 'monospace'], 
+        code: ['monospace', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -67,52 +67,74 @@ export default {
         },
       },
       borderRadius: {
-        lg: 'var(--radius)', /* Will become 0.1rem */
-        md: 'calc(var(--radius))', /* Simplified, effectively 0.1rem */
-        sm: 'calc(var(--radius))', /* Simplified, effectively 0.1rem */
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius))',
+        sm: 'calc(var(--radius))',
       },
       keyframes: {
         'accordion-down': {
-          from: {
-            height: '0',
-          },
-          to: {
-            height: 'var(--radix-accordion-content-height)',
-          },
+          from: {height: '0'},
+          to: {height: 'var(--radix-accordion-content-height)'},
         },
         'accordion-up': {
-          from: {
-            height: 'var(--radix-accordion-content-height)',
-          },
-          to: {
-            height: '0',
-          },
+          from: {height: 'var(--radix-accordion-content-height)'},
+          to: {height: '0'},
         },
-        float: {
-            '0%': {
-                transform: 'translateY(0px) rotate(0deg)',
-                opacity: '0.1'
-            },
-            '25%': {
-                opacity: '1'
-            },
-            '50%': {
-                transform: 'translateY(-30px) rotate(45deg)',
-                opacity: '1'
-            },
-            '75%': {
-                opacity: '1'
-            },
-            '100%': {
-                transform: 'translateY(0px) rotate(0deg)',
-                opacity: '0.1'
-            },
-        }
+        'fade-frames': {
+          '0%': { opacity: '1' },
+          '50%': { opacity: '0.7' },
+          '100%': { opacity: '1' },
+        },
+        'scale-frames': {
+          '0%': { transform: 'scale3d(0.4, 0.4, 1)' },
+          '50%': { transform: 'scale3d(2.2, 2.2, 1)' },
+          '100%': { transform: 'scale3d(0.4, 0.4, 1)' },
+        },
+        'move-frames-1': { from: { transform: 'translate3d(69vw, 108vh, 0)' }, to: { transform: 'translate3d(54vw, -110vh, 0)' } },
+        'move-frames-2': { from: { transform: 'translate3d(82vw, 102vh, 0)' }, to: { transform: 'translate3d(6vw, -111vh, 0)' } },
+        'move-frames-3': { from: { transform: 'translate3d(20vw, 108vh, 0)' }, to: { transform: 'translate3d(74vw, -133vh, 0)' } },
+        'move-frames-4': { from: { transform: 'translate3d(62vw, 103vh, 0)' }, to: { transform: 'translate3d(3vw, -130vh, 0)' } },
+        'move-frames-5': { from: { transform: 'translate3d(74vw, 110vh, 0)' }, to: { transform: 'translate3d(46vw, -127vh, 0)' } },
+        'move-frames-6': { from: { transform: 'translate3d(25vw, 110vh, 0)' }, to: { transform: 'translate3d(27vw, -120vh, 0)' } },
+        'move-frames-7': { from: { transform: 'translate3d(54vw, 104vh, 0)' }, to: { transform: 'translate3d(46vw, -105vh, 0)' } },
+        'move-frames-8': { from: { transform: 'translate3d(29vw, 106vh, 0)' }, to: { transform: 'translate3d(84vw, -116vh, 0)' } },
+        'move-frames-9': { from: { transform: 'translate3d(36vw, 109vh, 0)' }, to: { transform: 'translate3d(100vw, -115vh, 0)' } },
+        'move-frames-10': { from: { transform: 'translate3d(8vw, 102vh, 0)' }, to: { transform: 'translate3d(32vw, -120vh, 0)' } },
+        'move-frames-11': { from: { transform: 'translate3d(45vw, 109vh, 0)' }, to: { transform: 'translate3d(51vw, -116vh, 0)' } },
+        'move-frames-12': { from: { transform: 'translate3d(69vw, 101vh, 0)' }, to: { transform: 'translate3d(21vw, -123vh, 0)' } },
+        'move-frames-13': { from: { transform: 'translate3d(18vw, 110vh, 0)' }, to: { transform: 'translate3d(17vw, -138vh, 0)' } },
+        'move-frames-14': { from: { transform: 'translate3d(22vw, 103vh, 0)' }, to: { transform: 'translate3d(30vw, -105vh, 0)' } },
+        'move-frames-15': { from: { transform: 'translate3d(39vw, 103vh, 0)' }, to: { transform: 'translate3d(69vw, -113vh, 0)' } },
+        'move-frames-16': { from: { transform: 'translate3d(43vw, 109vh, 0)' }, to: { transform: 'translate3d(91vw, -118vh, 0)' } },
+        'move-frames-17': { from: { transform: 'translate3d(99vw, 101vh, 0)' }, to: { transform: 'translate3d(29vw, -122vh, 0)' } },
+        'move-frames-18': { from: { transform: 'translate3d(84vw, 107vh, 0)' }, to: { transform: 'translate3d(32vw, -131vh, 0)' } },
+        'move-frames-19': { from: { transform: 'translate3d(74vw, 107vh, 0)' }, to: { transform: 'translate3d(83vw, -122vh, 0)' } },
+        'move-frames-20': { from: { transform: 'translate3d(48vw, 109vh, 0)' }, to: { transform: 'translate3d(71vw, -129vh, 0)' } },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'float': 'float 15s infinite linear',
+        'particle-fade-scale': 'fade-frames 200ms infinite, scale-frames 2s infinite',
+        'move-particle-1': 'move-frames-1 31683ms 30357ms linear infinite',
+        'move-particle-2': 'move-frames-2 33721ms 29132ms linear infinite',
+        'move-particle-3': 'move-frames-3 33553ms 36051ms linear infinite',
+        'move-particle-4': 'move-frames-4 36140ms 29358ms linear infinite',
+        'move-particle-5': 'move-frames-5 35435ms 27491ms linear infinite',
+        'move-particle-6': 'move-frames-6 34208ms 35814ms linear infinite',
+        'move-particle-7': 'move-frames-7 32817ms 14875ms linear infinite',
+        'move-particle-8': 'move-frames-8 29266ms 24527ms linear infinite',
+        'move-particle-9': 'move-frames-9 29214ms 27473ms linear infinite',
+        'move-particle-10': 'move-frames-10 28321ms 16060ms linear infinite',
+        'move-particle-11': 'move-frames-11 34868ms 30597ms linear infinite',
+        'move-particle-12': 'move-frames-12 33192ms 4616ms linear infinite',
+        'move-particle-13': 'move-frames-13 30504ms 16997ms linear infinite',
+        'move-particle-14': 'move-frames-14 30556ms 25896ms linear infinite',
+        'move-particle-15': 'move-frames-15 36634ms 8911ms linear infinite',
+        'move-particle-16': 'move-frames-16 33138ms 30503ms linear infinite',
+        'move-particle-17': 'move-frames-17 28244ms 16104ms linear infinite',
+        'move-particle-18': 'move-frames-18 35982ms 30635ms linear infinite',
+        'move-particle-19': 'move-frames-19 30308ms 24575ms linear infinite',
+        'move-particle-20': 'move-frames-20 35319ms 35667ms linear infinite',
       },
     },
   },

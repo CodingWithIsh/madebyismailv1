@@ -63,28 +63,50 @@
   }
 }
 
-/* Background Animation Styles */
-.area {
+/* New Particle Animation Styles */
+.particle-animation-container {
   width: 100%;
-  height: 100%; /* Changed from 100vh to 100% to cover full body scroll height */
-  position: absolute; /* Changed from fixed to absolute */
+  height: 100vh; /* Full viewport height */
+  overflow: hidden;
+  position: fixed; /* Fixed position to stay in background */
   top: 0;
   left: 0;
-  z-index: 0; /* Stays behind main content with z-10 and header with z-50 */
-  overflow: hidden; /* Added to prevent scrollbars from animated elements */
+  z-index: 0; /* Behind other content but above body background */
 }
 
-.circles {
+.circle-container {
   position: absolute;
-  top: 0;
-  left: 0;
+  transform: translateY(-10vh); /* Initial offset */
+  /* animation-iteration-count and animation-timing-function are part of Tailwind animation utility */
+}
+
+.circle-container .circle {
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
+  border-radius: 50%;
+  mix-blend-mode: screen; /* Creates additive blending effect */
+  background-image: radial-gradient(hsl(var(--accent)), hsl(var(--accent)) 10%, hsla(var(--accent), 0) 56%);
+  /* Common animations 'particle-fade-scale' will be applied via className */
 }
 
-.cube-glow {
-  box-shadow: 0 0 15px hsla(var(--accent), 0.4), 0 0 25px hsla(var(--accent), 0.3);
-}
+/* Individual circle container sizes and animation links */
+.circle-container-1 { width: 6px; height: 6px; }
+.circle-container-2 { width: 6px; height: 6px; }
+.circle-container-3 { width: 7px; height: 7px; }
+.circle-container-4 { width: 4px; height: 4px; }
+.circle-container-5 { width: 5px; height: 5px; }
+.circle-container-6 { width: 5px; height: 5px; }
+.circle-container-7 { width: 7px; height: 7px; }
+.circle-container-8 { width: 4px; height: 4px; }
+.circle-container-9 { width: 5px; height: 5px; }
+.circle-container-10 { width: 4px; height: 4px; }
+.circle-container-11 { width: 6px; height: 6px; }
+.circle-container-12 { width: 2px; height: 2px; }
+.circle-container-13 { width: 8px; height: 8px; }
+.circle-container-14 { width: 5px; height: 5px; }
+.circle-container-15 { width: 8px; height: 8px; }
+.circle-container-16 { width: 5px; height: 5px; }
+.circle-container-17 { width: 3px; height: 3px; }
+.circle-container-18 { width: 2px; height: 2px; }
+.circle-container-19 { width: 8px; height: 8px; }
+.circle-container-20 { width: 7px; height: 7px; }
