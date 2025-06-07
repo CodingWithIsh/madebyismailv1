@@ -8,7 +8,7 @@ export default function HomePage() {
       <section className="text-center py-12 md:py-20">
         <h1 className="text-5xl md:text-7xl font-headline font-bold mb-6 text-primary">Ismail Yusuf</h1>
         <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-          <span className="text-foreground">Artist / Designer.</span> I create engaging and beautiful digital experiences, blending creativity with purpose.
+          <span className="text-foreground">Artist / Designer.</span> I create <span className="text-primary">engaging</span> and <span className="text-primary">beautiful</span> digital experiences, blending <span className="text-primary">creativity</span> with <span className="text-primary">purpose</span>.
         </p>
       </section>
       
