@@ -9,8 +9,8 @@ export default function HomePage() {
       <section className="text-center py-12 md:py-20">
         <div className="mb-8 flex justify-center">
           <Image
-            src="/Ismail2.png"
-            alt="Ismail Yusuf Logo"
+            src="/Ismail3.svg"
+            alt="Ismail Yusuf Logo SVG"
             width={400}
             height={128}
             priority
