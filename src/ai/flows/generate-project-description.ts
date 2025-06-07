@@ -6,12 +6,13 @@
  * - generateProjectDescription - A function that handles the project description generation process.
  * - GenerateProjectDescriptionInput - The input type for the generateProjectDescription function.
  * - GenerateProjectDescriptionOutput - The return type for the generateProjectDescription function.
+ * - GenerateProjectDescriptionInputSchema - The Zod schema for the input.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const GenerateProjectDescriptionInputSchema = z.object({
+export const GenerateProjectDescriptionInputSchema = z.object({
   imageDataUri: z
     .string()
     .describe(
