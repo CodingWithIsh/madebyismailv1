@@ -165,7 +165,7 @@
 
 .particle {
     position: absolute;
-    background: hsl(var(--accent)); /* Changed to use theme accent color */
+    background: hsl(var(--foreground)); /* Changed from accent to foreground for white color */
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;
