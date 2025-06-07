@@ -11,7 +11,7 @@ export const projects: Project[] = [
     imageAlt: 'Calm London branding and logo',
     aiHint: 'minimalist logo wellness',
     keywords: ['branding', 'logo design', 'minimalist', 'wellness', 'identity design', 'london'],
-    externalUrl: 'https://calm.london', // Added external URL
+    externalUrl: 'https://calm.london',
     caseStudy: {
       problem: 'Calm London, a new wellness-focused venture, required a distinctive brand identity that could convey a sense of peace and sophistication to resonate with a discerning urban audience.',
       solution: 'A minimalist design approach was adopted, featuring a custom-designed logotype and a muted color palette. The identity aims to evoke a feeling of calm and clarity, aligning with the brand\'s core ethos and services.',
@@ -23,35 +23,37 @@ export const projects: Project[] = [
         'Finalization of brand guidelines to ensure consistent usage.'
       ],
       impact: 'The new brand identity successfully positioned Calm London as a modern and serene presence in the wellness space, providing a strong foundation for its launch and marketing efforts.',
-      images: [ // These are now for the non-carousel gallery if needed, or can be removed if not used
+      images: [
         { url: 'https://placehold.co/800x600.png', alt: 'Calm London logo detail', hint: 'logo detail' },
         { url: 'https://placehold.co/800x600.png', alt: 'Calm London brand stationery', hint: 'brand stationery' },
       ],
     },
   },
   {
-    id: 'modern-ecommerce-platform',
-    title: 'Modern E-commerce Platform',
+    id: 'therapist-hub-platform',
+    title: 'Therapist Hub Platform',
     type: 'Website Design',
-    shortDescription: 'A sleek and user-friendly e-commerce platform for a fashion brand.',
+    shortDescription: 'A comprehensive platform connecting clients with therapists, offering booking and resource management.',
     imageUrl: 'https://placehold.co/600x400.png',
-    imageAlt: 'E-commerce platform interface',
-    aiHint: 'fashion website',
-    keywords: ['e-commerce', 'fashion', 'ux', 'ui', 'responsive design'],
+    imageAlt: 'Therapist Hub platform interface',
+    aiHint: 'therapy platform health',
+    keywords: ['mental health', 'therapy', 'booking system', 'ux', 'ui', 'web application'],
+    externalUrl: 'https://studio--therapist-hub-pqvn9.us-central1.hosted.app/',
     caseStudy: {
-      problem: 'The client, a growing fashion retailer, had an outdated online store that was difficult to navigate and not mobile-friendly, leading to low conversion rates.',
-      solution: 'We designed and developed a new e-commerce platform with a modern aesthetic, intuitive navigation, and a seamless mobile experience. Key features included advanced product filtering, a streamlined checkout process, and personalized recommendations.',
+      problem: 'The challenge was to create a user-friendly platform that simplifies the process of finding and booking therapy sessions, while providing therapists with tools to manage their practice.',
+      solution: 'We designed and developed a web application featuring robust search and filtering for clients, secure messaging, appointment scheduling, and a dashboard for therapists to manage their profiles and availability.',
       process: [
-        'Conducted user research and competitor analysis to identify pain points and opportunities.',
-        'Created wireframes and interactive prototypes to visualize the user flow and gather feedback.',
-        'Developed a custom Shopify theme with a focus on performance and scalability.',
-        'Integrated third-party APIs for payment processing, shipping, and inventory management.',
-        'Performed rigorous testing across multiple devices and browsers to ensure a flawless user experience.'
+        'Conducted user research with both potential clients and therapists to understand their needs and pain points.',
+        'Developed user personas and journey maps to guide the design process.',
+        'Created wireframes and interactive prototypes for key user flows.',
+        'Built the platform using a modern web stack, focusing on security and scalability.',
+        'Implemented features for session booking, payment integration, and video conferencing (if applicable).',
+        'Performed usability testing and iterated on the design based on feedback.'
       ],
-      impact: 'The new platform resulted in a 40% increase in conversion rates, a 25% decrease in bounce rates, and significantly improved customer satisfaction. Mobile sales also saw a 60% uplift.',
+      impact: 'The Therapist Hub platform aims to make mental healthcare more accessible by streamlining the connection between clients and therapists, ultimately fostering a supportive online environment.',
       images: [
-        { url: 'https://placehold.co/800x600.png', alt: 'Product page design', hint: 'product page' },
-        { url: 'https://placehold.co/800x600.png', alt: 'Mobile checkout screen', hint: 'mobile checkout' },
+        { url: 'https://placehold.co/800x600.png', alt: 'Therapist search results page', hint: 'search results' },
+        { url: 'https://placehold.co/800x600.png', alt: 'Therapist profile page', hint: 'profile page' },
       ],
     },
   },
