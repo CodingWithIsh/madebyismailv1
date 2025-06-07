@@ -5,16 +5,15 @@ import { useState, useEffect } from 'react';
 
 // INSTRUCTIONS FOR USER:
 // The component now attempts to embed the Canva animation directly via an iframe.
-// If this doesn't look right (e.g., too much Canva UI),
-// try to get a specific "Embed" URL from Canva's share options for your animation.
+// The URL below is taken from your provided embed code.
 
-const CANVA_EMBED_URL = "https://www.canva.com/design/DAGpswrhUTw/VJDIaeeAIhLAZ4uSHvLH2Q/watch?embed"; // Added ?embed, which sometimes helps
+const CANVA_EMBED_URL = "https://www.canva.com/design/DAGpswrhUTw/VJDIaeeAIhLAZ4uSHvLH2Q/watch?embed";
 
 interface LoadingScreenProps {
   duration?: number; // How long to show the loader in milliseconds before fade-out starts
 }
 
-export default function LoadingScreen({ duration = 3000 }: LoadingScreenProps) { // Increased default duration slightly for iframe loading
+export default function LoadingScreen({ duration = 3000 }: LoadingScreenProps) {
   const [isVisible, setIsVisible] = useState(true);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -40,9 +39,9 @@ export default function LoadingScreen({ duration = 3000 }: LoadingScreenProps) {
       <div className="animation-container w-full h-full flex items-center justify-center">
         <iframe
           src={CANVA_EMBED_URL}
-          className="w-full h-full border-0" // Adjust width/height as needed, or use aspect ratio classes
-          allowFullScreen
-          allow="autoplay"
+          className="w-full h-full border-0" // Ensures iframe fills its container
+          allowFullScreen // Equivalent to allowfullscreen="allowfullscreen"
+          allow="autoplay; fullscreen" // Updated to match Canva embed capabilities + autoplay
           title="Loading Animation"
           data-ai-hint="loading canva animation"
         ></iframe>
