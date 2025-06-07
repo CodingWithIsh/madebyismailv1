@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Youtube, Twitter, Instagram, Linkedin, Facebook } from 'lucide-react';
@@ -23,8 +24,8 @@ export default function Header() {
         {/* Logo */}
         <Link href="/" className="hover:opacity-80 transition-opacity">
           <Image
-            src="/Ismail3.svg"
-            alt="Ismail Yusuf Logo SVG"
+            src="/Ismail3.png"
+            alt="Ismail Yusuf Logo"
             width={150}
             height={48}
             priority 
