@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['DM Serif Display', 'serif'],
+        body: ['Noto Sans', 'sans-serif'],
+        headline: ['Noto Sans', 'sans-serif'], // Changed from DM Serif Display to Noto Sans
         code: ['monospace', 'monospace'],
       },
       colors: {

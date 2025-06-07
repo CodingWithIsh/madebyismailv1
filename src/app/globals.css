@@ -61,7 +61,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', 'Helvetica Neue', sans-serif;
     overflow-x: hidden; /* Prevent horizontal scroll from animations */
     position: relative; /* For z-indexing context if needed by children */
   }
@@ -166,7 +165,7 @@
 
 .particle {
     position: absolute;
-    background: white;
+    background: hsl(var(--accent)); /* Changed to use theme accent color */
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;
