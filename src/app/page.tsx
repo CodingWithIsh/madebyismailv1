@@ -1,4 +1,5 @@
 
+import Image from 'next/image';
 import ProjectShowcaseItem from '@/components/sections/ProjectShowcaseItem';
 import { projects } from '@/lib/projects';
 
@@ -6,7 +7,16 @@ export default function HomePage() {
   return (
     <div className="space-y-16 md:space-y-24">
       <section className="text-center py-12 md:py-20">
-        <h1 className="text-5xl md:text-7xl font-headline font-bold mb-6 text-primary">Ismail Yusuf</h1>
+        <div className="mb-8 flex justify-center">
+          <Image
+            src="https://placehold.co/250x80.png"
+            alt="Ismail Yusuf Logo"
+            width={250}
+            height={80}
+            priority
+            data-ai-hint="logo signature"
+          />
+        </div>
         <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
           <span className="text-foreground">Artist / Designer.</span> I create <span className="text-primary">engaging</span> and <span className="text-primary">beautiful</span> digital experiences, blending <span className="text-primary">creativity</span> with <span className="text-primary">purpose</span>.
         </p>
