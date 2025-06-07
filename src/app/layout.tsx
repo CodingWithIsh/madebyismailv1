@@ -10,8 +10,9 @@ export const metadata: Metadata = {
 };
 
 // Data for particle animation (first 20 particles)
+// First particle is simplified for debugging
 const particleData = [
-  { id: 1, sizeClass: 'circle-container-1', moveAnimClass: 'animate-move-particle-1', circleDelay: '3.023s' },
+  { id: 1, sizeClass: 'circle-container-1', moveAnimClass: 'animate-move-particle-1', circleDelay: '0s' }, // Debug: 0s delay, simplified animation
   { id: 2, sizeClass: 'circle-container-2', moveAnimClass: 'animate-move-particle-2', circleDelay: '2.286s' },
   { id: 3, sizeClass: 'circle-container-3', moveAnimClass: 'animate-move-particle-3', circleDelay: '3.373s' },
   { id: 4, sizeClass: 'circle-container-4', moveAnimClass: 'animate-move-particle-4', circleDelay: '1.477s' },
@@ -51,7 +52,7 @@ export default function RootLayout({
             <div key={particle.id} className={`circle-container ${particle.sizeClass} ${particle.moveAnimClass}`}>
               <div 
                 className="circle animate-particle-fade-scale" 
-                style={{ animationDelay: `${particle.circleDelay}, ${particle.circleDelay}` }} // Apply delay to both fade and scale
+                style={{ animationDelay: `${particle.circleDelay}, ${particle.circleDelay}` }}
               ></div>
             </div>
           ))}

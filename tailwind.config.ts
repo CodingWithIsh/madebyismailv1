@@ -91,7 +91,8 @@ export default {
           '50%': { transform: 'scale3d(2.2, 2.2, 1)' },
           '100%': { transform: 'scale3d(0.4, 0.4, 1)' },
         },
-        'move-frames-1': { from: { transform: 'translate3d(69vw, 108vh, 0)' }, to: { transform: 'translate3d(54vw, -110vh, 0)' } },
+        // Simplified for debugging first particle
+        'move-frames-1': { from: { transform: 'translate3d(50vw, 50vh, 0)' }, to: { transform: 'translate3d(50vw, -10vh, 0)' } },
         'move-frames-2': { from: { transform: 'translate3d(82vw, 102vh, 0)' }, to: { transform: 'translate3d(6vw, -111vh, 0)' } },
         'move-frames-3': { from: { transform: 'translate3d(20vw, 108vh, 0)' }, to: { transform: 'translate3d(74vw, -133vh, 0)' } },
         'move-frames-4': { from: { transform: 'translate3d(62vw, 103vh, 0)' }, to: { transform: 'translate3d(3vw, -130vh, 0)' } },
@@ -117,7 +118,8 @@ export default {
         'accordion-up': 'accordion-up 0.2s ease-out',
         // Particle animations
         'particle-fade-scale': 'fade-frames 200ms infinite, scale-frames 2s infinite',
-        'move-particle-1': 'move-frames-1 31683ms linear 30357ms infinite',
+        // Simplified for debugging first particle
+        'move-particle-1': 'move-frames-1 5s linear 0s infinite',
         'move-particle-2': 'move-frames-2 33721ms linear 29132ms infinite',
         'move-particle-3': 'move-frames-3 33553ms linear 36051ms infinite',
         'move-particle-4': 'move-frames-4 36140ms linear 29358ms infinite',
