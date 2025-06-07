@@ -26,8 +26,8 @@ export default function Header() {
           <Image
             src="/Ismail3.png"
             alt="Ismail Yusuf Logo"
-            width={150}
-            height={48}
+            width={100} 
+            height={32}
             priority 
             data-ai-hint="logo signature"
             className="bg-transparent"
