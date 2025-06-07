@@ -170,3 +170,32 @@
     opacity: 0;
     pointer-events: none;
 }
+
+/* Loading Screen Styles */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: hsl(var(--background)); /* Uses your app's background color */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Ensure it's on top */
+  transition: opacity 0.7s ease-out; /* Fade-out transition */
+  /* opacity is controlled by the component's state via className */
+}
+
+#loading-screen .animation-container {
+  /* You can set max-width/max-height for the animation itself if needed */
+   max-width: 90vw;
+   max-height: 90vh;
+}
+
+#loading-screen .animation-container img,
+#loading-screen .animation-container video {
+  max-width: 100%;
+  max-height: 100%; /* Ensure it fits within the container */
+  object-fit: contain; /* Scales while maintaining aspect ratio */
+}
