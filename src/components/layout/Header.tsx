@@ -1,11 +1,10 @@
 import Link from 'next/link';
-import { Home, User, Mail, Wand2 } from 'lucide-react';
+import { Home, User, Mail } from 'lucide-react';
 
 const navItems = [
   { href: '/', label: 'Home', icon: <Home size={18} /> },
   { href: '/about', label: 'About', icon: <User size={18} /> },
   { href: '/contact', label: 'Contact', icon: <Mail size={18} /> },
-  { href: '/ai-description-generator', label: 'AI Tool', icon: <Wand2 size={18} /> },
 ];
 
 export default function Header() {
