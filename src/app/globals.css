@@ -189,13 +189,14 @@
 
 #loading-screen .animation-container {
   /* You can set max-width/max-height for the animation itself if needed */
-   max-width: 90vw;
-   max-height: 90vh;
+   width: 100%; /* Make iframe take full container width */
+   height: 100%; /* Make iframe take full container height */
+   max-width: 100vw;
+   max-height: 100vh;
 }
 
-#loading-screen .animation-container img,
-#loading-screen .animation-container video {
-  max-width: 100%;
-  max-height: 100%; /* Ensure it fits within the container */
-  object-fit: contain; /* Scales while maintaining aspect ratio */
+#loading-screen .animation-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none; /* Ensure no border on the iframe itself */
 }
