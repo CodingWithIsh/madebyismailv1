@@ -1,3 +1,4 @@
+
 import { getProjectById } from '@/lib/projects';
 import type { Project } from '@/lib/types';
 import Image from 'next/image';
@@ -7,6 +8,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 interface ProjectPageParams {
   id: string;
@@ -36,6 +38,9 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
     );
   }
 
+  const isCalmLondon = project.id === 'calm-london-branding';
+  const mainCalmLondonImage = "https://placehold.co/1200x800.png"; // Placeholder: Replace with /calm.jpg after adding to public folder
+
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
       <Link href="/" legacyBehavior passHref>
@@ -55,16 +60,52 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           </div>
         </header>
 
-        <div className="aspect-[16/9] relative w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
-          <Image
-            src={project.imageUrl}
-            alt={project.imageAlt}
-            fill
-            className="object-cover"
-            priority
-            data-ai-hint={project.aiHint || project.type.toLowerCase()}
-          />
-        </div>
+        {isCalmLondon ? (
+          <Carousel className="w-full max-w-3xl mx-auto mb-12 shadow-lg border border-border rounded-lg overflow-hidden" opts={{loop: true}}>
+            <CarouselContent>
+              <CarouselItem>
+                <div className="aspect-[3/2] relative">
+                  <Image
+                    src={mainCalmLondonImage} // IMPORTANT: Replace this with /calm.jpg once you add calm.jpg to your public folder
+                    alt={`${project.title} main showcase`}
+                    fill
+                    className="object-cover"
+                    priority
+                    data-ai-hint="main brand"
+                  />
+                </div>
+                 <p className="text-center text-sm text-muted-foreground mt-2">Main Brand Image (Replace with your calm.jpg)</p>
+              </CarouselItem>
+              {project.caseStudy.images?.map((img, index) => (
+                <CarouselItem key={index}>
+                  <div className="aspect-[3/2] relative">
+                    <Image
+                      src={img.url}
+                      alt={img.alt}
+                      fill
+                      className="object-cover"
+                      data-ai-hint={img.hint || 'website snapshot'}
+                    />
+                  </div>
+                  <p className="text-center text-sm text-muted-foreground mt-2">{img.alt}</p>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-[-50px] md:left-[-60px]" />
+            <CarouselNext className="right-[-50px] md:right-[-60px]" />
+          </Carousel>
+        ) : (
+          <div className="aspect-[16/9] relative w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
+            <Image
+              src={project.imageUrl}
+              alt={project.imageAlt}
+              fill
+              className="object-cover"
+              priority
+              data-ai-hint={project.aiHint || project.type.toLowerCase()}
+            />
+          </div>
+        )}
         
         <Card className="mb-12 bg-card shadow-sm">
           <CardHeader>
@@ -103,7 +144,8 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           </div>
         </section>
 
-        {project.caseStudy.images && project.caseStudy.images.length > 0 && (
+        {/* Conditional rendering for additional gallery images if not Calm London, or if Calm London has other images besides carousel ones */}
+        {(!isCalmLondon && project.caseStudy.images && project.caseStudy.images.length > 0) && (
           <>
             <Separator className="my-12" />
             <section>
@@ -128,3 +170,4 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
     </div>
   );
 }
+
