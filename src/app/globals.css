@@ -59,18 +59,19 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground relative overflow-x-hidden;
   }
 }
 
 /* Background Animation Styles */
 .area {
   width: 100%;
-  height: 100vh;
-  position: fixed;
+  height: 100%; /* Changed from 100vh to 100% to cover full body scroll height */
+  position: absolute; /* Changed from fixed to absolute */
   top: 0;
   left: 0;
-  z-index: 0; /* Will be behind main content which is z-10 */
+  z-index: 0; /* Stays behind main content with z-10 and header with z-50 */
+  overflow: hidden; /* Added to prevent scrollbars from animated elements */
 }
 
 .circles {
@@ -83,8 +84,6 @@
   margin: 0;
   padding: 0;
 }
-
-/* Removed old .circles li and @keyframes animateCubes styles */
 
 .cube-glow {
   box-shadow: 0 0 15px hsla(var(--accent), 0.4), 0 0 25px hsla(var(--accent), 0.3);
