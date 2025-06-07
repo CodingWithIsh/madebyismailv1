@@ -39,7 +39,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
   }
 
   const isCalmLondon = project.id === 'calm-london-branding';
-  const mainCalmLondonImage = "https://placehold.co/1200x800.png"; // Placeholder: Replace with /calm.jpg after adding to public folder
+  const mainCalmLondonImage = "/calm.jpg"; 
 
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
@@ -66,7 +66,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
               <CarouselItem>
                 <div className="aspect-[3/2] relative">
                   <Image
-                    src={mainCalmLondonImage} // IMPORTANT: Replace this with /calm.jpg once you add calm.jpg to your public folder
+                    src={mainCalmLondonImage}
                     alt={`${project.title} main showcase`}
                     fill
                     className="object-cover"
@@ -74,7 +74,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
                     data-ai-hint="main brand"
                   />
                 </div>
-                 <p className="text-center text-sm text-muted-foreground mt-2">Main Brand Image (Replace with your calm.jpg)</p>
+                 <p className="text-center text-sm text-muted-foreground mt-2">Main Brand Image</p>
               </CarouselItem>
               {project.caseStudy.images?.map((img, index) => (
                 <CarouselItem key={index}>
