@@ -1,6 +1,33 @@
+
 import type { Project } from './types';
 
 export const projects: Project[] = [
+  {
+    id: 'calm-london-branding',
+    title: 'Calm London',
+    type: 'Branding',
+    shortDescription: 'A serene and minimalist brand identity created for Calm London, reflecting tranquility and modern elegance.',
+    imageUrl: 'https://placehold.co/800x600.png', // Placeholder image
+    imageAlt: 'Calm London branding and logo',
+    aiHint: 'minimalist logo wellness',
+    keywords: ['branding', 'logo design', 'minimalist', 'wellness', 'identity design', 'london'],
+    caseStudy: {
+      problem: 'Calm London, a new wellness-focused venture, required a distinctive brand identity that could convey a sense of peace and sophistication to resonate with a discerning urban audience.',
+      solution: 'A minimalist design approach was adopted, featuring a custom-designed logotype and a muted color palette. The identity aims to evoke a feeling of calm and clarity, aligning with the brand\'s core ethos and services.',
+      process: [
+        'Initial consultation to understand the brand values and target audience for Calm London.',
+        'Exploration of various typographic styles and logo concepts focusing on simplicity and elegance.',
+        'Development of a primary logo and supporting brand elements, including color palette and typography guidelines.',
+        'Creation of mockups to visualize the brand in various applications (e.g., digital, print).',
+        'Finalization of brand guidelines to ensure consistent usage.'
+      ],
+      impact: 'The new brand identity successfully positioned Calm London as a modern and serene presence in the wellness space, providing a strong foundation for its launch and marketing efforts.',
+      images: [
+        { url: 'https://placehold.co/800x600.png', alt: 'Calm London logo detail', hint: 'logo detail' },
+        { url: 'https://placehold.co/800x600.png', alt: 'Calm London brand stationery', hint: 'brand stationery' },
+      ],
+    },
+  },
   {
     id: 'modern-ecommerce-platform',
     title: 'Modern E-commerce Platform',
