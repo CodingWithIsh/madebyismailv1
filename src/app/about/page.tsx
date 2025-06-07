@@ -1,14 +1,14 @@
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PenTool, Palette, Code, Layers, Lightbulb, CheckCircle } from 'lucide-react'; // Using Layers for Prototyping, Lightbulb for Strategy, CheckCircle for Quality
+import { PenTool, Palette, Code, Layers, Lightbulb, CheckCircle } from 'lucide-react';
 
 const skills = [
-  { name: 'UI/UX Design', icon: <PenTool className="text-accent" size={28} />, description: "Crafting intuitive and engaging user experiences with a user-centered design approach." },
-  { name: 'Branding & Identity', icon: <Palette className="text-accent" size={28} />, description: "Developing memorable brand identities that resonate with target audiences and tell a compelling story." },
-  { name: 'Web Development', icon: <Code className="text-accent" size={28} />, description: "Building responsive and performant websites using modern web technologies." },
-  { name: 'Prototyping', icon: <Layers className="text-accent" size={28} />, description: "Creating interactive prototypes to validate design concepts and gather user feedback effectively." },
-  { name: 'Design Strategy', icon: <Lightbulb className="text-accent" size={28} />, description: "Aligning design solutions with business goals to deliver impactful and measurable results." },
-  { name: 'Quality Assurance', icon: <CheckCircle className="text-accent" size={28} />, description: "Ensuring high standards of quality through meticulous attention to detail and thorough testing." },
+  { name: 'Visual Design', icon: <Palette className="text-accent" size={28} />, description: "Crafting visually stunning and cohesive designs that tell a story and captivate audiences." },
+  { name: 'Illustration', icon: <PenTool className="text-accent" size={28} />, description: "Creating unique illustrations and artwork that bring concepts to life with personality." },
+  { name: 'UI/UX Principles', icon: <Layers className="text-accent" size={28} />, description: "Applying user-centered design thinking to create intuitive and accessible digital interfaces." },
+  { name: 'Creative Strategy', icon: <Lightbulb className="text-accent" size={28} />, description: "Developing innovative design strategies that align with artistic vision and project goals." },
+  { name: 'Prototyping', icon: <Code className="text-accent" size={28} />, description: "Building interactive prototypes to explore ideas and refine user experiences for web and digital art." },
+  { name: 'Quality & Detail', icon: <CheckCircle className="text-accent" size={28} />, description: "Ensuring meticulous attention to detail and high standards of quality in all artistic and design work." },
 ];
 
 export default function AboutPage() {
@@ -18,39 +18,39 @@ export default function AboutPage() {
         <h1 className="text-4xl md:text-5xl font-headline font-bold mb-6 text-primary">About Me</h1>
       </header>
 
-      <Card className="bg-card shadow-xl overflow-hidden md:flex">
+      <Card className="bg-card overflow-hidden md:flex shadow-sm">
         <div className="md:w-1/3 relative min-h-[300px] md:min-h-0">
           <Image
             src="https://placehold.co/400x500.png"
-            alt="Professional Headshot"
+            alt="Ismail Yusuf - Artist / Designer"
             fill
             className="object-cover"
-            data-ai-hint="professional person"
+            data-ai-hint="artist designer portrait"
           />
         </div>
         <div className="md:w-2/3">
           <CardHeader>
-            <CardTitle className="text-3xl font-headline text-primary-foreground">Hello, I'm Alex Designer</CardTitle>
+            <CardTitle className="text-3xl font-headline text-primary-foreground">Hello, I'm Ismail Yusuf</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-lg text-muted-foreground leading-relaxed">
-              I am a passionate and results-oriented designer with 5+ years of experience specializing in creating beautiful, functional, and user-centered digital experiences. My expertise spans across website design, branding, and UI/UX strategy.
+              I am a passionate artist and designer dedicated to creating visually compelling and meaningful experiences. My work blends artistic expression with design thinking to produce unique and impactful results.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              I believe that great design is not just about aesthetics, but about solving problems and creating meaningful connections. I approach each project with a blend of creativity, strategic thinking, and meticulous attention to detail.
+              I believe that great art and design have the power to inspire, communicate, and solve problems. I approach each project with curiosity, creativity, and a commitment to excellence.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              When I'm not designing, you can find me exploring new coffee shops, hiking in nature, or tinkering with new creative tools. I'm always eager to learn and grow, both personally and professionally.
+              When I'm not immersed in creative projects, I enjoy exploring new art forms, visiting galleries, and finding inspiration in the world around me. I'm always eager to learn, grow, and push creative boundaries.
             </p>
           </CardContent>
         </div>
       </Card>
 
       <section>
-        <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary-foreground">My Skills & Services</h2>
+        <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary-foreground">My Skills & Approach</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skills.map((skill) => (
-            <Card key={skill.name} className="bg-card hover:shadow-lg transition-shadow duration-300">
+            <Card key={skill.name} className="bg-card hover:border-accent transition-colors duration-300 shadow-sm">
               <CardHeader className="flex flex-row items-center space-x-4 pb-3">
                 {skill.icon}
                 <CardTitle className="text-xl font-headline text-primary-foreground">{skill.name}</CardTitle>

@@ -101,7 +101,7 @@ export default function AiDescriptionGeneratorForm() {
   };
 
   return (
-    <Card className="w-full max-w-2xl mx-auto shadow-xl bg-card">
+    <Card className="w-full max-w-2xl mx-auto shadow-sm bg-card border border-border">
       <CardHeader>
         <CardTitle className="text-3xl font-headline text-primary-foreground flex items-center">
           <Wand2 className="mr-3 text-accent" size={30}/> AI Project Description Generator

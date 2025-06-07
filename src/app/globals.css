@@ -4,53 +4,53 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%; /* Black */
-    --foreground: 0 0% 98%; /* Near White */
+    --background: 0 0% 3%; /* Very Dark */
+    --foreground: 0 0% 95%; /* Near White */
 
     --card: 0 0% 7%; /* Dark Gray for cards */
-    --card-foreground: 0 0% 98%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 120 100% 19.6%; /* Dark Green #006400 */
-    --primary-foreground: 0 0% 98%; /* White text on dark green */
+    --primary: 330 100% 50%; /* Vibrant Pink */
+    --primary-foreground: 0 0% 100%; /* White text on pink */
 
-    --secondary: 0 0% 14.9%; /* A slightly lighter gray for secondary elements */
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 10%; /* A slightly lighter dark gray for secondary elements */
+    --secondary-foreground: 0 0% 90%;
 
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%; /* Lighter gray for muted text */
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 60%; /* Lighter gray for muted text */
 
-    --accent: 120 60.8% 50%; /* Bright Lime Green #32CD32 */
-    --accent-foreground: 0 0% 0%; /* Black text on lime green */
+    --accent: 330 100% 50%; /* Vibrant Pink */
+    --accent-foreground: 0 0% 100%; /* White text on pink */
 
-    --destructive: 0 84.2% 60.2%; /* Default destructive */
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 70% 50%; 
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 20%; /* A visible gray border on black */
+    --border: 0 0% 15%; /* A visible gray border on dark background */
     
-    --input: 0 0% 14.9%; /* Same as secondary for input backgrounds */
-    --input-foreground: 0 0% 98%; /* Text in inputs */
+    --input: 0 0% 10%; 
+    --input-foreground: 0 0% 95%; /* Text in inputs */
 
-    --ring: 120 60.8% 50%; /* Lime Green for focus rings */
+    --ring: 330 100% 55%; /* Pink for focus rings */
 
-    --chart-1: 120 70% 50%; /* Adjusted for dark theme */
-    --chart-2: 160 60% 45%;
+    --chart-1: 330 70% 50%; /* Adjusted for dark theme */
+    --chart-2: 210 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
 
-    --radius: 0.5rem;
+    --radius: 0.1rem; /* Sharper corners */
 
-    --sidebar-background: 0 0% 4%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 120 60.8% 50%;
-    --sidebar-primary-foreground: 0 0% 0%;
-    --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 15%;
-    --sidebar-ring: 120 60.8% 50%;
+    --sidebar-background: 0 0% 2%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 330 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 330 100% 55%;
   }
 }
 

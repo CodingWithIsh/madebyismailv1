@@ -12,7 +12,7 @@ export default {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
         headline: ['Inter', 'sans-serif'],
-        code: ['monospace', 'monospace'], // Added monospace fallback
+        code: ['monospace', 'monospace'], 
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -67,9 +67,9 @@ export default {
         },
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
+        lg: 'var(--radius)', /* Will become 0.1rem */
+        md: 'calc(var(--radius))', /* Simplified, effectively 0.1rem */
+        sm: 'calc(var(--radius))', /* Simplified, effectively 0.1rem */
       },
       keyframes: {
         'accordion-down': {

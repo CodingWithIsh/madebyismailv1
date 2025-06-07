@@ -41,7 +41,7 @@ export default function ContactForm() {
   }, [state, toast]);
 
   return (
-    <Card className="w-full max-w-lg mx-auto shadow-xl bg-card">
+    <Card className="w-full max-w-lg mx-auto shadow-sm bg-card border border-border">
       <CardHeader>
         <CardTitle className="text-3xl font-headline text-primary-foreground">Get in Touch</CardTitle>
         <CardDescription className="text-muted-foreground">

@@ -5,8 +5,8 @@ import Footer from '@/components/layout/Footer';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Crafted Showcase',
-  description: 'A portfolio showcasing website design and branding projects.',
+  title: 'Ismail Yusuf - Artist / Designer',
+  description: 'Ismail Yusuf is an artist and designer creating engaging and beautiful digital experiences.',
 };
 
 export default function RootLayout({
@@ -19,9 +19,9 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="font-body antialiased flex flex-col min-h-screen">
+      <body className="font-body antialiased flex flex-col min-h-screen bg-background text-foreground">
         <Header />
         <main className="flex-grow container mx-auto px-4 py-8">
           {children}

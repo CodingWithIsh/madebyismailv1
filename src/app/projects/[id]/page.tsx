@@ -47,15 +47,15 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
       <article>
         <header className="mb-8">
           <h1 className="text-4xl md:text-5xl font-headline font-bold mb-3 text-primary">{project.title}</h1>
-          <Badge variant="secondary" className="text-lg bg-primary text-primary-foreground">{project.type}</Badge>
+          <Badge variant="secondary" className="text-lg bg-primary/10 text-primary border border-primary/30">{project.type}</Badge>
           <div className="mt-4 flex flex-wrap gap-2">
             {project.keywords.map(keyword => (
-              <Badge key={keyword} variant="outline" className="border-accent text-accent">{keyword}</Badge>
+              <Badge key={keyword} variant="outline" className="border-accent/50 text-accent/90">{keyword}</Badge>
             ))}
           </div>
         </header>
 
-        <div className="aspect-[16/9] relative w-full rounded-lg overflow-hidden shadow-xl mb-12">
+        <div className="aspect-[16/9] relative w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
           <Image
             src={project.imageUrl}
             alt={project.imageAlt}
@@ -66,7 +66,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           />
         </div>
         
-        <Card className="mb-12 bg-card shadow-lg">
+        <Card className="mb-12 bg-card shadow-sm">
           <CardHeader>
             <CardTitle className="text-2xl font-headline text-primary-foreground">Project Overview</CardTitle>
           </CardHeader>
@@ -110,7 +110,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
               <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary-foreground">Project Gallery</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {project.caseStudy.images.map((img, index) => (
-                  <div key={index} className="aspect-video relative rounded-lg overflow-hidden shadow-lg">
+                  <div key={index} className="aspect-video relative rounded-md overflow-hidden shadow-sm border border-border">
                     <Image
                       src={img.url}
                       alt={img.alt}

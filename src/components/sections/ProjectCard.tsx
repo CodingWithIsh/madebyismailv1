@@ -12,7 +12,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 ease-in-out rounded-lg bg-card">
+    <Card className="flex flex-col h-full overflow-hidden transition-colors duration-300 ease-in-out bg-card border border-border hover:border-accent shadow-sm">
       <CardHeader className="p-0">
         <div className="aspect-[3/2] relative w-full">
           <Image
@@ -26,11 +26,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </CardHeader>
       <CardContent className="p-6 flex-grow">
         <CardTitle className="text-xl font-headline mb-2 text-primary-foreground">{project.title}</CardTitle>
-        <Badge variant="secondary" className="mb-2 bg-primary text-primary-foreground">{project.type}</Badge>
+        <Badge variant="secondary" className="mb-2 bg-primary/10 text-primary border border-primary/30">{project.type}</Badge>
         <p className="text-muted-foreground text-sm mb-4 line-clamp-3">{project.shortDescription}</p>
         <div className="flex flex-wrap gap-2 mb-2">
           {project.keywords.slice(0, 3).map(keyword => (
-            <Badge key={keyword} variant="outline" className="text-xs border-accent text-accent">{keyword}</Badge>
+            <Badge key={keyword} variant="outline" className="text-xs border-accent/50 text-accent/90">{keyword}</Badge>
           ))}
         </div>
       </CardContent>

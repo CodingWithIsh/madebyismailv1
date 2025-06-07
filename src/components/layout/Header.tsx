@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Briefcase, Home, User, Mail, Wand2 } from 'lucide-react';
+import { Home, User, Mail, Wand2 } from 'lucide-react';
 
 const navItems = [
   { href: '/', label: 'Home', icon: <Home size={18} /> },
@@ -10,10 +10,10 @@ const navItems = [
 
 export default function Header() {
   return (
-    <header className="bg-background border-b border-border sticky top-0 z-50 shadow-md">
+    <header className="bg-background border-b border-border sticky top-0 z-50">
       <nav className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-headline font-bold text-primary hover:text-accent transition-colors">
-          Crafted Showcase
+        <Link href="/" className="text-2xl font-headline font-bold text-primary hover:text-accent/90 transition-colors">
+          Ismail Yusuf
         </Link>
         <ul className="flex space-x-6 items-center">
           {navItems.map((item) => (
