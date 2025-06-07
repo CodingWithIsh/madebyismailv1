@@ -29,6 +29,7 @@ export default function Header() {
             height={48}
             priority 
             data-ai-hint="logo signature"
+            className="bg-transparent"
           />
         </Link>
 
