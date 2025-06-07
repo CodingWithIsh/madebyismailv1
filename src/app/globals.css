@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -169,4 +170,24 @@
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;
+}
+
+/* Loading Screen Styles */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999; /* Ensure it's on top */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: hsl(var(--background)); /* Use theme background */
+  transition: opacity 0.5s ease-in-out; /* For fade-out */
+}
+
+#loading-screen .animation-container {
+  /* You can add specific styles to the container if needed */
+}
+
+#loading-screen iframe {
+  border: none; /* Remove border from iframe if used */
 }

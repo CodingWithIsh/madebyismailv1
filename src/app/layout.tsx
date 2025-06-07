@@ -5,6 +5,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { Toaster } from "@/components/ui/toaster";
 import InteractiveBackground from '@/components/layout/InteractiveBackground';
+import LoadingScreen from '@/components/layout/LoadingScreen'; // Import LoadingScreen
 
 export const metadata: Metadata = {
   title: 'Ismail Yusuf - Artist / Designer',
@@ -25,6 +26,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased flex flex-col min-h-screen bg-background text-foreground">
         
+        <LoadingScreen duration={2000} /> {/* Add LoadingScreen here, adjust duration as needed */}
         <InteractiveBackground />
         <Header />
         <main className="flex-grow container mx-auto px-4 py-8 relative z-10">
