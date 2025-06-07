@@ -180,7 +180,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: hsl(var(--background)); /* Reverted from red */
+  background-color: hsl(0 0% 0%); /* Changed to pure black */
   transition: opacity 0.5s ease-in-out; /* For fade-out */
 }
 
@@ -191,4 +191,3 @@
 #loading-screen iframe {
   border: none; /* Remove border from iframe if used */
 }
-
