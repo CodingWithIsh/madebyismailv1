@@ -11,8 +11,8 @@ export default function HomePage() {
           <Image
             src="/ismail.png"
             alt="Ismail Yusuf Logo"
-            width={250}
-            height={80}
+            width={300}
+            height={96}
             priority
             data-ai-hint="logo signature"
           />

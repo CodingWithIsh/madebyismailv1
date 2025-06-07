@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Youtube, Twitter, Instagram, Linkedin, Facebook } from 'lucide-react';
 
 const navItems = [
@@ -20,8 +21,15 @@ export default function Header() {
     <header className="bg-background/90 backdrop-blur-md border-b border-border sticky top-0 z-50">
       <nav className="container mx-auto px-4 py-3 flex justify-between items-center">
         {/* Logo */}
-        <Link href="/" className="text-xl font-headline font-bold text-primary hover:text-accent/90 transition-colors">
-          Ismail Yusuf
+        <Link href="/" className="hover:opacity-80 transition-opacity">
+          <Image
+            src="/ismail.png"
+            alt="Ismail Yusuf Logo"
+            width={150}
+            height={48}
+            priority 
+            data-ai-hint="logo signature"
+          />
         </Link>
 
         {/* Centered Navigation Links */}
