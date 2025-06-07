@@ -19,9 +19,9 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          <Link 
+          <Link
             href={`/projects/${project.id}`} // Image and title always link to internal case study
-            className="block rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-border focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+            className="block rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-border focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
           >
             <Image
               src={project.imageUrl}
@@ -30,7 +30,7 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               height={600}
               className="object-cover w-full h-auto"
               data-ai-hint={project.aiHint || project.type.toLowerCase()}
-              priority={index < 2} 
+              priority={index < 2}
             />
           </Link>
         </div>
@@ -46,21 +46,21 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
             ))}
           </div>
           {isExternal ? (
-            <a 
-              href={linkHref} 
-              target="_blank" 
-              rel="noopener noreferrer" 
+            <a
+              href={linkHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
             >
               Visit Website
               <ExternalLinkIcon size={18} className="ml-2 transform group-hover:scale-110 transition-transform duration-300" />
             </a>
           ) : (
-            <Link 
-              href={linkHref} 
+            <Link
+              href={linkHref}
               className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
             >
-              Visit Website 
+              Visit Website
               <ArrowRight size={18} className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300" />
             </Link>
           )}
