@@ -39,7 +39,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
   }
 
   const isCalmLondon = project.id === 'calm-london-branding';
-  const mainCalmLondonImage = "/calm.jpg"; 
+  const mainCalmLondonImage = "public/calm.jpg"; 
 
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
@@ -74,7 +74,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
                     data-ai-hint="main brand"
                   />
                 </div>
-                 <p className="text-center text-sm text-muted-foreground mt-2">Main Brand Image</p>
+                 <p className="text-center text-sm text-muted-foreground mt-2">Main Brand Image (public/calm.jpg)</p>
               </CarouselItem>
               {project.caseStudy.images?.map((img, index) => (
                 <CarouselItem key={index}>
