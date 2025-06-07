@@ -6,11 +6,11 @@ import Image from 'next/image';
 
 // --- Configuration ---
 // Set to true if your animation is an MP4 video, false if it's a GIF
-const IS_VIDEO_DEFAULT = false; 
+const IS_VIDEO_DEFAULT = true; 
 // Path to your GIF animation in the `public` folder
 const ANIMATION_SRC_GIF = '/animations/canva-loader.gif'; 
 // Path to your MP4 video animation in the `public` folder
-const ANIMATION_SRC_MP4 = '/animations/canva-loader.mp4'; 
+const ANIMATION_SRC_MP4 = '/animations/Logo.mp4'; 
 // Dimensions for your animation (adjust to your animation's aspect ratio)
 const ANIMATION_WIDTH = 300;
 const ANIMATION_HEIGHT = 300;
