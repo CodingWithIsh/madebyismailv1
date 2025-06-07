@@ -23,8 +23,8 @@ export default function Header() {
         {/* Logo */}
         <Link href="/" className="hover:opacity-80 transition-opacity">
           <Image
-            src="/ismail.png"
-            alt="Ismail Yusuf Logo"
+            src="/Ismail3.svg"
+            alt="Ismail Yusuf Logo SVG"
             width={150}
             height={48}
             priority 
