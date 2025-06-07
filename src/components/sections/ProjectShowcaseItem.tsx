@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Project } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink as ExternalLinkIcon } from 'lucide-react';
 
 interface ProjectShowcaseItemProps {
   project: Project;
@@ -12,13 +12,15 @@ interface ProjectShowcaseItemProps {
 
 export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseItemProps) {
   const isReversed = index % 2 !== 0;
+  const linkHref = project.externalUrl || `/projects/${project.id}`;
+  const isExternal = !!project.externalUrl;
 
   return (
-    <article> {/* Changed section to article for semantics */}
+    <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
           <Link 
-            href={`/projects/${project.id}`}
+            href={`/projects/${project.id}`} // Image and title always link to internal case study
             className="block rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-border focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
           >
             <Image
@@ -28,7 +30,7 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               height={600}
               className="object-cover w-full h-auto"
               data-ai-hint={project.aiHint || project.type.toLowerCase()}
-              priority={index < 2} // Prioritize loading for the first couple of images
+              priority={index < 2} 
             />
           </Link>
         </div>
@@ -43,10 +45,25 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               </Badge>
             ))}
           </div>
-          <Link href={`/projects/${project.id}`} className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm">
-              View Case Study
+          {isExternal ? (
+            <a 
+              href={linkHref} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
+            >
+              Visit Website
+              <ExternalLinkIcon size={18} className="ml-2 transform group-hover:scale-110 transition-transform duration-300" />
+            </a>
+          ) : (
+            <Link 
+              href={linkHref} 
+              className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
+            >
+              Visit Website 
               <ArrowRight size={18} className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300" />
-          </Link>
+            </Link>
+          )}
         </div>
       </div>
     </article>

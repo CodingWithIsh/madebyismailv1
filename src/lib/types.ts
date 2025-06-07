@@ -16,4 +16,5 @@ export type Project = {
   keywords: string[];
   caseStudy: CaseStudy;
   aiHint?: string;
+  externalUrl?: string; // Added for external project links
 };

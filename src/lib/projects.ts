@@ -7,10 +7,11 @@ export const projects: Project[] = [
     title: 'Calm London',
     type: 'Branding',
     shortDescription: 'A serene and minimalist brand identity created for Calm London, reflecting tranquility and modern elegance.',
-    imageUrl: 'https://placehold.co/800x600.png', // Placeholder image
+    imageUrl: '/calm.jpg', // Using the direct public path
     imageAlt: 'Calm London branding and logo',
     aiHint: 'minimalist logo wellness',
     keywords: ['branding', 'logo design', 'minimalist', 'wellness', 'identity design', 'london'],
+    externalUrl: 'https://calm.london', // Added external URL
     caseStudy: {
       problem: 'Calm London, a new wellness-focused venture, required a distinctive brand identity that could convey a sense of peace and sophistication to resonate with a discerning urban audience.',
       solution: 'A minimalist design approach was adopted, featuring a custom-designed logotype and a muted color palette. The identity aims to evoke a feeling of calm and clarity, aligning with the brand\'s core ethos and services.',
@@ -22,7 +23,7 @@ export const projects: Project[] = [
         'Finalization of brand guidelines to ensure consistent usage.'
       ],
       impact: 'The new brand identity successfully positioned Calm London as a modern and serene presence in the wellness space, providing a strong foundation for its launch and marketing efforts.',
-      images: [
+      images: [ // These are now for the non-carousel gallery if needed, or can be removed if not used
         { url: 'https://placehold.co/800x600.png', alt: 'Calm London logo detail', hint: 'logo detail' },
         { url: 'https://placehold.co/800x600.png', alt: 'Calm London brand stationery', hint: 'brand stationery' },
       ],

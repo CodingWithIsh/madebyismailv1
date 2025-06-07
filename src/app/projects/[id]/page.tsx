@@ -8,7 +8,8 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
+// Carousel imports are no longer needed
+// import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 interface ProjectPageParams {
   id: string;
@@ -30,8 +31,8 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
         <h1 className="text-3xl font-bold mb-4">Project Not Found</h1>
         <p className="text-muted-foreground mb-6">Sorry, we couldn't find the project you're looking for.</p>
         <Link href="/">
-          <Button variant="default" asChild>
-            <span><ArrowLeft size={16} className="mr-2" /> Back to Home</span>
+          <Button variant="default"> {/* Removed asChild for direct Button usage */}
+            <ArrowLeft size={16} className="mr-2" /> Back to Home
           </Button>
         </Link>
       </div>
@@ -39,13 +40,18 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
   }
 
   const isCalmLondon = project.id === 'calm-london-branding';
-  const mainCalmLondonImage = "public/calm.jpg"; 
+  // For Calm London, use the direct image from public folder.
+  // For other projects, use project.imageUrl.
+  const mainImageUrl = isCalmLondon ? "/calm.jpg" : project.imageUrl;
+  const mainImageAlt = isCalmLondon ? "Calm London main brand image" : project.imageAlt;
+  const mainImageAiHint = isCalmLondon ? "main brand" : (project.aiHint || project.type.toLowerCase());
+
 
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
       <Link href="/">
-         <Button variant="outline" className="mb-8 group" asChild>
-            <span><ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform duration-300" /> Back to Projects</span>
+         <Button variant="outline" className="mb-8 group"> {/* Removed asChild */}
+            <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform duration-300" /> Back to Projects
           </Button>
       </Link>
 
@@ -60,52 +66,16 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           </div>
         </header>
 
-        {isCalmLondon ? (
-          <Carousel className="w-full max-w-3xl mx-auto mb-12 shadow-lg border border-border rounded-lg overflow-hidden" opts={{loop: true}}>
-            <CarouselContent>
-              <CarouselItem>
-                <div className="aspect-[3/2] relative">
-                  <Image
-                    src={"/calm.jpg"}
-                    alt={`${project.title} main showcase`}
-                    fill
-                    className="object-cover"
-                    priority
-                    data-ai-hint="main brand"
-                  />
-                </div>
-                 <p className="text-center text-sm text-muted-foreground mt-2">Main Brand Image (public/calm.jpg)</p>
-              </CarouselItem>
-              {project.caseStudy.images?.map((img, index) => (
-                <CarouselItem key={index}>
-                  <div className="aspect-[3/2] relative">
-                    <Image
-                      src={img.url}
-                      alt={img.alt}
-                      fill
-                      className="object-cover"
-                      data-ai-hint={img.hint || 'website snapshot'}
-                    />
-                  </div>
-                  <p className="text-center text-sm text-muted-foreground mt-2">{img.alt}</p>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="left-[-50px] md:left-[-60px]" />
-            <CarouselNext className="right-[-50px] md:right-[-60px]" />
-          </Carousel>
-        ) : (
-          <div className="aspect-[16/9] relative w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
+        <div className="aspect-[16/9] relative w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
             <Image
-              src={project.imageUrl}
-              alt={project.imageAlt}
+              src={mainImageUrl}
+              alt={mainImageAlt}
               fill
               className="object-cover"
               priority
-              data-ai-hint={project.aiHint || project.type.toLowerCase()}
+              data-ai-hint={mainImageAiHint}
             />
-          </div>
-        )}
+        </div>
         
         <Card className="mb-12 bg-card shadow-sm">
           <CardHeader>
@@ -144,8 +114,8 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           </div>
         </section>
 
-        {/* Conditional rendering for additional gallery images if not Calm London, or if Calm London has other images besides carousel ones */}
-        {(!isCalmLondon && project.caseStudy.images && project.caseStudy.images.length > 0) && (
+        {/* Conditional rendering for additional gallery images if they exist */}
+        {project.caseStudy.images && project.caseStudy.images.length > 0 && (
           <>
             <Separator className="my-12" />
             <section>
@@ -164,6 +134,22 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
                 ))}
               </div>
             </section>
+          </>
+        )}
+         {project.externalUrl && (
+          <>
+            <Separator className="my-12" />
+            <div className="text-center">
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button variant="default" size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                  Visit Live Website <ExternalLink size={18} className="ml-2" />
+                </Button>
+              </a>
+            </div>
           </>
         )}
       </article>
