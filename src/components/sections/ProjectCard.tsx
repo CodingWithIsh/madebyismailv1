@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Project } from '@/lib/types';
@@ -35,9 +36,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </CardContent>
       <CardFooter className="p-6 pt-0">
-        <Link href={`/projects/${project.id}`} legacyBehavior passHref>
-          <Button variant="default" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-            View Case Study <ArrowRight size={16} className="ml-2" />
+        <Link href={`/projects/${project.id}`}>
+          <Button variant="default" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+            <span>View Case Study <ArrowRight size={16} className="ml-2" /></span>
           </Button>
         </Link>
       </CardFooter>

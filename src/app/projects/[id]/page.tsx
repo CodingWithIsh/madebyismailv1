@@ -29,9 +29,9 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
       <div className="text-center py-10">
         <h1 className="text-3xl font-bold mb-4">Project Not Found</h1>
         <p className="text-muted-foreground mb-6">Sorry, we couldn't find the project you're looking for.</p>
-        <Link href="/" legacyBehavior passHref>
-          <Button variant="default">
-            <ArrowLeft size={16} className="mr-2" /> Back to Home
+        <Link href="/">
+          <Button variant="default" asChild>
+            <span><ArrowLeft size={16} className="mr-2" /> Back to Home</span>
           </Button>
         </Link>
       </div>
@@ -43,9 +43,9 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
 
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
-      <Link href="/" legacyBehavior passHref>
-         <Button variant="outline" className="mb-8 group">
-            <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform duration-300" /> Back to Projects
+      <Link href="/">
+         <Button variant="outline" className="mb-8 group" asChild>
+            <span><ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform duration-300" /> Back to Projects</span>
           </Button>
       </Link>
 
@@ -66,7 +66,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
               <CarouselItem>
                 <div className="aspect-[3/2] relative">
                   <Image
-                    src={mainCalmLondonImage}
+                    src={"/calm.jpg"}
                     alt={`${project.title} main showcase`}
                     fill
                     className="object-cover"
@@ -170,4 +170,3 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
     </div>
   );
 }
-
