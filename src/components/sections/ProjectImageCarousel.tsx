@@ -5,11 +5,11 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 
 const carouselImages = [
-  { src: '/Firststep/1.jpg', alt: 'Project image 1', hint: 'project detail' },
-  { src: '/Firststep/2.jpg', alt: 'Project image 2', hint: 'project feature' },
-  { src: '/Firststep/3.jpg', alt: 'Project image 3', hint: 'project mockup' },
-  { src: '/Firststep/4.jpg', alt: 'Project image 4', hint: 'project design' },
-  { src: '/Firststep/5.jpg', alt: 'Project image 5', hint: 'project interface' },
+  { src: '/Firststep/1.jpg', alt: 'First Step Digital - Project image 1', hint: 'therapy website homepage' },
+  { src: '/Firststep/2.jpg', alt: 'First Step Digital - Project image 2', hint: 'secure contact form' },
+  { src: '/Firststep/3.jpg', alt: 'First Step Digital - Project image 3', hint: 'mobile responsive' },
+  { src: '/Firststep/4.jpg', alt: 'First Step Digital - Project image 4', hint: 'design detail' },
+  { src: '/Firststep/5.jpg', alt: 'First Step Digital - Project image 5', hint: 'user interface' },
 ];
 
 export default function ProjectImageCarousel() {
@@ -34,27 +34,27 @@ export default function ProjectImageCarousel() {
   };
 
   return (
-    <div className="relative mb-12 rounded-md overflow-hidden shadow-sm border border-border">
-      <div 
-        ref={carouselRef} 
+    <div className="relative mb-12 overflow-hidden"> {/* Removed border, shadow, rounded-md */}
+      <div
+        ref={carouselRef}
         className="carousel flex overflow-x-hidden scroll-smooth snap-x snap-mandatory"
         style={{ scrollSnapType: 'x mandatory' }}
       >
         {carouselImages.map((image, index) => (
-          <div 
-            key={index} 
-            className="carousel-item w-full flex-shrink-0 snap-start"
+          <div
+            key={index}
+            className="carousel-item w-full flex-shrink-0 snap-start" // Ensure items take full width and snap correctly
             style={{ scrollSnapAlign: 'start' }}
           >
             <Image
               src={image.src}
               alt={image.alt}
-              width={800} 
-              height={600} 
-              className="w-full h-auto object-contain" 
+              width={800}
+              height={600} // Provide intrinsic aspect ratio
+              className="w-full h-auto object-contain" // Use object-contain and h-auto
               data-ai-hint={image.hint}
               priority={index === 0}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
+              sizes="(max-width: 768px) 100vw, 800px" // Adjust sizes based on typical usage
             />
           </div>
         ))}
@@ -87,4 +87,3 @@ export default function ProjectImageCarousel() {
     </div>
   );
 }
-
