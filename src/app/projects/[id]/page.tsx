@@ -21,6 +21,14 @@ export async function generateStaticParams() {
   }));
 }
 
+const projectGalleryImages = [
+  "/Firststep/1.jpg",
+  "/Firststep/2.jpg",
+  "/Firststep/3.jpg",
+  "/Firststep/4.jpg",
+  "/Firststep/5.jpg",
+];
+
 export default function ProjectPage({ params }: { params: ProjectPageParams }) {
   const project = getProjectById(params.id);
 
@@ -59,16 +67,16 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
 
         <Carousel className="aspect-[16/9] w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
           <CarouselContent>
-            {Array.from({ length: 5 }).map((_, index) => (
+            {projectGalleryImages.map((src, index) => (
               <CarouselItem key={index}>
                 <div className="relative h-full w-full">
                   <Image
-                    src="https://placehold.co/600x400.png"
+                    src={src}
                     alt={`Project image slide ${index + 1}`}
                     fill
                     className="object-cover"
                     priority={index === 0}
-                    data-ai-hint="project showcase"
+                    data-ai-hint="project detail"
                   />
                 </div>
               </CarouselItem>
