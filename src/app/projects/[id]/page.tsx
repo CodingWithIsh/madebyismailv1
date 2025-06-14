@@ -38,7 +38,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
         <h1 className="text-3xl font-bold mb-4">Project Not Found</h1>
         <p className="text-muted-foreground mb-6">Sorry, we couldn't find the project you're looking for.</p>
         <Link href="/">
-          <Button variant="default"> {/* Removed asChild for direct Button usage */}
+          <Button variant="default">
             <ArrowLeft size={16} className="mr-2" /> Back to Home
           </Button>
         </Link>
@@ -49,7 +49,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
       <Link href="/">
-         <Button variant="outline" className="mb-8 group"> {/* Removed asChild */}
+         <Button variant="outline" className="mb-8 group">
             <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform duration-300" /> Back to Projects
           </Button>
       </Link>
@@ -65,14 +65,14 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           </div>
         </header>
 
-        <Carousel className="aspect-[16/9] w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
+        <Carousel className="aspect-[16/9] w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border relative">
           <CarouselContent>
             {projectGalleryImages.map((src, index) => (
               <CarouselItem key={index}>
                 <div className="relative h-full w-full">
                   <Image
                     src={src}
-                    alt={`Project image slide ${index + 1}`}
+                    alt={`Project image slide ${index + 1} for ${project.title}`}
                     fill
                     className="object-cover"
                     priority={index === 0}
@@ -82,8 +82,8 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10" />
+          <CarouselNext className="right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10" />
         </Carousel>
         
         <Card className="mb-12 bg-card shadow-sm">
@@ -123,7 +123,6 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           </div>
         </section>
 
-        {/* Conditional rendering for additional gallery images if they exist */}
         {project.caseStudy.images && project.caseStudy.images.length > 0 && (
           <>
             <Separator className="my-12" />
