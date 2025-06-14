@@ -13,7 +13,7 @@ interface ProjectShowcaseItemProps {
 export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseItemProps) {
   const isReversed = index % 2 !== 0;
 
-  // Determine link properties based on project ID or default behavior
+  // Determine link properties for the text link based on project ID or default behavior
   let linkText: string;
   let LinkIconComponent: React.ElementType;
   let actualHref: string;
@@ -29,7 +29,7 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
   } else if (project.id === 'calm-london') {
     linkText = "Visit Website";
     LinkIconComponent = ExternalLinkIcon;
-    actualHref = project.externalUrl || `/projects/${project.id}`; // Fallback if externalUrl is somehow missing
+    actualHref = project.externalUrl || `/projects/${project.id}`; 
     isExternalLink = !!project.externalUrl;
     ActualLinkComponent = project.externalUrl ? 'a' : Link;
   } else {
@@ -64,10 +64,15 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          {/* Image is now always in a div, not a Link */}
-          <div className={imageContainerClasses}>
-            {projectImageElement}
-          </div>
+          {project.id === 'first-step-digital' ? (
+            <Link href={`/projects/${project.id}`} className={imageContainerClasses}>
+              {projectImageElement}
+            </Link>
+          ) : (
+            <div className={imageContainerClasses}>
+              {projectImageElement}
+            </div>
+          )}
         </div>
         <div className="md:w-1/2 w-full md:px-4">
           <h3 className="text-3xl lg:text-4xl font-headline text-foreground mb-2">{project.title}</h3>
