@@ -7,7 +7,7 @@ export const projects: Project[] = [
     title: 'Calm London',
     type: 'Branding',
     shortDescription: 'A serene and minimalist brand identity created for Calm London, reflecting tranquility and modern elegance.',
-    imageUrl: '/calm.jpg', // Changed from /project-calm-london.jpg
+    imageUrl: '/calm.jpg',
     imageAlt: 'Calm London branding and logo',
     aiHint: 'minimalist logo wellness',
     keywords: ['branding', 'logo design', 'minimalist', 'wellness', 'identity design', 'london'],
@@ -53,52 +53,6 @@ export const projects: Project[] = [
         { url: '/Firststep/3.jpg', alt: 'Secure contact form example on a First Step Digital therapist website', hint: 'secure contact form' },
         { url: '/Firststep/4.jpg', alt: 'Mobile responsive view of a therapist website', hint: 'mobile responsive' },
       ],
-    },
-  },
-  {
-    id: 'tech-startup-branding',
-    title: 'Tech Startup Branding',
-    type: 'Branding',
-    shortDescription: 'A complete branding identity for an innovative tech startup.',
-    imageUrl: 'https://placehold.co/600x400.png',
-    imageAlt: 'Tech startup logo and brand elements',
-    aiHint: 'tech logo',
-    keywords: ['branding', 'logo design', 'identity', 'tech', 'startup'],
-    caseStudy: {
-      problem: 'A new AI-driven analytics startup needed a strong brand identity to stand out in a competitive market and communicate its innovative value proposition.',
-      solution: 'We developed a comprehensive brand strategy, including a memorable logo, a vibrant color palette, modern typography, and a set of versatile brand guidelines. The identity was designed to convey intelligence, dynamism, and trustworthiness.',
-      process: [
-        'Held discovery workshops with the client to understand their vision, target audience, and competitive landscape.',
-        'Explored multiple visual concepts, iterating based on client feedback.',
-        'Designed a full suite of brand assets, including business cards, presentation templates, and social media graphics.',
-        'Created detailed brand guidelines to ensure consistent application across all touchpoints.'
-      ],
-      impact: 'The new branding helped the startup secure initial funding, attract top talent, and generate significant buzz at industry events. It provided a professional and cohesive image that resonated with investors and early adopters.',
-       images: [
-        { url: 'https://placehold.co/800x600.png', alt: 'Logo variations', hint: 'logo variations' },
-        { url: 'https://placehold.co/800x600.png', alt: 'Brand guidelines document', hint: 'brand guidelines' },
-      ],
-    },
-  },
-  {
-    id: 'eco-friendly-packaging',
-    title: 'Eco-Friendly Packaging Design',
-    type: 'Branding',
-    shortDescription: 'Sustainable and attractive packaging for an organic food company.',
-    imageUrl: 'https://placehold.co/600x400.png',
-    imageAlt: 'Eco-friendly packaging design',
-    aiHint: 'eco packaging',
-    keywords: ['packaging', 'sustainable design', 'organic', 'branding', ' FMCG'],
-    caseStudy: {
-      problem: 'An organic food company wanted to refresh its packaging to better reflect its commitment to sustainability and appeal to environmentally-conscious consumers, without compromising on shelf appeal.',
-      solution: 'We designed a new line of packaging using recycled materials and minimalist aesthetics. The design emphasized natural textures and earthy tones, with clear communication of a product\'s organic and eco-friendly attributes.',
-      process: [
-        'Researched sustainable materials and printing techniques.',
-        'Developed concepts that balanced eco-friendliness with brand visibility.',
-        'Created die-lines and 3D mockups for client approval.',
-        'Worked with printers to ensure the final product met quality and sustainability standards.'
-      ],
-      impact: 'The new packaging was well-received by consumers, leading to a 15% increase in sales. The company also received positive media coverage for its commitment to sustainable practices.',
     },
   },
 ];
