@@ -7,7 +7,7 @@ export const projects: Project[] = [
     title: 'Calm London',
     type: 'Branding',
     shortDescription: 'A serene and minimalist brand identity created for Calm London, reflecting tranquility and modern elegance.',
-    imageUrl: '/calm.jpg', // Using the direct public path
+    imageUrl: '/Firststep/1.jpg', // Using the direct public path
     imageAlt: 'Calm London branding and logo',
     aiHint: 'minimalist logo wellness',
     keywords: ['branding', 'logo design', 'minimalist', 'wellness', 'identity design', 'london'],
