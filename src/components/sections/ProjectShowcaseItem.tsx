@@ -19,9 +19,8 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          <Link
-            href={`/projects/${project.id}`} // Image and title always link to internal case study
-            className="block rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-border focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+          <div
+            className="block rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-border"
           >
             <Image
               src={project.imageUrl}
@@ -32,7 +31,7 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               data-ai-hint={project.aiHint || project.type.toLowerCase()}
               priority={index < 2}
             />
-          </Link>
+          </div>
         </div>
         <div className="md:w-1/2 w-full md:px-4">
           <h3 className="text-3xl lg:text-4xl font-headline text-foreground mb-2">{project.title}</h3>
