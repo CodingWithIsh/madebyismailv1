@@ -1,5 +1,5 @@
 
-import { getProjectById } from '@/lib/projects';
+import { getProjectById, projects as staticProjectsList } from '@/lib/projects';
 import type { Project } from '@/lib/types';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -15,9 +15,7 @@ interface ProjectPageParams {
 }
 
 export async function generateStaticParams() {
-  // Dynamically import projects for generateStaticParams
-  const { projects } = await import('@/lib/projects');
-  return projects.map((project) => ({
+  return staticProjectsList.map((project) => ({
     id: project.id,
   }));
 }
@@ -31,7 +29,10 @@ const projectGalleryImages = [
 ];
 
 export default async function ProjectPage({ params }: { params: ProjectPageParams }) {
-  const project = getProjectById(params.id);
+  const { id } = params;
+
+  // Speculative fix for "params should be awaited" error by wrapping sync call in async IIFE
+  const project = await (async () => getProjectById(id))();
 
   if (!project) {
     return (
