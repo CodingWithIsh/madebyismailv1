@@ -8,8 +8,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-// Carousel imports are no longer needed
-// import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 interface ProjectPageParams {
   id: string;
@@ -39,14 +38,6 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
     );
   }
 
-  const isCalmLondon = project.id === 'calm-london-branding';
-  // For Calm London, use the direct image from public folder.
-  // For other projects, use project.imageUrl.
-  const mainImageUrl = isCalmLondon ? "/calm.jpg" : project.imageUrl;
-  const mainImageAlt = isCalmLondon ? "Calm London main brand image" : project.imageAlt;
-  const mainImageAiHint = isCalmLondon ? "main brand" : (project.aiHint || project.type.toLowerCase());
-
-
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
       <Link href="/">
@@ -66,16 +57,26 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
           </div>
         </header>
 
-        <div className="aspect-[16/9] relative w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
-            <Image
-              src={mainImageUrl}
-              alt={mainImageAlt}
-              fill
-              className="object-cover"
-              priority
-              data-ai-hint={mainImageAiHint}
-            />
-        </div>
+        <Carousel className="aspect-[16/9] w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border">
+          <CarouselContent>
+            {Array.from({ length: 5 }).map((_, index) => (
+              <CarouselItem key={index}>
+                <div className="relative h-full w-full">
+                  <Image
+                    src="https://placehold.co/600x400.png"
+                    alt={`Project image slide ${index + 1}`}
+                    fill
+                    className="object-cover"
+                    priority={index === 0}
+                    data-ai-hint="project showcase"
+                  />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
         
         <Card className="mb-12 bg-card shadow-sm">
           <CardHeader>
