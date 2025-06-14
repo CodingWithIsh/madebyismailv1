@@ -64,15 +64,10 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          {project.id === 'calm-london' ? (
-            <div className={imageContainerClasses}>
-              {projectImageElement}
-            </div>
-          ) : (
-            <Link href={`/projects/${project.id}`} className={imageContainerClasses}>
-              {projectImageElement}
-            </Link>
-          )}
+          {/* Image is now always in a div, not a Link */}
+          <div className={imageContainerClasses}>
+            {projectImageElement}
+          </div>
         </div>
         <div className="md:w-1/2 w-full md:px-4">
           <h3 className="text-3xl lg:text-4xl font-headline text-foreground mb-2">{project.title}</h3>
