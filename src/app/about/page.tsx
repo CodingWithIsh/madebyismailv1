@@ -21,11 +21,10 @@ export default function AboutPage() {
       <Card className="bg-card overflow-hidden md:flex shadow-sm">
         <div className="md:w-1/3 relative min-h-[300px] md:min-h-0">
           <Image
-            src="https://placehold.co/400x500.png"
+            src="/Profile.jpg"
             alt="Ismail Yusuf - Artist / Designer"
             fill
             className="object-cover"
-            data-ai-hint="artist designer portrait"
           />
         </div>
         <div className="md:w-2/3">
