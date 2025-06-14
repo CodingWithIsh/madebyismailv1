@@ -4,7 +4,6 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 
-// Updated to use local images from /public/Firststep/
 const carouselImages = [
   { src: '/Firststep/1.jpg', alt: 'Project image 1', hint: 'project detail' },
   { src: '/Firststep/2.jpg', alt: 'Project image 2', hint: 'project feature' },
@@ -39,23 +38,23 @@ export default function ProjectImageCarousel() {
       <div 
         ref={carouselRef} 
         className="carousel flex overflow-x-hidden scroll-smooth snap-x snap-mandatory"
-        style={{ scrollSnapType: 'x mandatory' }} // Ensure scroll snapping behavior
+        style={{ scrollSnapType: 'x mandatory' }}
       >
         {carouselImages.map((image, index) => (
           <div 
             key={index} 
             className="carousel-item w-full flex-shrink-0 snap-start"
-            style={{ scrollSnapAlign: 'start' }} // Ensure each item snaps correctly
+            style={{ scrollSnapAlign: 'start' }}
           >
             <Image
               src={image.src}
               alt={image.alt}
               width={800} 
               height={600} 
-              className="w-full h-96 object-cover" //  h-96 maintains aspect ratio with width 800
+              className="w-full h-auto object-contain" 
               data-ai-hint={image.hint}
               priority={index === 0}
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" // Example sizes, adjust as needed
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 800px"
             />
           </div>
         ))}
@@ -88,3 +87,4 @@ export default function ProjectImageCarousel() {
     </div>
   );
 }
+
