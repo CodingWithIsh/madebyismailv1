@@ -4,10 +4,13 @@
 import React, { useRef } from 'react';
 import Image from 'next/image';
 
+// Updated to use local images from /public/Firststep/
 const carouselImages = [
-  { src: 'https://source.unsplash.com/random/800x600?sig=1', alt: 'Carousel Image 1', hint: 'abstract design' },
-  { src: 'https://source.unsplash.com/random/800x600?sig=2', alt: 'Carousel Image 2', hint: 'modern architecture' },
-  { src: 'https://source.unsplash.com/random/800x600?sig=3', alt: 'Carousel Image 3', hint: 'nature landscape' },
+  { src: '/Firststep/1.jpg', alt: 'Project image 1', hint: 'project detail' },
+  { src: '/Firststep/2.jpg', alt: 'Project image 2', hint: 'project feature' },
+  { src: '/Firststep/3.jpg', alt: 'Project image 3', hint: 'project mockup' },
+  { src: '/Firststep/4.jpg', alt: 'Project image 4', hint: 'project design' },
+  { src: '/Firststep/5.jpg', alt: 'Project image 5', hint: 'project interface' },
 ];
 
 export default function ProjectImageCarousel() {
@@ -49,15 +52,16 @@ export default function ProjectImageCarousel() {
               alt={image.alt}
               width={800} 
               height={600} 
-              className="w-full h-96 object-cover"
+              className="w-full h-96 object-cover" //  h-96 maintains aspect ratio with width 800
               data-ai-hint={image.hint}
               priority={index === 0}
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" // Example sizes, adjust as needed
             />
           </div>
         ))}
       </div>
 
-      <div className="absolute inset-y-0 left-0 flex items-center justify-start pl-4">
+      <div className="absolute inset-y-0 left-0 flex items-center justify-start pl-4 z-10">
         <button
           onClick={scrollPrev}
           className="carousel-control-prev bg-gray-800 hover:bg-gray-700 text-white rounded-full p-2 focus:outline-none opacity-75 hover:opacity-100 transition-opacity"
@@ -69,7 +73,7 @@ export default function ProjectImageCarousel() {
           </svg>
         </button>
       </div>
-      <div className="absolute inset-y-0 right-0 flex items-center justify-end pr-4">
+      <div className="absolute inset-y-0 right-0 flex items-center justify-end pr-4 z-10">
         <button
           onClick={scrollNext}
           className="carousel-control-next bg-gray-800 hover:bg-gray-700 text-white rounded-full p-2 focus:outline-none opacity-75 hover:opacity-100 transition-opacity"
