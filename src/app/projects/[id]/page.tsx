@@ -15,6 +15,7 @@ interface ProjectPageParams {
 }
 
 export async function generateStaticParams() {
+  // Dynamically import projects for generateStaticParams
   const { projects } = await import('@/lib/projects');
   return projects.map((project) => ({
     id: project.id,
@@ -29,7 +30,7 @@ const projectGalleryImages = [
   "/Firststep/5.jpg",
 ];
 
-export default function ProjectPage({ params }: { params: ProjectPageParams }) {
+export default async function ProjectPage({ params }: { params: ProjectPageParams }) {
   const project = getProjectById(params.id);
 
   if (!project) {
@@ -77,6 +78,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
                     className="object-cover"
                     priority={index === 0}
                     data-ai-hint="project detail"
+                    sizes="100vw"
                   />
                 </div>
               </CarouselItem>
@@ -137,6 +139,7 @@ export default function ProjectPage({ params }: { params: ProjectPageParams }) {
                       fill
                       className="object-cover"
                       data-ai-hint={img.hint || 'design detail'}
+                      sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
                 ))}
