@@ -8,7 +8,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
+import ProjectImageCarousel from '@/components/sections/ProjectImageCarousel'; // Import the new component
 
 interface ProjectPageParams {
   id: string;
@@ -20,18 +20,8 @@ export async function generateStaticParams() {
   }));
 }
 
-const projectGalleryImages = [
-  "/Firststep/1.jpg",
-  "/Firststep/2.jpg",
-  "/Firststep/3.jpg",
-  "/Firststep/4.jpg",
-  "/Firststep/5.jpg",
-];
-
 export default async function ProjectPage({ params }: { params: ProjectPageParams }) {
   const { id } = params;
-
-  // Speculative fix for "params should be awaited" error by wrapping sync call in async IIFE
   const project = await (async () => getProjectById(id))();
 
   if (!project) {
@@ -47,6 +37,16 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
       </div>
     );
   }
+
+  // Prepare images for the carousel if they exist, otherwise use placeholders (handled in ProjectImageCarousel)
+  // const carouselImages = project.caseStudy.images && project.caseStudy.images.length > 0 
+  //   ? project.caseStudy.images 
+  //   : [
+  //       { url: 'https://source.unsplash.com/random/800x600?sig=1', alt: 'Placeholder Image 1', hint: 'abstract design' },
+  //       { url: 'https://source.unsplash.com/random/800x600?sig=2', alt: 'Placeholder Image 2', hint: 'modern architecture' },
+  //       { url: 'https://source.unsplash.com/random/800x600?sig=3', alt: 'Placeholder Image 3', hint: 'nature landscape' },
+  //     ];
+
 
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
@@ -67,27 +67,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
           </div>
         </header>
 
-        <Carousel className="aspect-[16/9] w-full rounded-md overflow-hidden shadow-sm mb-12 border border-border relative">
-          <CarouselContent>
-            {projectGalleryImages.map((src, index) => (
-              <CarouselItem key={index}>
-                <div className="relative h-full w-full">
-                  <Image
-                    src={src}
-                    alt={`Project image slide ${index + 1} for ${project.title}`}
-                    fill
-                    className="object-cover"
-                    priority={index === 0}
-                    data-ai-hint="project detail"
-                    sizes="100vw"
-                  />
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10" />
-          <CarouselNext className="right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10" />
-        </Carousel>
+        <ProjectImageCarousel />
         
         <Card className="mb-12 bg-card shadow-sm">
           <CardHeader>
