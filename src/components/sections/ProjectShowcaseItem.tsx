@@ -14,6 +14,7 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
   const isReversed = index % 2 !== 0;
   const linkHref = project.externalUrl || `/projects/${project.id}`;
   const isExternal = !!project.externalUrl;
+  const LinkComponent = isExternal ? 'a' : Link;
 
   return (
     <article>
@@ -44,25 +45,19 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               </Badge>
             ))}
           </div>
-          {isExternal ? (
-            <a
-              href={linkHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
-            >
-              Visit Website
+          <LinkComponent
+            href={linkHref}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
+            className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
+          >
+            Learn more
+            {isExternal ? (
               <ExternalLinkIcon size={18} className="ml-2 transform group-hover:scale-110 transition-transform duration-300" />
-            </a>
-          ) : (
-            <Link
-              href={linkHref}
-              className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
-            >
-              Visit Website
+            ) : (
               <ArrowRight size={18} className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300" />
-            </Link>
-          )}
+            )}
+          </LinkComponent>
         </div>
       </div>
     </article>
