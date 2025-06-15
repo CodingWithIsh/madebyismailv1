@@ -49,9 +49,9 @@ export const projects: Project[] = [
       ],
       impact: 'First Step Digital empowers therapists with a distinctive and professional online presence that instills confidence and trust in potential clients. This facilitates the crucial first step in their therapeutic journey, ultimately helping therapists to grow their practice and reach more individuals in need of support.',
       images: [
-        { url: '/Firststep/2.jpg', alt: 'Example of a calming website design for therapists by First Step Digital', hint: 'therapy website homepage' },
-        { url: '/Firststep/3.jpg', alt: 'Secure contact form example on a First Step Digital therapist website', hint: 'secure contact form' },
-        { url: '/Firststep/4.jpg', alt: 'Mobile responsive view of a therapist website', hint: 'mobile responsive' },
+        { url: '/Firststep/Aboutme.png', alt: 'First Step Digital - About Me page section', hint: 'about page' },
+        { url: '/Firststep/services.png', alt: 'First Step Digital - Services page section', hint: 'services section' },
+        { url: '/Firststep/Resources.png', alt: 'First Step Digital - Resources page section', hint: 'resources page' },
       ],
     },
   },
