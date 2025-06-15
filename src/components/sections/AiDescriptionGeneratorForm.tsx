@@ -13,8 +13,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { handleGenerateDescriptionAction, type AiGeneratorState } from '@/lib/actions';
-import { GenerateProjectDescriptionInputSchema } from '@/ai/flows/generate-project-description'; // Using the schema from the flow
-import type { GenerateProjectDescriptionInput } from '@/ai/flows/generate-project-description';
+import { GenerateProjectDescriptionInputSchema, type GenerateProjectDescriptionInput } from '@/ai/schemas/project-description-schemas'; // Updated import
 import { Loader2, Wand2, UploadCloud, XCircle } from 'lucide-react';
 
 // Refine schema for form, image data is handled separately
