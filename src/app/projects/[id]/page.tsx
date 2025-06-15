@@ -8,7 +8,8 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import ProjectImageCarousel from '@/components/sections/ProjectImageCarousel'; // Import the new component
+import ProjectImageCarousel from '@/components/sections/ProjectImageCarousel';
+import ProjectGalleryClient from '@/components/sections/ProjectGalleryClient'; // Import the new client component
 
 interface ProjectPageParams {
   id: string;
@@ -37,16 +38,6 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
       </div>
     );
   }
-
-  // Prepare images for the carousel if they exist, otherwise use placeholders (handled in ProjectImageCarousel)
-  // const carouselImages = project.caseStudy.images && project.caseStudy.images.length > 0 
-  //   ? project.caseStudy.images 
-  //   : [
-  //       { url: 'https://source.unsplash.com/random/800x600?sig=1', alt: 'Placeholder Image 1', hint: 'abstract design' },
-  //       { url: 'https://source.unsplash.com/random/800x600?sig=2', alt: 'Placeholder Image 2', hint: 'modern architecture' },
-  //       { url: 'https://source.unsplash.com/random/800x600?sig=3', alt: 'Placeholder Image 3', hint: 'nature landscape' },
-  //     ];
-
 
   return (
     <div className="max-w-4xl mx-auto py-8 space-y-12">
@@ -111,20 +102,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
             <Separator className="my-12" />
             <section>
               <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary-foreground">Project Gallery</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {project.caseStudy.images.map((img, index) => (
-                  <div key={index} className="aspect-video relative rounded-md overflow-hidden shadow-sm border border-border">
-                    <Image
-                      src={img.url}
-                      alt={img.alt}
-                      fill
-                      className="object-cover"
-                      data-ai-hint={img.hint || 'design detail'}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                ))}
-              </div>
+              <ProjectGalleryClient images={project.caseStudy.images} />
             </section>
           </>
         )}
