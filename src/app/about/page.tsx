@@ -22,7 +22,7 @@ export default function AboutPage() {
       <Card className="bg-card overflow-hidden md:flex shadow-sm">
         <div className="md:w-1/3 relative min-h-[300px] md:min-h-0">
           <Image
-            src="/Profile.png"
+            src="/Profile1.png"
             alt="Ismail Yusuf - Artist / Designer"
             fill
             className="object-cover"
