@@ -12,7 +12,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'], // Changed to Inter
+        headline: ['DM Serif Display', 'serif'], // Reverted headline font
         code: ['monospace', 'monospace'],
       },
       colors: {

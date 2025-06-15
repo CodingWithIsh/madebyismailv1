@@ -14,27 +14,27 @@
     --popover: 0 0% 2%;
     --popover-foreground: 0 0% 100%;
 
-    --primary: 120 100% 20%; /* Dark Green, kept as per previous PRD interpretation */
+    --primary: 340 90% 60%; /* Example: Hot Pink - adjust if this was meant for the green theme */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 4.8% 95.9%; /* Default ShadCN Secondary, may need review if a specific color is desired */
+    --secondary: 240 4.8% 95.9%; /* Default ShadCN Secondary */
     --secondary-foreground: 0 0% 100%;
 
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 0 0% 100%;
 
-    --accent: 120 61% 50%; /* Bright Lime Green, kept as per previous PRD interpretation */
-    --accent-foreground: 0 0% 0%; /* Black text on lime green for contrast */
+    --accent: 200 100% 70%; /* Example: Baby Blue - adjust if this was meant for the green theme */
+    --accent-foreground: 0 0% 0%; /* Black text on accent for contrast */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 120 61% 50%; /* Matches new accent */
+    --ring: 200 100% 70%; /* Matches new accent */
 
-    --chart-1: 120 61% 60%;
-    --chart-2: 180 70% 40%;
+    --chart-1: 200 80% 70%;
+    --chart-2: 340 70% 60%;
     --chart-3: 30 80% 50%;
     --chart-4: 280 50% 45%;
     --chart-5: 210 60% 35%;
