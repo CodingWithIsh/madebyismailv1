@@ -12,7 +12,7 @@ const carouselImages = [
   { src: '/Firststep/5.jpg', alt: 'First Step Digital - Project image 5', hint: 'user interface' },
 ];
 
-const AUTOPLAY_INTERVAL = 4000; // milliseconds
+const AUTOPLAY_INTERVAL = 6000; // milliseconds
 
 export default function ProjectImageCarousel() {
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -84,7 +84,7 @@ export default function ProjectImageCarousel() {
               src={image.src}
               alt={image.alt}
               fill 
-              className="object-cover" 
+              className="object-contain" 
               data-ai-hint={image.hint}
               priority={index === 0} 
               sizes="(max-width: 768px) 100vw, 800px" 
