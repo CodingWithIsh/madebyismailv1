@@ -1,3 +1,4 @@
+
 import ContactForm from '@/components/sections/ContactForm';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
@@ -22,15 +23,15 @@ export default function ContactPage() {
           <ul className="space-y-4">
             <li className="flex items-center space-x-3">
               <Mail className="text-accent" size={24} />
-              <span className="text-muted-foreground hover:text-accent transition-colors"><a href="mailto:hello@ismail-yusuf.com">hello@ismail-yusuf.com</a></span>
+              <span className="text-muted-foreground hover:text-accent transition-colors"><a href="mailto:Ismailxyusuf@gmail.com">Ismailxyusuf@gmail.com</a></span>
             </li>
             <li className="flex items-center space-x-3">
               <Phone className="text-accent" size={24} />
-              <span className="text-muted-foreground hover:text-accent transition-colors"><a href="tel:+1234567890">+1 (234) 567-890</a></span>
+              <span className="text-muted-foreground hover:text-accent transition-colors"><a href="tel:+447759431552">+44 7759 431552</a></span>
             </li>
             <li className="flex items-center space-x-3">
               <MapPin className="text-accent" size={24} />
-              <span className="text-muted-foreground">Art Studio Lane, Creativity City, USA</span>
+              <span className="text-muted-foreground">Hither Green, London</span>
             </li>
           </ul>
         </div>
