@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PenTool, Palette, Code, Layers, Lightbulb, CheckCircle } from 'lucide-react';
@@ -21,7 +22,7 @@ export default function AboutPage() {
       <Card className="bg-card overflow-hidden md:flex shadow-sm">
         <div className="md:w-1/3 relative min-h-[300px] md:min-h-0">
           <Image
-            src="/Profile.jpg"
+            src="/Profile.png"
             alt="Ismail Yusuf - Artist / Designer"
             fill
             className="object-cover"
