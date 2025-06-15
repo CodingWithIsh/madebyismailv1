@@ -1,6 +1,7 @@
 
 'use client';
 
+import React from 'react'; // Added React import
 import Image from 'next/image';
 import type { ComponentProps } from 'react';
 import { Button } from './button';
