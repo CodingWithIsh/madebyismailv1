@@ -26,12 +26,12 @@ export default function Header() {
           <Image
             src="/Ismail3.png"
             alt="Ismail Yusuf Logo"
-            width={100} 
+            width={100}
             height={32}
-            priority 
+            priority
             className="bg-transparent"
             data-ai-hint="logo signature"
-            
+
           />
         </Link>
 
@@ -64,7 +64,7 @@ export default function Header() {
             </a>
           ))}
         </div>
-        
+
         {/* Mobile Menu Button (Basic structure) */}
         <div className="md:hidden">
           {/* You would typically implement a Sheet or Dropdown for the mobile menu here */}
