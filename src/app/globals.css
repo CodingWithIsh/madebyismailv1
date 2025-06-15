@@ -5,53 +5,53 @@
 
 @layer base {
   :root {
-    --background: 0 0% 2%; /* #050505 */
-    --foreground: 0 0% 98%; 
+    --background: 0 0% 0%; /* Black */
+    --foreground: 0 0% 100%; /* White */
 
     --card: 240 10% 10%; 
-    --card-foreground: 0 0% 98%;
+    --card-foreground: 0 0% 100%; /* White */
 
     --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --popover-foreground: 0 0% 100%; /* White */
 
-    --primary: 330 85% 55%; /* Vibrant Pink */
-    --primary-foreground: 0 0% 100%; 
+    --primary: 120 100% 20%; /* Dark Green (#006400) */
+    --primary-foreground: 0 0% 100%; /* White */
 
     --secondary: 240 5% 12%; 
-    --secondary-foreground: 0 0% 90%;
+    --secondary-foreground: 0 0% 100%; /* White */
 
     --muted: 240 5% 12%;
-    --muted-foreground: 0 0% 60%; 
+    --muted-foreground: 0 0% 100%; /* White */
 
-    --accent: 330 85% 55%; /* Vibrant Pink */
-    --accent-foreground: 0 0% 100%; 
+    --accent: 120 61% 50%; /* Bright Lime Green (#32CD32) */
+    --accent-foreground: 0 0% 100%; /* White */
 
     --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 0 0% 100%; /* White */
 
     --border: 240 5% 15%; 
     
     --input: 240 5% 10%; 
-    --input-foreground: 0 0% 95%;
+    --input-foreground: 0 0% 100%; /* White */
 
-    --ring: 330 85% 60%; 
+    --ring: 120 61% 55%; /* Lime green based for focus rings */
 
-    --chart-1: 330 70% 50%;
-    --chart-2: 210 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --chart-1: 120 61% 60%; /* Adjusted to lime green theme */
+    --chart-2: 120 70% 40%; /* Adjusted to shades of green */
+    --chart-3: 90 50% 50%;  /* Adjusted to complementary green/yellow */
+    --chart-4: 150 50% 45%; /* Adjusted to shades of green/teal */
+    --chart-5: 120 50% 35%; /* Adjusted to darker green */
 
     --radius: 0.1rem; 
 
     --sidebar-background: 240 10% 2.5%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 330 85% 55%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-foreground: 0 0% 100%; /* White */
+    --sidebar-primary: 120 100% 20%; /* Dark Green */
+    --sidebar-primary-foreground: 0 0% 100%; /* White */
     --sidebar-accent: 240 10% 8%;
-    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-accent-foreground: 0 0% 100%; /* White */
     --sidebar-border: 240 5% 12%;
-    --sidebar-ring: 330 85% 60%;
+    --sidebar-ring: 120 61% 55%; /* Lime green based */
   }
 }
 
@@ -62,22 +62,22 @@
   }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden; /* Prevent horizontal scroll from animations */
-    position: relative; /* For z-indexing context if needed by children */
+    overflow-x: hidden; 
+    position: relative; 
   }
   html {
     overflow-x: hidden;
   }
 }
 
-/* New Interactive Background Styles */
+/* Interactive Background Styles - Kept as is, colors are self-contained or use existing CSS vars */
 .gradient-background {
-    position: fixed; /* Changed from absolute to fixed */
+    position: fixed; 
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh; /* Changed to 100vh */
-    z-index: 0; /* Lowered to be behind content */
+    height: 100vh; 
+    z-index: 0; 
     overflow: hidden;
 }
 
@@ -90,7 +90,7 @@
 .sphere-1 {
     width: 40vw;
     height: 40vw;
-    background: linear-gradient(40deg, rgba(255, 0, 128, 0.8), rgba(255, 102, 0, 0.4));
+    background: linear-gradient(40deg, hsla(var(--accent) / 0.6), hsla(var(--primary) / 0.4)); /* Using theme colors */
     top: -10%;
     left: -10%;
     animation: float-1 15s ease-in-out infinite alternate;
@@ -99,7 +99,7 @@
 .sphere-2 {
     width: 45vw;
     height: 45vw;
-    background: linear-gradient(240deg, rgba(72, 0, 255, 0.8), rgba(0, 183, 255, 0.4));
+    background: linear-gradient(240deg, hsla(var(--primary) / 0.5), hsla(var(--accent) / 0.3)); /* Using theme colors */
     bottom: -20%;
     right: -10%;
     animation: float-2 18s ease-in-out infinite alternate;
@@ -108,65 +108,66 @@
 .sphere-3 {
     width: 30vw;
     height: 30vw;
-    background: linear-gradient(120deg, rgba(133, 89, 255, 0.5), rgba(98, 216, 249, 0.3));
+    background: linear-gradient(120deg, hsla(var(--accent) / 0.4), hsla(var(--primary) / 0.2));/* Using theme colors */
     top: 60%;
     left: 20%;
     animation: float-3 20s ease-in-out infinite alternate;
 }
 
+
 .noise-overlay {
-    position: fixed; /* Changed from absolute to fixed */
+    position: fixed; 
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh; /* Changed to 100vh */
+    height: 100vh; 
     opacity: 0.05;
-    z-index: 1; /* Adjusted z-index */
+    z-index: 1; 
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     pointer-events: none;
 }
 
 .grid-overlay {
-    position: fixed; /* Changed from absolute to fixed */
+    position: fixed; 
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh; /* Changed to 100vh */
+    height: 100vh; 
     background-size: 40px 40px;
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    z-index: 0; /* Adjusted z-index */
+        linear-gradient(to right, hsla(var(--foreground) / 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, hsla(var(--foreground) / 0.03) 1px, transparent 1px);
+    z-index: 0; 
     pointer-events: none;
 }
 
 .glow {
-    position: fixed; /* Changed from absolute to fixed */
+    position: fixed; 
     width: 40vw;
     height: 40vh;
-    background: radial-gradient(circle, rgba(72, 0, 255, 0.15), transparent 70%);
+    background: radial-gradient(circle, hsla(var(--accent) / 0.15), transparent 70%); /* Using accent color */
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 0; /* Adjusted z-index */
+    z-index: 0; 
     animation: pulse 8s infinite alternate;
     filter: blur(30px);
     pointer-events: none;
 }
 
 .particles-container {
-    position: fixed; /* Changed from absolute to fixed */
+    position: fixed; 
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh; /* Changed to 100vh */
-    z-index: 1; /* Adjusted z-index */
+    height: 100vh; 
+    z-index: 1; 
     pointer-events: none;
 }
 
 .particle {
     position: absolute;
-    background: hsl(var(--foreground)); /* Changed from accent to foreground for white color */
+    background: hsl(var(--foreground)); 
     border-radius: 50%;
     opacity: 0;
     pointer-events: none;
@@ -176,18 +177,18 @@
 #loading-screen {
   position: fixed;
   inset: 0;
-  z-index: 9999; /* Ensure it's on top */
+  z-index: 9999; 
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: hsl(0 0% 0%); /* Changed to pure black */
-  transition: opacity 0.5s ease-in-out; /* For fade-out */
+  background-color: hsl(var(--background)); /* Use theme background */
+  transition: opacity 0.5s ease-in-out; 
 }
 
 #loading-screen .animation-container {
-  /* You can add specific styles to the container if needed */
+  
 }
 
 #loading-screen iframe {
-  border: none; /* Remove border from iframe if used */
+  border: none; 
 }
