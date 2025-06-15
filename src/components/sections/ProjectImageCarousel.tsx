@@ -51,7 +51,7 @@ export default function ProjectImageCarousel() {
               alt={image.alt}
               width={800}
               height={600} // Provide intrinsic aspect ratio
-              className="w-full h-auto object-contain" // Use object-contain and h-auto
+              className="w-full h-auto object-cover" // Changed from object-contain to object-cover
               data-ai-hint={image.hint}
               priority={index === 0}
               sizes="(max-width: 768px) 100vw, 800px" // Adjust sizes based on typical usage
