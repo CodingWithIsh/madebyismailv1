@@ -11,9 +11,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Reverted body and headline fonts
         body: ['Inter', 'sans-serif'],
-        headline: ['DM Serif Display', 'serif'],
+        headline: ['Inter', 'sans-serif'], // Changed to Inter as per PRD
         code: ['monospace', 'monospace'],
       },
       colors: {
@@ -67,6 +66,8 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        pink: 'hsl(var(--text-pink))',
+        'baby-blue': 'hsl(var(--text-baby-blue))',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -138,6 +139,10 @@ export default {
         'move-particle-18': 'move-frames-18 35982ms linear 30635ms infinite',
         'move-particle-19': 'move-frames-19 30308ms linear 24575ms infinite',
         'move-particle-20': 'move-frames-20 35319ms linear 35667ms infinite',
+        'float-1': 'float-1 15s ease-in-out infinite alternate',
+        'float-2': 'float-2 18s ease-in-out infinite alternate',
+        'float-3': 'float-3 20s ease-in-out infinite alternate',
+        'pulse': 'pulse 8s infinite alternate',
       },
     },
   },

@@ -5,8 +5,8 @@
 
 @layer base {
   :root {
-    --background: 0 0% 2%; /* #050505 */
-    --foreground: 0 0% 100%;
+    --background: 0 0% 2%; /* #050505 to match snippet */
+    --foreground: 0 0% 100%; /* For white text */
 
     --card: 0 0% 2%;
     --card-foreground: 0 0% 100%;
@@ -14,24 +14,24 @@
     --popover: 0 0% 2%;
     --popover-foreground: 0 0% 100%;
 
-    --primary: 340 90% 60%; /* Example: Hot Pink - adjust if this was meant for the green theme */
+    --primary: 340 90% 60%; /* Original primary color from previous state */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 4.8% 95.9%; /* Default ShadCN Secondary */
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 0 0% 100%; /* Ensure secondary text is white if needed */
 
     --muted: 240 3.7% 15.9%;
-    --muted-foreground: 0 0% 100%;
+    --muted-foreground: 0 0% 100%; /* Ensure muted text is white */
 
-    --accent: 200 100% 70%; /* Example: Baby Blue - adjust if this was meant for the green theme */
-    --accent-foreground: 0 0% 0%; /* Black text on accent for contrast */
+    --accent: 200 100% 70%; /* Original accent color from previous state */
+    --accent-foreground: 0 0% 0%; /* Black text on accent for contrast as per original */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 200 100% 70%; /* Matches new accent */
+    --ring: 200 100% 70%; /* Matches original accent */
 
     --chart-1: 200 80% 70%;
     --chart-2: 340 70% 60%;
@@ -82,7 +82,7 @@
     left: 0;
     width: 100%;
     height: 100vh;
-    z-index: 0; /* Adjusted from z-index: 1 in snippet to match original structure, content is z-10 */
+    z-index: 0;
     overflow: hidden;
 }
 
@@ -95,7 +95,7 @@
 .sphere-1 {
     width: 40vw;
     height: 40vw;
-    background: linear-gradient(40deg, rgba(255, 0, 128, 0.8), rgba(255, 102, 0, 0.4)); /* Matched snippet */
+    background: linear-gradient(40deg, rgba(255, 0, 128, 0.8), rgba(255, 102, 0, 0.4));
     top: -10%;
     left: -10%;
     animation: float-1 15s ease-in-out infinite alternate;
@@ -104,7 +104,7 @@
 .sphere-2 {
     width: 45vw;
     height: 45vw;
-    background: linear-gradient(240deg, rgba(72, 0, 255, 0.8), rgba(0, 183, 255, 0.4)); /* Matched snippet */
+    background: linear-gradient(240deg, rgba(72, 0, 255, 0.8), rgba(0, 183, 255, 0.4));
     bottom: -20%;
     right: -10%;
     animation: float-2 18s ease-in-out infinite alternate;
@@ -113,7 +113,7 @@
 .sphere-3 {
     width: 30vw;
     height: 30vw;
-    background: linear-gradient(120deg, rgba(133, 89, 255, 0.5), rgba(98, 216, 249, 0.3));/* Matched snippet */
+    background: linear-gradient(120deg, rgba(133, 89, 255, 0.5), rgba(98, 216, 249, 0.3));
     top: 60%;
     left: 20%;
     animation: float-3 20s ease-in-out infinite alternate;
@@ -121,52 +121,52 @@
 
 
 .noise-overlay {
-    position: fixed; /* Was absolute in snippet, kept fixed to cover viewport */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh; /* Was 100% in snippet */
+    height: 100vh;
     opacity: 0.05;
-    z-index: 1; /* Was 5 in snippet, adjusted to fit existing z-index layering */
+    z-index: 1;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     pointer-events: none;
 }
 
 .grid-overlay {
-    position: fixed; /* Was absolute in snippet, kept fixed */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh; /* Was 100% in snippet */
+    height: 100vh;
     background-size: 40px 40px;
     background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), /* Matched snippet */
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px); /* Matched snippet */
-    z-index: 0; /* Was 2 in snippet, adjusted */
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    z-index: 0;
     pointer-events: none;
 }
 
 .glow {
-    position: fixed; /* Was absolute in snippet, kept fixed */
+    position: fixed;
     width: 40vw;
     height: 40vh;
-    background: radial-gradient(circle, rgba(72, 0, 255, 0.15), transparent 70%); /* Matched snippet */
+    background: radial-gradient(circle, rgba(72, 0, 255, 0.15), transparent 70%);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 0; /* Was 2 in snippet, adjusted */
+    z-index: 0;
     animation: pulse 8s infinite alternate;
     filter: blur(30px);
     pointer-events: none;
 }
 
 .particles-container {
-    position: fixed; /* Was absolute in snippet, kept fixed */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100vh; /* Was 100% in snippet */
-    z-index: 1; /* Was 3 in snippet, adjusted */
+    height: 100vh;
+    z-index: 1;
     pointer-events: none;
 }
 

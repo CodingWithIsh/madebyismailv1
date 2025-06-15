@@ -12,7 +12,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['DM Serif Display', 'serif'], 
+        headline: ['Inter', 'sans-serif'], // Changed to Inter as per PRD
         code: ['monospace', 'monospace'],
       },
       colors: {
@@ -113,10 +113,6 @@ export default {
         'move-frames-18': { from: { transform: 'translate3d(84vw, 107vh, 0)' }, to: { transform: 'translate3d(32vw, -131vh, 0)' } },
         'move-frames-19': { from: { transform: 'translate3d(74vw, 107vh, 0)' }, to: { transform: 'translate3d(83vw, -122vh, 0)' } },
         'move-frames-20': { from: { transform: 'translate3d(48vw, 109vh, 0)' }, to: { transform: 'translate3d(71vw, -129vh, 0)' } },
-        'float-1': 'float-1 15s ease-in-out infinite alternate',
-        'float-2': 'float-2 18s ease-in-out infinite alternate',
-        'float-3': 'float-3 20s ease-in-out infinite alternate',
-        'pulse': 'pulse 8s infinite alternate',
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
