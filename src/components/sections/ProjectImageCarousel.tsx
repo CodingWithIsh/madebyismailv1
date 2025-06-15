@@ -34,27 +34,26 @@ export default function ProjectImageCarousel() {
   };
 
   return (
-    <div className="relative mb-12 overflow-hidden"> {/* Removed border, shadow, rounded-md */}
+    <div className="relative mb-12 overflow-hidden"> {/* Main container for carousel + buttons */}
       <div
         ref={carouselRef}
-        className="carousel flex overflow-x-hidden scroll-smooth snap-x snap-mandatory"
+        className="carousel flex overflow-x-auto scroll-smooth snap-x snap-mandatory" // overflow-x-auto for native scroll if JS fails
         style={{ scrollSnapType: 'x mandatory' }}
       >
         {carouselImages.map((image, index) => (
           <div
             key={index}
-            className="carousel-item w-full flex-shrink-0 snap-start" // Ensure items take full width and snap correctly
-            style={{ scrollSnapAlign: 'start' }}
+            className="carousel-item w-full flex-shrink-0 snap-center aspect-[4/3] relative" // Added aspect-ratio and relative, snap-center
+            style={{ scrollSnapAlign: 'center' }} // Snap to center for better alignment
           >
             <Image
               src={image.src}
               alt={image.alt}
-              width={800}
-              height={600} // Provide intrinsic aspect ratio
-              className="w-full h-auto object-cover" // Changed from object-contain to object-cover
+              fill // Use fill to cover parent
+              className="object-cover" // Image covers the container
               data-ai-hint={image.hint}
-              priority={index === 0}
-              sizes="(max-width: 768px) 100vw, 800px" // Adjust sizes based on typical usage
+              priority={index === 0} // Prioritize loading the first image
+              sizes="(max-width: 768px) 100vw, 800px" // Provide sizes for responsive optimization
             />
           </div>
         ))}
