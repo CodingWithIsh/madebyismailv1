@@ -10,6 +10,7 @@ import LoadingScreen from '@/components/layout/LoadingScreen'; // Import Loading
 export const metadata: Metadata = {
   title: 'Ismail Yusuf - Artist / Designer',
   description: 'Ismail Yusuf is an artist and designer creating engaging and beautiful digital experiences.',
+  icons: null, // Explicitly set icons to null
 };
 
 export default function RootLayout({

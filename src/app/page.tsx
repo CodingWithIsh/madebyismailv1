@@ -15,7 +15,7 @@ export default function HomePage() {
             height={128}
             priority
             data-ai-hint="logo signature"
-            className="bg-transparent"
+            
           />
         </div>
         <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
@@ -31,3 +31,4 @@ export default function HomePage() {
     </div>
   );
 }
+
