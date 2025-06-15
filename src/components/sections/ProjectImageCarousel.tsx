@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 
 const carouselImages = [
@@ -12,48 +12,82 @@ const carouselImages = [
   { src: '/Firststep/5.jpg', alt: 'First Step Digital - Project image 5', hint: 'user interface' },
 ];
 
+const AUTOPLAY_INTERVAL = 4000; // milliseconds
+
 export default function ProjectImageCarousel() {
   const carouselRef = useRef<HTMLDivElement>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+
+  const advanceSlide = useCallback((direction: 'next' | 'prev') => {
+    setCurrentIndex(prevIndex => {
+      if (direction === 'next') {
+        return (prevIndex + 1) % carouselImages.length;
+      } else {
+        return (prevIndex - 1 + carouselImages.length) % carouselImages.length;
+      }
+    });
+  }, []);
 
   const scrollPrev = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({
-        left: -carouselRef.current.offsetWidth,
-        behavior: 'smooth',
-      });
-    }
+    advanceSlide('prev');
+    resetAutoplayInterval();
   };
 
   const scrollNext = () => {
+    advanceSlide('next');
+    resetAutoplayInterval();
+  };
+
+  const resetAutoplayInterval = useCallback(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+    intervalRef.current = setInterval(() => {
+      advanceSlide('next');
+    }, AUTOPLAY_INTERVAL);
+  }, [advanceSlide]);
+
+  useEffect(() => {
+    resetAutoplayInterval();
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [resetAutoplayInterval]);
+
+  useEffect(() => {
     if (carouselRef.current) {
-      carouselRef.current.scrollBy({
-        left: carouselRef.current.offsetWidth,
+      const slideWidth = carouselRef.current.offsetWidth;
+      carouselRef.current.scrollTo({
+        left: currentIndex * slideWidth,
         behavior: 'smooth',
       });
     }
-  };
+  }, [currentIndex]);
 
   return (
     <div className="relative mb-12 overflow-hidden"> {/* Main container for carousel + buttons */}
       <div
         ref={carouselRef}
-        className="carousel flex overflow-x-auto scroll-smooth snap-x snap-mandatory" // overflow-x-auto for native scroll if JS fails
+        className="carousel flex overflow-x-auto scroll-smooth snap-x snap-mandatory"
         style={{ scrollSnapType: 'x mandatory' }}
       >
         {carouselImages.map((image, index) => (
           <div
             key={index}
-            className="carousel-item w-full flex-shrink-0 snap-center aspect-[4/3] relative" // Added aspect-ratio and relative, snap-center
-            style={{ scrollSnapAlign: 'center' }} // Snap to center for better alignment
+            className="carousel-item w-full flex-shrink-0 snap-center aspect-[4/3] relative" 
+            style={{ scrollSnapAlign: 'center' }} 
           >
             <Image
               src={image.src}
               alt={image.alt}
-              fill // Use fill to cover parent
-              className="object-cover" // Image covers the container
+              fill 
+              className="object-cover" 
               data-ai-hint={image.hint}
-              priority={index === 0} // Prioritize loading the first image
-              sizes="(max-width: 768px) 100vw, 800px" // Provide sizes for responsive optimization
+              priority={index === 0} 
+              sizes="(max-width: 768px) 100vw, 800px" 
             />
           </div>
         ))}
