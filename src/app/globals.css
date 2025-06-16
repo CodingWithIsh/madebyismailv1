@@ -88,67 +88,35 @@
 
 .gradient-sphere {
     position: absolute;
-    /* DEBUGGING: Minimal blur, visible border */
-    filter: blur(5px) !important;
-    border: 2px solid yellow !important;
+    border-radius: 50%;
+    filter: blur(50px); /* Adjusted blur */
 }
 
 .sphere-1 {
-    /* DEBUGGING: Fixed size, position, solid color, no animation/radius */
-    width: 100px !important;
-    height: 100px !important;
-    background: red !important;
-    top: 10% !important;
-    left: 10% !important;
-    animation: none !important;
-    border-radius: 0 !important;
-    /* Original styles commented out for debugging:
     width: 40vw;
     height: 40vw;
     background: linear-gradient(40deg, hsla(var(--primary), 0.8), hsla(var(--accent),0.6));
     top: -10%;
     left: -10%;
     animation: float-1 15s ease-in-out infinite alternate;
-    */
 }
 
 .sphere-2 {
-    /* DEBUGGING: Fixed size, position, solid color, no animation/radius */
-    width: 100px !important;
-    height: 100px !important;
-    background: blue !important; /* Changed to blue for distinctness */
-    top: 30% !important;
-    left: 50% !important;
-    transform: translateX(-50%); /* Center horizontally */
-    animation: none !important;
-    border-radius: 0 !important;
-    /* Original styles commented out for debugging:
     width: 45vw;
     height: 45vw;
     background: linear-gradient(240deg, hsla(var(--primary), 0.7), hsla(var(--accent), 0.4));
     bottom: -20%;
     right: -10%;
     animation: float-2 18s ease-in-out infinite alternate;
-    */
 }
 
 .sphere-3 {
-    /* DEBUGGING: Fixed size, position, solid color, no animation/radius */
-    width: 100px !important;
-    height: 100px !important;
-    background: limegreen !important;
-    top: 50% !important;
-    left: 20% !important;
-    animation: none !important;
-    border-radius: 0 !important;
-    /* Original styles commented out for debugging:
     width: 30vw;
     height: 30vw;
-    background: linear-gradient(120deg, hsla(var(--primary),0.5), hsla(var(--accent),0.3));
+    background: linear-gradient(120deg, hsla(var(--primary),0.6), hsla(var(--accent),0.5)); /* Increased opacity slightly */
     top: 60%;
     left: 20%;
     animation: float-3 20s ease-in-out infinite alternate;
-    */
 }
 
 
@@ -230,7 +198,7 @@
   border: none;
 }
 
-/* Original Keyframes - not used with debugging styles above */
+/* Original Keyframes - Restored and active */
 @keyframes float-1 {
     0% {
         transform: translate(0, 0) scale(1);
@@ -263,6 +231,7 @@
         opacity: 0.9;
     }
 }
+
 @keyframes pulse {
     0% {
         opacity: 0.3;
@@ -273,4 +242,3 @@
         transform: translate(-50%, -50%) scale(1.1);
     }
 }
-
