@@ -14,8 +14,8 @@
     --popover: 0 0% 0%; /* Match background */
     --popover-foreground: 0 0% 100%;
 
-    --primary: 120 100% 20%; /* Dark Green */
-    --primary-foreground: 0 0% 100%; /* White text on dark green */
+    --primary: 200 80% 40%; /* Deep Blue for background spheres */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
 
     --secondary: 240 4.8% 95.9%; /* Default ShadCN secondary, can adjust if needed */
     --secondary-foreground: 0 0% 0%; /* Black text on light secondary */
@@ -23,21 +23,21 @@
     --muted: 240 3.7% 15.9%; /* Darker muted for contrast on black */
     --muted-foreground: 0 0% 60%; /* Lighter muted text */
 
-    --accent: 120 61% 50%; /* Bright Lime Green */
-    --accent-foreground: 0 0% 0%; /* Black text on lime green for contrast */
+    --accent: 340 100% 61%; /* Pink for background spheres (matches --text-pink) */
+    --accent-foreground: 0 0% 100%; /* White text on accent pink */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 15%; /* Darker border for black background */
     --input: 0 0% 10%; /* Dark input fields */
-    --ring: 120 61% 50%; /* Matches new accent (Lime Green) */
+    --ring: 340 100% 61%; /* Matches new accent (Pink) */
 
-    --chart-1: 120 80% 70%; /* Adjusted to green scheme */
-    --chart-2: 120 70% 60%; /* Adjusted to green scheme */
-    --chart-3: 90 80% 50%;  /* Complementary or analogous to green */
-    --chart-4: 150 50% 45%; /* Complementary or analogous to green */
-    --chart-5: 180 60% 35%; /* Complementary or analogous to green */
+    --chart-1: 200 80% 70%; /* Adjusted to blue scheme */
+    --chart-2: 200 70% 60%; /* Adjusted to blue scheme */
+    --chart-3: 330 80% 60%;  /* Complementary or analogous to pink/blue */
+    --chart-4: 270 50% 55%; /* Complementary or analogous to pink/blue */
+    --chart-5: 180 60% 45%; /* Complementary or analogous to pink/blue */
 
     --radius: 0.5rem;
 
@@ -236,3 +236,4 @@
         transform: translate(-50%, -50%) scale(1.1);
     }
 }
+
