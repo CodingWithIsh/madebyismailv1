@@ -89,34 +89,34 @@
 .gradient-sphere {
     position: absolute;
     border-radius: 50%;
-    filter: blur(50px); /* Adjusted blur */
+    filter: blur(1px); /* Minimal blur for debugging */
 }
 
 .sphere-1 {
-    width: 40vw;
-    height: 40vw;
-    background: linear-gradient(40deg, hsla(var(--primary), 0.8), hsla(var(--accent),0.6));
-    top: -10%;
-    left: -10%;
-    animation: float-1 15s ease-in-out infinite alternate;
+    width: 40vw; /* Original vw size */
+    height: 40vw; /* Original vw size */
+    background: red !important; /* Solid color for debugging */
+    top: -10%; /* Original positioning */
+    left: -10%; /* Original positioning */
+    animation: none !important; /* Animation disabled for debugging */
 }
 
 .sphere-2 {
-    width: 45vw;
-    height: 45vw;
-    background: linear-gradient(240deg, hsla(var(--primary), 0.7), hsla(var(--accent), 0.4));
-    bottom: -20%;
-    right: -10%;
-    animation: float-2 18s ease-in-out infinite alternate;
+    width: 45vw; /* Original vw size */
+    height: 45vw; /* Original vw size */
+    background: blue !important; /* Solid color for debugging */
+    bottom: -20%; /* Original positioning */
+    right: -10%; /* Original positioning */
+    animation: none !important; /* Animation disabled for debugging */
 }
 
 .sphere-3 {
-    width: 30vw;
-    height: 30vw;
-    background: linear-gradient(120deg, hsla(var(--primary),0.6), hsla(var(--accent),0.5)); /* Increased opacity slightly */
-    top: 60%;
-    left: 20%;
-    animation: float-3 20s ease-in-out infinite alternate;
+    width: 30vw; /* Original vw size */
+    height: 30vw; /* Original vw size */
+    background: limegreen !important; /* Solid color for debugging */
+    top: 60%; /* Original positioning */
+    left: 20%; /* Original positioning */
+    animation: none !important; /* Animation disabled for debugging */
 }
 
 
@@ -242,3 +242,6 @@
         transform: translate(-50%, -50%) scale(1.1);
     }
 }
+
+
+    
