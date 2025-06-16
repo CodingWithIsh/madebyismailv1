@@ -65,7 +65,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
             <CardTitle className="text-2xl font-headline text-primary-foreground">Project Overview</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-lg text-muted-foreground leading-relaxed">{project.shortDescription}</p>
+            <p className="text-lg text-foreground leading-relaxed">{project.shortDescription}</p>
           </CardContent>
         </Card>
 
@@ -74,17 +74,17 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
         <section className="space-y-8">
           <div>
             <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Challenge</h2>
-            <p className="text-muted-foreground leading-relaxed">{project.caseStudy.problem}</p>
+            <p className="text-foreground leading-relaxed">{project.caseStudy.problem}</p>
           </div>
 
           <div>
             <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">Our Solution</h2>
-            <p className="text-muted-foreground leading-relaxed">{project.caseStudy.solution}</p>
+            <p className="text-foreground leading-relaxed">{project.caseStudy.solution}</p>
           </div>
 
           <div>
             <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Process</h2>
-            <ul className="list-disc list-outside ml-5 space-y-2 text-muted-foreground">
+            <ul className="list-disc list-outside ml-5 space-y-2 text-foreground">
               {project.caseStudy.process.map((step, index) => (
                 <li key={index} className="leading-relaxed">{step}</li>
               ))}
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
 
           <div>
             <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Impact</h2>
-            <p className="text-muted-foreground leading-relaxed">{project.caseStudy.impact}</p>
+            <p className="text-foreground leading-relaxed">{project.caseStudy.impact}</p>
           </div>
         </section>
 
