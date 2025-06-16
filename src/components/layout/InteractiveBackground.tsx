@@ -5,146 +5,190 @@ import React, { useEffect, useRef } from 'react';
 
 export default function InteractiveBackground() {
     const particlesContainerRef = useRef<HTMLDivElement>(null);
+    // spheresRef is used by the JSX to assign refs to sphere divs.
+    // The user's JS for sphere movement uses querySelectorAll, which is fine.
     const spheresRef = useRef<HTMLDivElement[]>([]);
 
     useEffect(() => {
         const particlesContainer = particlesContainerRef.current;
         if (!particlesContainer) return;
 
-        const particleCount = 80;
+        // Helper function to store and clear timeouts associated with a particle
+        const timeoutsMap = new Map<HTMLDivElement, NodeJS.Timeout[]>();
+
+        function storeTimeout(particle: HTMLDivElement, timeoutId: NodeJS.Timeout) {
+            if (!timeoutsMap.has(particle)) {
+                timeoutsMap.set(particle, []);
+            }
+            timeoutsMap.get(particle)!.push(timeoutId);
+        }
+
+        function clearParticleTimeouts(particle: HTMLDivElement) {
+            if (timeoutsMap.has(particle)) {
+                timeoutsMap.get(particle)!.forEach(clearTimeout);
+                timeoutsMap.delete(particle);
+            }
+        }
+
+
+        // --- User's code starts (with minor adaptations) ---
+        
+        // resetParticle is defined below animateParticle because animateParticle calls it first.
+        // However, for JavaScript hoisting, their definition order doesn't strictly matter here.
+        // For clarity, will define resetParticle first as it's a simpler utility.
+
+        const resetParticle = (particle: HTMLDivElement) => {
+            // Random position
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            
+            particle.style.left = `${posX}%`;
+            particle.style.top = `${posY}%`;
+            particle.style.opacity = '0';
+            
+            return {
+                x: posX,
+                y: posY
+            };
+        };
+        
+        const animateParticle = (particle: HTMLDivElement) => {
+            // Initial position
+            const pos = resetParticle(particle);
+            
+            // Random animation properties
+            const duration = Math.random() * 10 + 10; // seconds
+            const delay = Math.random() * 5; // seconds
+            
+            // Animate
+            const animationTimeoutId = setTimeout(() => {
+                if (!document.body.contains(particle)) { // Check if particle is still in DOM
+                    clearParticleTimeouts(particle); // Clear any associated timeouts if particle is gone
+                    return;
+                }
+
+                particle.style.transition = `all ${duration}s linear`;
+                particle.style.opacity = (Math.random() * 0.3 + 0.1).toString();
+                
+                const moveX = pos.x + (Math.random() * 20 - 10);
+                const moveY = pos.y - Math.random() * 30; // Move upwards
+                
+                particle.style.left = `${moveX}%`;
+                particle.style.top = `${moveY}%`;
+                
+                // Reset after animation completes
+                const resetTimeoutId = setTimeout(() => {
+                    if (document.body.contains(particle)) { // Check again
+                       animateParticle(particle); // Loop the animation
+                    } else {
+                        clearParticleTimeouts(particle);
+                    }
+                }, duration * 1000);
+                storeTimeout(particle, resetTimeoutId);
+
+            }, delay * 1000);
+            storeTimeout(particle, animationTimeoutId);
+        };
 
         const createParticle = () => {
             const particle = document.createElement('div');
             particle.className = 'particle';
-
+            
+            // Random size (small)
             const size = Math.random() * 3 + 1;
             particle.style.width = `${size}px`;
             particle.style.height = `${size}px`;
-
+            
+            // Initial position
             resetParticle(particle);
+            
             particlesContainer.appendChild(particle);
+            
+            // Animate
             animateParticle(particle);
         };
 
-        const resetParticle = (particle: HTMLDivElement) => {
-            const posX = Math.random() * 100;
-            const posY = Math.random() * 100;
-
-            particle.style.left = `${posX}%`;
-            particle.style.top = `${posY}%`;
-            particle.style.opacity = '0';
-
-            return { x: posX, y: posY };
-        };
-
-        const animateParticle = (particle: HTMLDivElement) => {
-            const pos = resetParticle(particle);
-            const duration = Math.random() * 10 + 10; // seconds
-            const delay = Math.random() * 5; // seconds
-
-            const animationTimeoutId = setTimeout(() => {
-                particle.style.transition = `all ${duration}s linear`;
-                particle.style.opacity = (Math.random() * 0.3 + 0.1).toString();
-
-                const moveX = pos.x + (Math.random() * 20 - 10);
-                const moveY = pos.y - Math.random() * 30;
-
-                particle.style.left = `${moveX}%`;
-                particle.style.top = `${moveY}%`;
-
-                const resetTimeoutId = setTimeout(() => {
-                    if (document.body.contains(particle)) { // Check if particle is still in DOM
-                       animateParticle(particle);
-                    }
-                }, duration * 1000);
-                
-                // Store timeout ID to clear on unmount
-                (particle as any)._resetTimeoutId = resetTimeoutId;
-
-            }, delay * 1000);
-             // Store timeout ID to clear on unmount
-            (particle as any)._animationTimeoutId = animationTimeoutId;
-        };
-
         // Create initial particles
+        const particleCount = 80; // Consistent with previous setup
         for (let i = 0; i < particleCount; i++) {
             createParticle();
         }
-
+        
+        // Mouse interaction
         const handleMouseMove = (e: MouseEvent) => {
-            if (!particlesContainer) return;
+            // Use particlesContainerRef.current directly inside event handlers for fresh value
+            const currentParticlesContainer = particlesContainerRef.current;
+            if (!currentParticlesContainer) return;
 
+            // Create particles at mouse position
             const mouseX = (e.clientX / window.innerWidth) * 100;
             const mouseY = (e.clientY / window.innerHeight) * 100;
-
-            // Create temporary particle at mouse position
+            
+            // Create temporary particle
             const tempParticle = document.createElement('div');
             tempParticle.className = 'particle';
+            
+            // Small size
             const size = Math.random() * 4 + 2;
             tempParticle.style.width = `${size}px`;
             tempParticle.style.height = `${size}px`;
+            
+            // Position at mouse
             tempParticle.style.left = `${mouseX}%`;
             tempParticle.style.top = `${mouseY}%`;
             tempParticle.style.opacity = '0.6';
-            particlesContainer.appendChild(tempParticle);
-
-            const tempParticleAnimTimeout = setTimeout(() => {
+            
+            currentParticlesContainer.appendChild(tempParticle);
+            
+            // Animate outward
+            const tempAnimId = setTimeout(() => {
+                if (!document.body.contains(tempParticle)) return;
                 tempParticle.style.transition = 'all 2s ease-out';
                 tempParticle.style.left = `${mouseX + (Math.random() * 10 - 5)}%`;
                 tempParticle.style.top = `${mouseY + (Math.random() * 10 - 5)}%`;
                 tempParticle.style.opacity = '0';
-
-                const tempParticleRemoveTimeout = setTimeout(() => {
-                    tempParticle.remove();
+                
+                // Remove after animation
+                const tempRemoveId = setTimeout(() => {
+                    if (document.body.contains(tempParticle)) {
+                       tempParticle.remove();
+                    }
                 }, 2000);
-                (tempParticle as any)._removeTimeoutId = tempParticleRemoveTimeout;
+                storeTimeout(tempParticle, tempRemoveId); // Store this timeout too
             }, 10);
-            (tempParticle as any)._animTimeoutId = tempParticleAnimTimeout;
-
-
-            // Subtle movement of gradient spheres - Temporarily disable JS manipulation
-            // const sphereElements = spheresRef.current;
-            // const moveSphereX = (e.clientX / window.innerWidth - 0.5) * 10; 
-            // const moveSphereY = (e.clientY / window.innerHeight - 0.5) * 10; 
+            storeTimeout(tempParticle, tempAnimId);
             
-            // sphereElements.forEach(sphere => {
-            //     if(sphere) {
-            //          // Get base transform from CSS animation
-            //         const baseTransform = (sphere as any)._baseTransform || { x: 0, y: 0, scale: 1 };
-            //         // Apply additive transform for mouse movement
-            //         sphere.style.transform = `translate(${baseTransform.x + moveSphereX}px, ${baseTransform.y + moveSphereY}px) scale(${baseTransform.scale})`;
-            //     }
-            // });
+            // Subtle movement of gradient spheres
+            const sphereElements = document.querySelectorAll('.gradient-sphere'); // As per user's code
+            const moveSphereX = (e.clientX / window.innerWidth - 0.5) * 5;
+            const moveSphereY = (e.clientY / window.innerHeight - 0.5) * 5;
+            
+            sphereElements.forEach(sphereNode => {
+                if (sphereNode instanceof HTMLElement) {
+                    // This directly sets transform, potentially overriding CSS animation transforms
+                    sphereNode.style.transform = `translate(${moveSphereX}px, ${moveSphereY}px)`;
+                }
+            });
         };
         
         document.addEventListener('mousemove', handleMouseMove);
-
-        // Store base transforms for spheres for smoother mouse interaction - Temporarily disable
-        // spheresRef.current.forEach(sphere => {
-        //     if (sphere) {
-        //         const computedStyle = getComputedStyle(sphere);
-        //         const matrix = new DOMMatrixReadOnly(computedStyle.transform);
-        //         (sphere as any)._baseTransform = { x: matrix.m41, y: matrix.m42, scale: matrix.a };
-        //     }
-        // });
-
+        // --- User's code ends ---
 
         return () => {
             document.removeEventListener('mousemove', handleMouseMove);
-            // Clear timeouts for all particles to prevent memory leaks and errors
-            if (particlesContainer) {
-                Array.from(particlesContainer.children).forEach(child => {
-                    const particleElement = child as HTMLDivElement;
-                    if ((particleElement as any)._animationTimeoutId) clearTimeout((particleElement as any)._animationTimeoutId);
-                    if ((particleElement as any)._resetTimeoutId) clearTimeout((particleElement as any)._resetTimeoutId);
-                    if ((particleElement as any)._animTimeoutId) clearTimeout((particleElement as any)._animTimeoutId);
-                    if ((particleElement as any)._removeTimeoutId) clearTimeout((particleElement as any)._removeTimeoutId);
+            
+            // Clear all timeouts and remove particles
+            if (particlesContainerRef.current) {
+                Array.from(particlesContainerRef.current.children).forEach(child => {
+                    if (child instanceof HTMLElement) {
+                        clearParticleTimeouts(child as HTMLDivElement); // Clear stored timeouts
+                    }
                 });
-                // Remove all particles created by this effect
-                 particlesContainer.innerHTML = '';
+                particlesContainerRef.current.innerHTML = ''; // Remove all particles
             }
+            timeoutsMap.clear(); // Clear the map itself
         };
-    }, []);
+    }, []); // Empty dependency array means this effect runs once on mount and cleanup on unmount
 
     return (
         <>
