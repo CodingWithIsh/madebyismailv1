@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useRef } from 'react';
@@ -101,31 +102,31 @@ export default function InteractiveBackground() {
             (tempParticle as any)._animTimeoutId = tempParticleAnimTimeout;
 
 
-            // Subtle movement of gradient spheres
-            const sphereElements = spheresRef.current;
-            const moveSphereX = (e.clientX / window.innerWidth - 0.5) * 10; // Increased sensitivity slightly
-            const moveSphereY = (e.clientY / window.innerHeight - 0.5) * 10; // Increased sensitivity slightly
+            // Subtle movement of gradient spheres - Temporarily disable JS manipulation
+            // const sphereElements = spheresRef.current;
+            // const moveSphereX = (e.clientX / window.innerWidth - 0.5) * 10; 
+            // const moveSphereY = (e.clientY / window.innerHeight - 0.5) * 10; 
             
-            sphereElements.forEach(sphere => {
-                if(sphere) {
-                     // Get base transform from CSS animation
-                    const baseTransform = (sphere as any)._baseTransform || { x: 0, y: 0, scale: 1 };
-                    // Apply additive transform for mouse movement
-                    sphere.style.transform = `translate(${baseTransform.x + moveSphereX}px, ${baseTransform.y + moveSphereY}px) scale(${baseTransform.scale})`;
-                }
-            });
+            // sphereElements.forEach(sphere => {
+            //     if(sphere) {
+            //          // Get base transform from CSS animation
+            //         const baseTransform = (sphere as any)._baseTransform || { x: 0, y: 0, scale: 1 };
+            //         // Apply additive transform for mouse movement
+            //         sphere.style.transform = `translate(${baseTransform.x + moveSphereX}px, ${baseTransform.y + moveSphereY}px) scale(${baseTransform.scale})`;
+            //     }
+            // });
         };
         
         document.addEventListener('mousemove', handleMouseMove);
 
-        // Store base transforms for spheres for smoother mouse interaction
-        spheresRef.current.forEach(sphere => {
-            if (sphere) {
-                const computedStyle = getComputedStyle(sphere);
-                const matrix = new DOMMatrixReadOnly(computedStyle.transform);
-                (sphere as any)._baseTransform = { x: matrix.m41, y: matrix.m42, scale: matrix.a };
-            }
-        });
+        // Store base transforms for spheres for smoother mouse interaction - Temporarily disable
+        // spheresRef.current.forEach(sphere => {
+        //     if (sphere) {
+        //         const computedStyle = getComputedStyle(sphere);
+        //         const matrix = new DOMMatrixReadOnly(computedStyle.transform);
+        //         (sphere as any)._baseTransform = { x: matrix.m41, y: matrix.m42, scale: matrix.a };
+        //     }
+        // });
 
 
         return () => {
