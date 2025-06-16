@@ -30,13 +30,8 @@ export default function InteractiveBackground() {
             }
         }
 
-
-        // --- User's code starts (with minor adaptations) ---
+        // --- User's code starts (with adaptations) ---
         
-        // resetParticle is defined below animateParticle because animateParticle calls it first.
-        // However, for JavaScript hoisting, their definition order doesn't strictly matter here.
-        // For clarity, will define resetParticle first as it's a simpler utility.
-
         const resetParticle = (particle: HTMLDivElement) => {
             // Random position
             const posX = Math.random() * 100;
@@ -62,8 +57,8 @@ export default function InteractiveBackground() {
             
             // Animate
             const animationTimeoutId = setTimeout(() => {
-                if (!document.body.contains(particle)) { // Check if particle is still in DOM
-                    clearParticleTimeouts(particle); // Clear any associated timeouts if particle is gone
+                if (!document.body.contains(particle)) { 
+                    clearParticleTimeouts(particle); 
                     return;
                 }
 
@@ -78,8 +73,8 @@ export default function InteractiveBackground() {
                 
                 // Reset after animation completes
                 const resetTimeoutId = setTimeout(() => {
-                    if (document.body.contains(particle)) { // Check again
-                       animateParticle(particle); // Loop the animation
+                    if (document.body.contains(particle)) { 
+                       animateParticle(particle); 
                     } else {
                         clearParticleTimeouts(particle);
                     }
@@ -109,14 +104,13 @@ export default function InteractiveBackground() {
         };
 
         // Create initial particles
-        const particleCount = 80; // Consistent with previous setup
+        const particleCount = 80; 
         for (let i = 0; i < particleCount; i++) {
             createParticle();
         }
         
         // Mouse interaction
         const handleMouseMove = (e: MouseEvent) => {
-            // Use particlesContainerRef.current directly inside event handlers for fresh value
             const currentParticlesContainer = particlesContainerRef.current;
             if (!currentParticlesContainer) return;
 
@@ -124,23 +118,19 @@ export default function InteractiveBackground() {
             const mouseX = (e.clientX / window.innerWidth) * 100;
             const mouseY = (e.clientY / window.innerHeight) * 100;
             
-            // Create temporary particle
             const tempParticle = document.createElement('div');
             tempParticle.className = 'particle';
             
-            // Small size
             const size = Math.random() * 4 + 2;
             tempParticle.style.width = `${size}px`;
             tempParticle.style.height = `${size}px`;
             
-            // Position at mouse
             tempParticle.style.left = `${mouseX}%`;
             tempParticle.style.top = `${mouseY}%`;
             tempParticle.style.opacity = '0.6';
             
             currentParticlesContainer.appendChild(tempParticle);
             
-            // Animate outward
             const tempAnimId = setTimeout(() => {
                 if (!document.body.contains(tempParticle)) return;
                 tempParticle.style.transition = 'all 2s ease-out';
@@ -148,25 +138,24 @@ export default function InteractiveBackground() {
                 tempParticle.style.top = `${mouseY + (Math.random() * 10 - 5)}%`;
                 tempParticle.style.opacity = '0';
                 
-                // Remove after animation
                 const tempRemoveId = setTimeout(() => {
                     if (document.body.contains(tempParticle)) {
                        tempParticle.remove();
                     }
                 }, 2000);
-                storeTimeout(tempParticle, tempRemoveId); // Store this timeout too
+                storeTimeout(tempParticle, tempRemoveId); 
             }, 10);
             storeTimeout(tempParticle, tempAnimId);
             
             // Subtle movement of gradient spheres
-            const sphereElements = document.querySelectorAll('.gradient-sphere'); // As per user's code
+            const sphereElements = document.querySelectorAll('.gradient-sphere');
             const moveSphereX = (e.clientX / window.innerWidth - 0.5) * 5;
             const moveSphereY = (e.clientY / window.innerHeight - 0.5) * 5;
             
             sphereElements.forEach(sphereNode => {
                 if (sphereNode instanceof HTMLElement) {
-                    // This directly sets transform, potentially overriding CSS animation transforms
-                    sphereNode.style.transform = `translate(${moveSphereX}px, ${moveSphereY}px)`;
+                    // const currentTransform = getComputedStyle(sphereNode).transform; // User's original commented line
+                    // sphereNode.style.transform = `translate(${moveSphereX}px, ${moveY}px)`; // THIS LINE OVERRIDES CSS ANIMATIONS
                 }
             });
         };
@@ -177,18 +166,17 @@ export default function InteractiveBackground() {
         return () => {
             document.removeEventListener('mousemove', handleMouseMove);
             
-            // Clear all timeouts and remove particles
             if (particlesContainerRef.current) {
                 Array.from(particlesContainerRef.current.children).forEach(child => {
                     if (child instanceof HTMLElement) {
-                        clearParticleTimeouts(child as HTMLDivElement); // Clear stored timeouts
+                        clearParticleTimeouts(child as HTMLDivElement); 
                     }
                 });
-                particlesContainerRef.current.innerHTML = ''; // Remove all particles
+                particlesContainerRef.current.innerHTML = ''; 
             }
-            timeoutsMap.clear(); // Clear the map itself
+            timeoutsMap.clear(); 
         };
-    }, []); // Empty dependency array means this effect runs once on mount and cleanup on unmount
+    }, []); 
 
     return (
         <>
