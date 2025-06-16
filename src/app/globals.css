@@ -5,7 +5,7 @@
 
 @layer base {
   :root {
-    --background: 0 0% 2%; /* #050505 from user's CSS */
+    --background: 0 0% 2%; /* #050505 */
     --foreground: 0 0% 100%; 
 
     --card: 0 0% 2%; 
@@ -14,30 +14,30 @@
     --popover: 0 0% 2%; 
     --popover-foreground: 0 0% 100%;
 
-    --primary: 200 80% 40%; /* Deep Blue for background spheres */
+    --primary: 340 90% 60%; /* Original Pink for theme */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 0 0% 0%;
+    --secondary-foreground: 0 0% 0%; /* Adjusted for better contrast on secondary if needed */
 
     --muted: 240 3.7% 15.9%;
-    --muted-foreground: 0 0% 60%;
+    --muted-foreground: 0 0% 60%; /* User's text-muted-foreground was 0 0% 100%, changed for typical muted */
 
-    --accent: 340 100% 61%; /* Pink for background spheres */
-    --accent-foreground: 0 0% 100%;
+    --accent: 200 100% 70%; /* Original Baby Blue for theme */
+    --accent-foreground: 0 0% 0%; /* Black text on baby blue accent */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 15%;
     --input: 0 0% 10%;
-    --ring: 340 100% 61%; /* Matches accent */
+    --ring: 200 100% 70%; /* Matches accent blue */
 
     --chart-1: 200 80% 70%;
-    --chart-2: 200 70% 60%;
-    --chart-3: 330 80% 60%;
-    --chart-4: 270 50% 55%;
-    --chart-5: 180 60% 45%;
+    --chart-2: 340 70% 60%;
+    --chart-3: 30 80% 50%; 
+    --chart-4: 280 50% 45%; 
+    --chart-5: 210 60% 35%; 
 
     --radius: 0.5rem;
 
@@ -63,18 +63,12 @@
   * {
     @apply border-border;
     box-sizing: border-box;
-    /* margin: 0; REMOVED - Handled by Tailwind Preflight */
-    /* padding: 0; REMOVED - Handled by Tailwind Preflight */
   }
   body {
     @apply bg-background text-foreground;
-    /* font-family: 'Inter', 'Helvetica Neue', sans-serif; REMOVED - Handled by Tailwind config & layout.tsx */
-    overflow-x: hidden; /* overflow: hidden; in user CSS, overflow-x: hidden; was here before */
-    position: relative;
-    /* height: 100vh; REMOVED - Next.js app structure handles this differently */
-    /* display: flex; REMOVED - Not for general app body */
-    /* align-items: center; REMOVED */
-    /* justify-content: center; REMOVED */
+    font-family: 'Inter', 'Helvetica Neue', sans-serif; /* From user's CSS */
+    overflow-x: hidden; 
+    position: relative; /* Added for stacking context if needed, though fixed elements are viewport-relative */
   }
   html {
     overflow-x: hidden;
@@ -89,28 +83,31 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: hsl(var(--background)); /* Use theme background */
+  background-color: hsl(var(--background));
   transition: opacity 0.5s ease-in-out;
 }
 
 #loading-screen .animation-container {
-
+  /* Placeholder for potential styling */
 }
 
 #loading-screen iframe {
   border: none;
 }
 
-/* User Provided CSS for background */
-.content-container {
+/* Styles from user's provided CSS for .content-container, h1, p, .btn */
+/* These are general styles and might affect other parts of the app if not scoped or overridden */
+.content-container { /* This class is not used by InteractiveBackground directly */
     position: relative;
-    z-index: 10;
+    z-index: 10; /* Ensures content is above the fixed background elements */
     text-align: center;
     max-width: 600px;
     padding: 2rem;
+    margin-left: auto; /* For centering if used directly in body */
+    margin-right: auto; /* For centering if used directly in body */
 }
 
-/* Styles for h1, p, .btn are illustrative from user's example and won't affect InteractiveBackground directly */
+/* Commenting out generic h1, p, .btn from user's global scope to avoid conflicts with Tailwind/ShadCN */
 /*
 h1 {
     font-size: 3.5rem;
@@ -150,26 +147,28 @@ p {
 }
 */
 
+/* Background Elements - Styles from user's live site CSS */
 .gradient-background {
-    position: absolute; /* Changed from fixed to absolute to be relative to body/main layout */
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
-    z-index: 0; /* Ensure it's behind main content which is z-10 */
+    height: 100vh; /* Ensure full viewport height */
+    z-index: 0;
     overflow: hidden;
+    pointer-events: none;
 }
 
 .gradient-sphere {
     position: absolute;
     border-radius: 50%;
-    filter: blur(50px); /* Reduced blur */
+    filter: blur(60px);
 }
 
 .sphere-1 {
     width: 40vw;
     height: 40vw;
-    background: linear-gradient(40deg, rgba(255, 0, 128, 0.9), rgba(255, 102, 0, 0.6)); /* Increased opacity */
+    background: linear-gradient(40deg, rgba(255, 0, 128, 0.8), rgba(255, 102, 0, 0.4));
     top: -10%;
     left: -10%;
     animation: float-1 15s ease-in-out infinite alternate;
@@ -178,7 +177,7 @@ p {
 .sphere-2 {
     width: 45vw;
     height: 45vw;
-    background: linear-gradient(240deg, rgba(72, 0, 255, 0.9), rgba(0, 183, 255, 0.6)); /* Increased opacity */
+    background: linear-gradient(240deg, rgba(72, 0, 255, 0.8), rgba(0, 183, 255, 0.4));
     bottom: -20%;
     right: -10%;
     animation: float-2 18s ease-in-out infinite alternate;
@@ -187,110 +186,86 @@ p {
 .sphere-3 {
     width: 30vw;
     height: 30vw;
-    background: linear-gradient(120deg, rgba(133, 89, 255, 0.7), rgba(98, 216, 249, 0.5)); /* Increased opacity */
-    top: 60%; 
-    left: 20%; 
+    background: linear-gradient(120deg, rgba(133, 89, 255, 0.5), rgba(98, 216, 249, 0.3));
+    top: 60%;
+    left: 20%;
     animation: float-3 20s ease-in-out infinite alternate;
 }
 
 .noise-overlay {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 100vh;
     opacity: 0.05;
-    z-index: 5; /* Above spheres, below main content */
+    z-index: 1; /* Above spheres, grid, glow */
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     pointer-events: none;
 }
 
 @keyframes float-1 {
-    0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 0.8; /* Ensured opacity */
-    }
-    100% {
-        transform: translate(10%, 10%) scale(1.1);
-        opacity: 0.9; /* Ensured opacity */
-    }
+    0% { transform: translate(0, 0) scale(1); opacity: 0.8; } /* Added opacity for consistent visibility */
+    100% { transform: translate(10%, 10%) scale(1.1); opacity: 0.9; } /* Added opacity */
 }
 
 @keyframes float-2 {
-    0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 0.8; /* Ensured opacity */
-    }
-    100% {
-        transform: translate(-10%, -5%) scale(1.15);
-        opacity: 0.9; /* Ensured opacity */
-    }
+    0% { transform: translate(0, 0) scale(1); opacity: 0.8; } /* Added opacity */
+    100% { transform: translate(-10%, -5%) scale(1.15); opacity: 0.9; } /* Added opacity */
 }
 
 @keyframes float-3 {
-    0% {
-        transform: translate(0, 0) scale(1);
-        opacity: 0.7; /* Increased opacity */
-    }
-    100% {
-        transform: translate(-5%, 10%) scale(1.05);
-        opacity: 0.8; /* Increased opacity */
-    }
+    0% { transform: translate(0, 0) scale(1); opacity: 0.5; } /* User CSS had 0.3, increased for visibility */
+    100% { transform: translate(-5%, 10%) scale(1.05); opacity: 0.8; } /* User CSS had 0.6, increased */
 }
 
 .grid-overlay {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 100vh;
     background-size: 40px 40px;
     background-image: 
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    z-index: 2; /* Between spheres and noise/particles */
+    z-index: 0; /* Same level as gradient-background or behind noise/particles */
     pointer-events: none;
 }
 
 .glow {
-    position: absolute;
+    position: fixed;
     width: 40vw;
     height: 40vh;
-    background: radial-gradient(circle, rgba(72, 0, 255, 0.15), transparent 70%); /* User provided */
+    background: radial-gradient(circle, rgba(72, 0, 255, 0.15), transparent 70%);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    z-index: 2; /* Same level as grid or spheres */
+    z-index: 0; /* Same level as gradient-background or behind noise/particles */
     animation: pulse 8s infinite alternate;
-    filter: blur(30px); /* User provided */
+    filter: blur(30px);
     pointer-events: none;
 }
 
 @keyframes pulse {
-    0% {
-        opacity: 0.3;
-        transform: translate(-50%, -50%) scale(0.9);
-    }
-    100% {
-        opacity: 0.7;
-        transform: translate(-50%, -50%) scale(1.1);
-    }
+    0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
 }
 
 .particles-container {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
-    z-index: 3; /* Above spheres/grid/glow, below noise/content */
+    height: 100vh;
+    z-index: 1; /* Above spheres, grid, glow; same as noise */
     pointer-events: none;
 }
 
 .particle {
     position: absolute;
-    background: white;
+    background: white; /* User's live CSS uses white particles */
     border-radius: 50%;
     opacity: 0; /* Initial opacity, JS will animate */
-    pointer-events: none;
+    pointer-events: none; /* Individual particles should not block */
 }
