@@ -19,7 +19,16 @@ export default function HomePage() {
           />
         </div>
         <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
-          <span className="text-foreground">Artist / Designer.</span> I create <span className="text-pink">engaging</span> and <span className="text-baby-blue">beautiful</span> digital experiences, blending <span className="text-pink">creativity</span> with <span className="text-baby-blue">purpose</span>.
+          <span className="text-foreground">Artist / Designer.</span>
+          <span className="text-foreground"> I create </span>
+          <span className="text-pink">engaging</span>
+          <span className="text-foreground"> and </span>
+          <span className="text-baby-blue">beautiful</span>
+          <span className="text-foreground"> digital experiences, blending </span>
+          <span className="text-pink">creativity</span>
+          <span className="text-foreground"> with </span>
+          <span className="text-baby-blue">purpose</span>
+          <span className="text-foreground">.</span>
         </p>
       </section>
       
@@ -31,3 +40,4 @@ export default function HomePage() {
     </div>
   );
 }
+
