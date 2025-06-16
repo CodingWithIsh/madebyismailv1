@@ -76,8 +76,8 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
         </div>
         <div className="md:w-1/2 w-full md:px-4">
           <h3 className="text-3xl lg:text-4xl font-headline text-foreground mb-2">{project.title}</h3>
-          <p className="text-sm font-medium text-muted-foreground mb-4 uppercase tracking-wider">{project.type}</p>
-          <p className="text-muted-foreground mb-6 leading-relaxed text-base">{project.shortDescription}</p>
+          <p className="text-sm font-medium text-foreground mb-4 uppercase tracking-wider">{project.type}</p>
+          <p className="text-foreground mb-6 leading-relaxed text-base">{project.shortDescription}</p>
           <div className="flex flex-wrap gap-2 mb-8">
             {project.keywords.slice(0, 4).map(keyword => (
               <Badge key={keyword} variant="outline" className="border-accent/50 text-accent/90 bg-transparent text-xs">
@@ -99,3 +99,4 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     </article>
   );
 }
+
