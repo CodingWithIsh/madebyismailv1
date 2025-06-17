@@ -1,7 +1,8 @@
+
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect } from 'react';
+import { useActionState, useEffect } from 'react'; // Changed from 'react-dom' and added useActionState
+import { useFormStatus } from 'react-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -23,7 +24,7 @@ function SubmitButton() {
 
 export default function ContactForm() {
   const initialState: ContactFormState = { message: '', success: false };
-  const [state, formAction] = useFormState(submitContactForm, initialState);
+  const [state, formAction] = useActionState(submitContactForm, initialState); // Changed from useFormState
   const { toast } = useToast();
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function ContactForm() {
       });
       if (state.success) {
         // Optionally reset the form or redirect
-        // For now, messages are cleared by useFormState if re-rendered
+        // For now, messages are cleared by useActionState if re-rendered
       }
     }
   }, [state, toast]);
