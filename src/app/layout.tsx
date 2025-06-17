@@ -30,7 +30,7 @@ export default function RootLayout({
         <LoadingScreen duration={2000} /> {/* Add LoadingScreen here, adjust duration as needed */}
         <InteractiveBackground />
         <Header />
-        <main className="flex-grow container mx-auto px-4 py-8 relative z-10">
+        <main className="flex-grow container mx-auto px-4 pb-8 relative z-10">
           {children}
         </main>
         <Footer />

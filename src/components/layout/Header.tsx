@@ -26,8 +26,8 @@ export default function Header() {
           <Image
             src="/mbinav.png"
             alt="Ismail Yusuf Logo"
-            width={100}
-            height={32}
+            width={150}
+            height={48}
             priority
             className="bg-transparent"
             data-ai-hint="logo signature"
