@@ -1,69 +1,127 @@
-{
-  "name": "nextn",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev --turbopack -p 9002",
-    "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
-    "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@genkit-ai/googleai": "^1.8.0",
-    "@genkit-ai/next": "^1.8.0",
-    "@hookform/resolvers": "^4.1.3",
-    "@radix-ui/react-accordion": "^1.2.3",
-    "@radix-ui/react-alert-dialog": "^1.1.6",
-    "@radix-ui/react-avatar": "^1.1.3",
-    "@radix-ui/react-checkbox": "^1.1.4",
-    "@radix-ui/react-dialog": "^1.1.6",
-    "@radix-ui/react-dropdown-menu": "^2.1.6",
-    "@radix-ui/react-label": "^2.1.2",
-    "@radix-ui/react-menubar": "^1.1.6",
-    "@radix-ui/react-popover": "^1.1.6",
-    "@radix-ui/react-progress": "^1.1.2",
-    "@radix-ui/react-radio-group": "^1.2.3",
-    "@radix-ui/react-scroll-area": "^1.2.3",
-    "@radix-ui/react-select": "^2.1.6",
-    "@radix-ui/react-separator": "^1.1.2",
-    "@radix-ui/react-slider": "^1.2.3",
-    "@radix-ui/react-slot": "^1.1.2",
-    "@radix-ui/react-switch": "^1.1.3",
-    "@radix-ui/react-tabs": "^1.1.3",
-    "@radix-ui/react-toast": "^1.2.6",
-    "@radix-ui/react-tooltip": "^1.1.8",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "date-fns": "^3.6.0",
-    "dotenv": "^16.5.0",
-    "embla-carousel-react": "^8.0.0",
-    "firebase": "^11.8.1",
-    "genkit": "^1.8.0",
-    "lucide-react": "^0.475.0",
-    "next": "15.3.3",
-    "nodemailer": "^6.9.14",
-    "patch-package": "^8.0.0",
-    "react": "^18.3.1",
-    "react-day-picker": "^8.10.1",
-    "react-dom": "^18.3.1",
-    "react-hook-form": "^7.54.2",
-    "recharts": "^2.15.1",
-    "tailwind-merge": "^3.0.1",
-    "tailwindcss-animate": "^1.0.7",
-    "zod": "^3.24.2"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/nodemailer": "^6.4.15",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "genkit-cli": "^1.8.0",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+
+'use server';
+
+import { z } from 'zod';
+import nodemailer from 'nodemailer';
+import { generateProjectDescription } from '@/ai/flows/generate-project-description';
+import type { GenerateProjectDescriptionInput } from '@/ai/schemas/project-description-schemas';
+
+// Schema for contact form
+const ContactFormSchema = z.object({
+  name: z.string().min(1, { message: 'Name is required.' }),
+  email: z.string().email({ message: 'Invalid email address.' }),
+  message: z.string().min(10, { message: 'Message must be at least 10 characters long.' }),
+});
+
+export interface ContactFormState {
+  message: string;
+  success: boolean;
+  errors?: {
+    name?: string[];
+    email?: string[];
+    message?: string[];
+  };
+}
+
+export async function submitContactForm(
+  prevState: ContactFormState,
+  formData: FormData
+): Promise<ContactFormState> {
+  const validatedFields = ContactFormSchema.safeParse({
+    name: formData.get('name'),
+    email: formData.get('email'),
+    message: formData.get('message'),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      message: 'Form submission failed. Please check the errors.',
+      success: false,
+      errors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  const { name, email, message } = validatedFields.data;
+  const recipientEmail = 'ismailxyusuf@gmail.com'; // User's email address
+
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpPort = process.env.SMTP_PORT;
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPass = process.env.SMTP_PASS;
+
+  if (!smtpHost || !smtpPort || !smtpUser || !smtpPass) {
+    console.error('SMTP configuration is missing. Please check your environment variables: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS');
+    return {
+      message: 'Server configuration error: Email service is not configured. Please contact support.',
+      success: false,
+    };
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: Number(smtpPort),
+    secure: Number(smtpPort) === 465, // true for 465, false for other ports
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+  });
+
+  const mailOptions = {
+    from: `"Crafted Showcase Contact" <${smtpUser}>`, 
+    replyTo: email, 
+    to: recipientEmail, 
+    subject: `New Contact Form Submission from ${name}`, 
+    text: `You have a new message from ${name} (${email}):\n\n${message}`, 
+    html: `<p>You have a new message from <strong>${name}</strong> (${email}):</p><p>${message.replace(/\n/g, '<br>')}</p>`, 
+  };
+
+  try {
+    await transporter.sendMail(mailOptions);
+    return {
+      message: 'Thank you for your message! It has been sent successfully.',
+      success: true,
+    };
+  } catch (error) {
+    console.error('Failed to send email:', error);
+    return {
+      message: 'Failed to send your message. Please try again later or contact support directly.',
+      success: false,
+    };
   }
 }
+
+
+export interface AiGeneratorState {
+  message: string;
+  success: boolean;
+  description?: string | null;
+  errors?: any; 
+}
+
+export async function handleGenerateDescriptionAction(
+  input: GenerateProjectDescriptionInput
+): Promise<AiGeneratorState> {
+  try {
+    const result = await generateProjectDescription(input);
+    if (result.description) {
+      return {
+        message: 'Description generated successfully!',
+        success: true,
+        description: result.description,
+      };
+    } else {
+      return {
+        message: 'Failed to generate description. The AI returned an empty result.',
+        success: false,
+      };
+    }
+  } catch (error) {
+    console.error('Error generating project description:', error);
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+    return {
+      message: `An error occurred while generating the description: ${errorMessage}`,
+      success: false,
+    };
+  }
 }
