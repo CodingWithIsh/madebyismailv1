@@ -9,7 +9,7 @@ export default function HomePage() {
       <section className="text-center py-12 md:py-20">
         <div className="mb-8 flex justify-center">
           <Image
-            src="/madebyismail.png"
+            src="/madebyish1.png"
             alt="Ismail Yusuf Logo"
             width={400}
             height={128}
