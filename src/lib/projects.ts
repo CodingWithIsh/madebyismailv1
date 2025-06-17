@@ -53,6 +53,10 @@ export const projects: Project[] = [
         { url: '/Firststep/services.png', alt: 'First Step Digital - Services page section', hint: 'services section' },
         { url: '/Firststep/Resources.png', alt: 'First Step Digital - Resources page section', hint: 'resources page' },
         { url: '/Firststep/Contact.png', alt: 'First Step Digital - Contact page section', hint: 'contact form' },
+        { url: '/firststep/johndoe1.png', alt: 'First Step Digital - John Doe example 1', hint: 'therapist profile' },
+        { url: '/firststep/johndoe2.png', alt: 'First Step Digital - John Doe example 2', hint: 'therapist profile' },
+        { url: '/firststep/jdfaq.png', alt: 'First Step Digital - FAQ section', hint: 'faq page' },
+        { url: '/firststep/jdservices.png', alt: 'First Step Digital - Services detail', hint: 'services detail' }
       ],
     },
   },
