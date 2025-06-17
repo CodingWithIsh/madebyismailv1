@@ -26,8 +26,8 @@ export default function Header() {
           <Image
             src="/madebyish1.png"
             alt="Ismail Yusuf Logo"
-            width={200}
-            height={64}
+            width={100}
+            height={32}
             priority
             className="bg-transparent"
             data-ai-hint="logo signature"
