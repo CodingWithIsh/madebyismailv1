@@ -19,7 +19,7 @@ const socialLinks = [
 
 export default function Header() {
   return (
-    <header className="bg-white/50 backdrop-blur-md border-b border-border sticky top-0 z-50">
+    <header className="bg-background/90 backdrop-blur-md border-b border-border sticky top-0 z-50">
       <nav className="container mx-auto px-4 py-3 flex justify-between items-center">
         {/* Logo */}
         <Link href="/" className="hover:opacity-80 transition-opacity">
