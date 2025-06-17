@@ -8,15 +8,17 @@ export default function HomePage() {
     <div className="space-y-16 md:space-y-24">
       <section className="text-center">
         <div className="mb-8 flex justify-center">
-          <Image
-            src="/madebyish3.png"
-            alt="Ismail Yusuf Logo"
-            width={800}
-            height={256}
-            priority
-            data-ai-hint="logo signature"
-            
-          />
+          <div style={{ width: '800px', height: '217.6px', overflow: 'hidden' }}>
+            <Image
+              src="/madebyish3.png"
+              alt="Ismail Yusuf Logo"
+              width={800}
+              height={256}
+              priority
+              data-ai-hint="logo signature"
+              style={{ marginTop: '-38.4px' }}
+            />
+          </div>
         </div>
         <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto">
           <span className="text-foreground">Artist / Designer.</span>
@@ -40,4 +42,3 @@ export default function HomePage() {
     </div>
   );
 }
-
