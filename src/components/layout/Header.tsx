@@ -24,7 +24,7 @@ export default function Header() {
         {/* Logo */}
         <Link href="/" className="hover:opacity-80 transition-opacity">
           <Image
-            src="/madebyish1.png"
+            src="/mbinav.png"
             alt="Ismail Yusuf Logo"
             width={100}
             height={32}
