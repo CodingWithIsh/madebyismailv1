@@ -6,7 +6,7 @@ import { projects } from '@/lib/projects';
 export default function HomePage() {
   return (
     <div className="space-y-16 md:space-y-24">
-      <section className="text-center py-12 md:py-20">
+      <section className="text-center">
         <div className="mb-8 flex justify-center">
           <Image
             src="/madebyish3.png"
