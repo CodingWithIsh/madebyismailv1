@@ -8,7 +8,7 @@ export default function HomePage() {
     <div className="space-y-16 md:space-y-24">
       <section className="text-center">
         <div className="mb-8 flex justify-center">
-          <div style={{ width: '800px', height: '217.6px', overflow: 'hidden' }}>
+          <div style={{ width: '800px', height: '217.6px', overflow: 'hidden', position: 'relative' }}>
             <Image
               src="/madebyish3.png"
               alt="Ismail Yusuf Logo"
@@ -16,7 +16,7 @@ export default function HomePage() {
               height={256}
               priority
               data-ai-hint="logo signature"
-              style={{ marginTop: '-38.4px' }}
+              style={{ position: 'absolute', top: '-38.4px', left: '0px' }}
             />
           </div>
         </div>
