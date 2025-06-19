@@ -6,9 +6,9 @@ export default function ContactPage() {
   return (
     <div className="py-8 space-y-12">
       <header className="text-center">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-primary">Contact Me</h1>
-        <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-          I'd love to hear from you! Whether you have a project idea, a question, or just want to connect, feel free to reach out.
+        <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-accent">Let's Connect! Get Free Website Advice & Inquire About Our Services</h1>
+        <p className="text-lg text-foreground max-w-xl mx-auto">
+          I'd love to hear from you! Whether you have a project idea, a question about your website, or just want to connect and get some free advice, feel free to reach out and inquire about how we can help.
         </p>
       </header>
 
