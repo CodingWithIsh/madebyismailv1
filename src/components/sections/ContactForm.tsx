@@ -45,8 +45,8 @@ export default function ContactForm() {
     <Card className="w-full max-w-lg mx-auto shadow-sm bg-card border border-border">
       <CardHeader>
         <CardTitle className="text-3xl font-headline text-primary-foreground">Get in Touch</CardTitle>
-        <CardDescription className="text-muted-foreground">
-          Have a project in mind or just want to say hi? Fill out the form below.
+        <CardDescription className="text-foreground pt-2"> {/* Added pt-2 for a little spacing */}
+          I'd love to hear from you! Whether you have a project idea, a question about your website, or just want to connect and get some free advice, feel free to reach out and inquire about how we can help.
         </CardDescription>
       </CardHeader>
       <form action={formAction}>
