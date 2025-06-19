@@ -1,7 +1,12 @@
 
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
-import { Youtube, Twitter, Instagram, Linkedin, Facebook } from 'lucide-react';
+import { Youtube, Twitter, Instagram, Linkedin, Facebook, Menu, X } from 'lucide-react';
+import { Sheet, SheetContent, SheetClose, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import * as React from 'react';
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -18,6 +23,8 @@ const socialLinks = [
 ];
 
 export default function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
+
   return (
     <header className="bg-background/90 backdrop-blur-md border-b border-border sticky top-0 z-50">
       <nav className="container mx-auto px-4 py-3 flex justify-between items-center">
@@ -31,11 +38,10 @@ export default function Header() {
             priority
             className="bg-transparent"
             data-ai-hint="logo signature"
-
           />
         </Link>
 
-        {/* Centered Navigation Links */}
+        {/* Centered Navigation Links (Desktop) */}
         <ul className="hidden md:flex space-x-8 items-center">
           {navItems.map((item) => (
             <li key={item.href}>
@@ -49,7 +55,7 @@ export default function Header() {
           ))}
         </ul>
 
-        {/* Social Media Icons */}
+        {/* Social Media Icons (Desktop) */}
         <div className="hidden md:flex space-x-4 items-center">
           {socialLinks.map((social) => (
             <a
@@ -65,14 +71,70 @@ export default function Header() {
           ))}
         </div>
 
-        {/* Mobile Menu Button (Basic structure) */}
+        {/* Mobile Menu Button and Sheet */}
         <div className="md:hidden">
-          {/* You would typically implement a Sheet or Dropdown for the mobile menu here */}
-          <button aria-label="Open menu" className="text-foreground focus:outline-none p-2">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-            </svg>
-          </button>
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Open menu" className="text-foreground focus:outline-none">
+                <Menu className="w-6 h-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[280px] sm:w-[320px] bg-background p-0">
+              <div className="flex flex-col h-full">
+                <div className="flex justify-between items-center p-4 border-b border-border">
+                  <Link href="/" className="hover:opacity-80 transition-opacity" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Image
+                      src="/mbinav2.png"
+                      alt="Ismail Yusuf Logo"
+                      width={120}
+                      height={38}
+                      className="bg-transparent"
+                      data-ai-hint="logo signature"
+                    />
+                  </Link>
+                  <SheetClose asChild>
+                    <Button variant="ghost" size="icon" aria-label="Close menu">
+                      <X className="w-5 h-5" />
+                    </Button>
+                  </SheetClose>
+                </div>
+                
+                <nav className="flex-grow p-4 space-y-3">
+                  {navItems.map((item) => (
+                    <SheetClose asChild key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="block py-3 px-3 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    </SheetClose>
+                  ))}
+                </nav>
+
+                <div className="p-4 border-t border-border">
+                  <p className="text-sm text-muted-foreground mb-3 text-center">Connect with me</p>
+                  <div className="flex justify-center space-x-4">
+                    {socialLinks.map((social) => (
+                       <SheetClose asChild key={social.label}>
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={social.label}
+                          className="text-muted-foreground hover:text-accent transition-colors p-2"
+                           onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          {social.icon}
+                        </a>
+                       </SheetClose>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </nav>
     </header>
