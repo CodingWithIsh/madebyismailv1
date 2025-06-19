@@ -10,7 +10,12 @@ import LoadingScreen from '@/components/layout/LoadingScreen'; // Import Loading
 export const metadata: Metadata = {
   title: 'Ismail Yusuf - Artist / Designer',
   description: 'Ismail Yusuf is an artist and designer creating engaging and beautiful digital experiences.',
-  icons: null, // Explicitly set icons to null
+  icons: {
+    icon: '/favicon.ico', // Assumes favicon.ico is in the public folder
+    // You can also add other icon types here if needed:
+    // apple: '/apple-touch-icon.png', 
+    // shortcut: '/favicon-16x16.png',
+  },
 };
 
 export default function RootLayout({
