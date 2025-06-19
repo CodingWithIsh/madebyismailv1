@@ -9,7 +9,7 @@ export default function HomePage() {
       <section className="text-center">
         <div className="mb-8 flex justify-center">
           <Image
-            src="/madebyish5.png"
+            src="/madebyish6.png"
             alt="Ismail Yusuf Logo"
             width={600}
             height={192}
@@ -39,3 +39,4 @@ export default function HomePage() {
     </div>
   );
 }
+
