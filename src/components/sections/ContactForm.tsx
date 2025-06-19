@@ -30,12 +30,11 @@ export default function ContactForm() {
         body: JSON.stringify({ name, email, message }),
       });
 
-      const result = await response.json();
-
       if (response.ok) {
+        const result = await response.json(); // Safe to call .json() if response.ok
         toast({
           title: 'Success!',
-          description: 'Your message has been sent successfully.',
+          description: result.message || 'Your message has been sent successfully.',
           variant: 'default',
         });
         // Reset form fields
@@ -43,8 +42,18 @@ export default function ContactForm() {
         setEmail('');
         setMessage('');
       } else {
-        // Use the error message from the API if available
-        throw new Error(result.error || 'Failed to send message.');
+        // Try to get more specific error message
+        let errorMessage = 'Failed to send message. Server returned an error.';
+        try {
+          const errorResult = await response.json(); // Try to parse as JSON first
+          errorMessage = errorResult.error || errorMessage;
+        } catch (jsonError) {
+          // If it's not JSON, it might be HTML.
+          const errorText = await response.text();
+          console.error('Server response was not JSON:', errorText);
+          errorMessage = `Server error: ${response.status} ${response.statusText}. Check console for details.`;
+        }
+        throw new Error(errorMessage);
       }
     } catch (error) {
       toast({
@@ -77,6 +86,7 @@ export default function ContactForm() {
               className="bg-input text-input-foreground placeholder:text-muted-foreground"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              disabled={isLoading}
             />
           </div>
           <div className="space-y-2">
@@ -90,6 +100,7 @@ export default function ContactForm() {
               className="bg-input text-input-foreground placeholder:text-muted-foreground"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              disabled={isLoading}
             />
           </div>
           <div className="space-y-2">
@@ -103,6 +114,7 @@ export default function ContactForm() {
               className="bg-input text-input-foreground placeholder:text-muted-foreground"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
+              disabled={isLoading}
             />
           </div>
         </CardContent>
