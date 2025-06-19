@@ -9,10 +9,10 @@ export default function HomePage() {
       <section className="text-center">
         <div className="mb-8 flex justify-center">
           <Image
-            src="/madebyish6.png"
+            src="/madebyish7.png"
             alt="Ismail Yusuf Logo"
-            width={600}
-            height={192}
+            width={1200}
+            height={384}
             priority
             data-ai-hint="logo signature"
           />
