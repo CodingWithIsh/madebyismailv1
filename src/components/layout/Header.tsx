@@ -22,7 +22,7 @@ export default function Header() {
     <header className="bg-background/90 backdrop-blur-md border-b border-border sticky top-0 z-50">
       <nav className="container mx-auto px-4 py-3 flex justify-between items-center">
         {/* Logo */}
-        <Link href="/" className="hover:opacity-80 transition-opacity">
+        <Link href="/" className="hover:opacity-80 transition-opacity relative">
           <Image
             src="/mbinav2.png"
             alt="Ismail Yusuf Logo"
@@ -41,7 +41,7 @@ export default function Header() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="uppercase text-sm font-medium text-foreground hover:text-accent transition-colors duration-300 ease-in-out"
+                className="uppercase text-sm font-medium text-foreground hover:text-accent transition-colors duration-300 ease-in-out relative"
               >
                 {item.label}
               </Link>
@@ -58,7 +58,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.label}
-              className="text-muted-foreground hover:text-accent transition-colors duration-300 ease-in-out"
+              className="text-muted-foreground hover:text-accent transition-colors duration-300 ease-in-out relative"
             >
               {social.icon}
             </a>
