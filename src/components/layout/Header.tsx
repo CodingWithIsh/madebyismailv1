@@ -3,14 +3,33 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Youtube, Twitter, Instagram, Linkedin, Facebook, Menu, X } from 'lucide-react';
+import { Youtube, Twitter, Instagram, Linkedin, Facebook, Menu, X, ChevronDown } from 'lucide-react';
 import { Sheet, SheetContent, SheetClose, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import * as React from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
+  { 
+    label: 'Services', 
+    subItems: [
+      { href: '/services/logo-design', label: 'Logo Design' },
+      { href: '/services/web-design', label: 'Web Design' },
+    ]
+  },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -44,13 +63,31 @@ export default function Header() {
         {/* Centered Navigation Links (Desktop) */}
         <ul className="hidden md:flex space-x-8 items-center">
           {navItems.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="uppercase text-sm font-medium text-foreground hover:text-accent transition-colors duration-300 ease-in-out relative"
-              >
-                {item.label}
-              </Link>
+            <li key={item.label}>
+              {item.subItems ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="uppercase text-sm font-medium text-foreground hover:text-accent hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent p-0">
+                      {item.label}
+                      <ChevronDown className="ml-1 h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start">
+                    {item.subItems.map((subItem) => (
+                      <DropdownMenuItem key={subItem.href} asChild>
+                        <Link href={subItem.href} className="w-full">{subItem.label}</Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Link
+                  href={item.href!}
+                  className="uppercase text-sm font-medium text-foreground hover:text-accent transition-colors duration-300 ease-in-out relative"
+                >
+                  {item.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -99,18 +136,43 @@ export default function Header() {
                   </SheetClose>
                 </div>
                 
-                <nav className="flex-grow p-4 space-y-3">
-                  {navItems.map((item) => (
-                    <SheetClose asChild key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="block py-3 px-3 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
-                        onClick={() => setIsMobileMenuOpen(false)}
-                      >
-                        {item.label}
-                      </Link>
-                    </SheetClose>
-                  ))}
+                <nav className="flex-grow p-4 space-y-1">
+                  {navItems.map((item) =>
+                    item.subItems ? (
+                      <Accordion type="single" collapsible className="w-full" key={item.label}>
+                        <AccordionItem value={item.label} className="border-b-0">
+                          <AccordionTrigger className="py-3 px-3 text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground hover:no-underline rounded-md">
+                            <span>{item.label}</span>
+                          </AccordionTrigger>
+                          <AccordionContent className="pl-8 pt-1 pb-0">
+                            <div className="flex flex-col space-y-1">
+                              {item.subItems.map((subItem) => (
+                                <SheetClose asChild key={subItem.href}>
+                                  <Link
+                                    href={subItem.href}
+                                    className="block py-2 px-3 rounded-md text-base font-medium text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                  >
+                                    {subItem.label}
+                                  </Link>
+                                </SheetClose>
+                              ))}
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    ) : (
+                      <SheetClose asChild key={item.href}>
+                        <Link
+                          href={item.href!}
+                          className="block py-3 px-3 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          {item.label}
+                        </Link>
+                      </SheetClose>
+                    )
+                  )}
                 </nav>
 
                 <div className="p-4 border-t border-border">
