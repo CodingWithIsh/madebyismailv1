@@ -2,20 +2,17 @@
 import { NextResponse } from 'next/server';
 import sgMail from '@sendgrid/mail';
 
-// Set the SendGrid API key from your environment variables
-// This line reads the key from your .env.local file
-if (process.env.SENDGRID_API_KEY) {
-  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
-} else {
-  console.error('SENDGRID_API_KEY is not set in your .env.local file.');
-}
-
 export async function POST(request: Request) {
-  // Check if the API key was loaded correctly
+  // Check if the API key is available in environment variables
   if (!process.env.SENDGRID_API_KEY) {
+    console.error('SENDGRID_API_KEY is not set in your .env.local file.');
     return NextResponse.json({ error: 'Server configuration error: SendGrid API Key is missing.' }, { status: 500 });
   }
 
+  // Set the SendGrid API key for this request
+  sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+
+  // Check if the recipient email is set
   if (!process.env.EMAIL_TO) {
     console.error('EMAIL_TO is not set in environment variables.');
     return NextResponse.json({ error: 'Server configuration error: Recipient email (EMAIL_TO) not set.' }, { status: 500 });
