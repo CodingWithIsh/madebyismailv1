@@ -4,13 +4,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle, Palette, DraftingCompass, Bot, Milestone, Briefcase, Lightbulb, Users, BarChart } from 'lucide-react';
+import { CheckCircle, Palette, DraftingCompass, Bot, Milestone, Briefcase, Lightbulb, Users, BarChart, FileText } from 'lucide-react';
 
 const includedItems = [
   { icon: <Palette className="w-8 h-8 text-accent" />, title: 'Multiple Logo Concepts', description: 'We explore various directions to find the perfect visual identity for your brand.' },
   { icon: <DraftingCompass className="w-8 h-8 text-accent" />, title: 'Full Color & B/W Versions', description: 'You get versatile logo versions for use on any background or medium.' },
   { icon: <Briefcase className="w-8 h-8 text-accent" />, title: 'Brand Style Guide', description: 'A comprehensive guide on how to use your new logo, colors, and typography.' },
-  { icon: <File className="w-8 h-8 text-accent" />, title: 'All Necessary File Formats', description: 'Receive your final logo in SVG, PNG, and JPG formats for web and print.' },
+  { icon: <FileText className="w-8 h-8 text-accent" />, title: 'All Necessary File Formats', description: 'Receive your final logo in SVG, PNG, and JPG formats for web and print.' },
 ];
 
 const processSteps = [
