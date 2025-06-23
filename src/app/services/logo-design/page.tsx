@@ -63,7 +63,17 @@ const processProjects = [
         gridCols: 1,
       },
       {
-        title: 'Stage 3: Digital Variations',
+        title: 'Stage 3: Brand Color Palette',
+        description: 'The color palette is directly inspired by our moodboard, focusing on natural, calming tones. We selected earthy greens and soft neutrals to evoke feelings of peace, growth, and connection to nature, reinforcing the brand\'s wellness ethos.',
+        colors: [
+          { name: 'Forest Green', hex: '#344E41' },
+          { name: 'Moss Green', hex: '#588157' },
+          { name: 'Sage', hex: '#A3B18A' },
+          { name: 'Sand', hex: '#DAD7CD' },
+        ]
+      },
+      {
+        title: 'Stage 4: Digital Variations',
         description: 'Moving to digital, we refined the strongest concepts. We experimented with typography and the interaction between the icon and the brand name to create a harmonious lockup.',
         images: [
           { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Digital Variation 1', hint: 'wellness logo concept' },
@@ -72,7 +82,7 @@ const processProjects = [
         gridCols: 2,
       },
       {
-        title: 'Stage 4: The Final Logo',
+        title: 'Stage 5: The Final Logo',
         description: 'The final logo combines a stylized, geometric lotus with a clean, elegant sans-serif font. It perfectly represents Aura Wellness as a modern, serene, and trustworthy brand in the wellness space.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Final Logo', hint: 'modern wellness logo' },
@@ -105,7 +115,17 @@ const processProjects = [
         gridCols: 1,
       },
       {
-        title: 'Stage 3: Digital Variations',
+        title: 'Stage 3: Brand Color Palette',
+        description: 'To communicate strength, trust, and technological prowess, we developed a corporate palette of deep blues and greys. These colors are professional and authoritative, while the metallic silver adds a modern, innovative edge.',
+        colors: [
+          { name: 'Midnight Blue', hex: '#0a2463' },
+          { name: 'Steel Blue', hex: '#3e7cb1' },
+          { name: 'Silver', hex: '#dbe4ee' },
+          { name: 'Charcoal', hex: '#1e1b18' },
+        ]
+      },
+      {
+        title: 'Stage 4: Digital Variations',
         description: 'The digital phase focused on creating a clean, scalable mark. We explored several sans-serif typefaces that were both modern and authoritative to complement the icon.',
         images: [
           { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Digital Variation 1', hint: 'corporate logo' },
@@ -114,7 +134,7 @@ const processProjects = [
         gridCols: 2,
       },
       {
-        title: 'Stage 4: The Final Logo',
+        title: 'Stage 5: The Final Logo',
         description: 'The final design is a powerful, abstract "A" mark that suggests a mountain peak and forward momentum. Paired with a robust typeface, the logo establishes Apex Industries as a strong, trustworthy industry leader.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Final Logo', hint: 'industrial logo' },
@@ -147,7 +167,17 @@ const processProjects = [
         gridCols: 1,
       },
       {
-        title: 'Stage 3: Digital Variations',
+        title: 'Stage 3: Brand Color Palette',
+        description: 'The Nomad palette is warm, earthy, and inviting, reflecting the artisanal nature of the brand. We chose rich coffee and clay tones to create a sense of authenticity and comfort, like a perfectly brewed cup of coffee.',
+        colors: [
+          { name: 'Rich Coffee', hex: '#6f4e37' },
+          { name: 'Warm Clay', hex: '#c9a66b' },
+          { name: 'Cream', hex: '#f3e9d2' },
+          { name: 'Charcoal', hex: '#1a1a1a' },
+        ]
+      },
+      {
+        title: 'Stage 4: Digital Variations',
         description: 'In the digital stage, we developed several badge-style logos that would work well on packaging and merchandise. We chose typefaces with character and a hand-rendered quality.',
         images: [
           { src: 'https://placehold.co/600x400.png', alt: 'Nomad Coffee Digital Variation 1', hint: 'coffee shop logo' },
@@ -156,7 +186,7 @@ const processProjects = [
         gridCols: 2,
       },
       {
-        title: 'Stage 4: The Final Logo',
+        title: 'Stage 5: The Final Logo',
         description: 'The final logo is a circular badge that feels like a stamp from a well-traveled passport. It combines a simple mountain range icon with a warm, friendly script, perfect for a brand that\'s all about great coffee and adventure.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Nomad Coffee Final Logo', hint: 'artisanal coffee logo' },
@@ -201,20 +231,33 @@ export default function LogoDesignPage() {
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <p className="text-muted-foreground">{stage.description}</p>
-                    <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-4`}>
-                      {stage.images.map((image, imgIndex) => (
-                        <div key={imgIndex} className="aspect-[4/3] relative rounded-md overflow-hidden border border-border">
-                          <Image
-                            src={image.src}
-                            alt={image.alt}
-                            fill
-                            className="object-cover"
-                            data-ai-hint={image.hint}
-                            sizes="(max-width: 768px) 100vw, 50vw"
-                          />
+                    {stage.images && (
+                        <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-4`}>
+                        {stage.images.map((image, imgIndex) => (
+                            <div key={imgIndex} className="aspect-[4/3] relative rounded-md overflow-hidden border border-border">
+                            <Image
+                                src={image.src}
+                                alt={image.alt}
+                                fill
+                                className="object-cover"
+                                data-ai-hint={image.hint}
+                                sizes="(max-width: 768px) 100vw, 50vw"
+                            />
+                            </div>
+                        ))}
                         </div>
-                      ))}
-                    </div>
+                    )}
+                    {stage.colors && (
+                        <div className="flex flex-wrap gap-6 pt-2">
+                        {stage.colors.map(color => (
+                            <div key={color.hex} className="text-center">
+                                <div className={`h-20 w-20 rounded-md shadow-inner border border-border ${color.hex === '#f3e9d2' ? 'border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
+                                <p className="mt-2 text-sm font-medium text-foreground">{color.name}</p>
+                                <p className="text-xs text-muted-foreground font-mono">{color.hex}</p>
+                            </div>
+                        ))}
+                        </div>
+                    )}
                     {stage.link && (
                       <div className="mt-6">
                         <Link href={stage.link} passHref>
