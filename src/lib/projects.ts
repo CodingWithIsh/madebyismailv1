@@ -33,7 +33,7 @@ export const projects: Project[] = [
     id: 'first-step-digital',
     title: 'First Step Digital',
     type: 'Website Design',
-    shortDescription: 'Specialist web design for therapists in the UK, creating secure, calming, and professional online spaces that build trust from the first click.',
+    shortDescription: 'Specialist web design for UK counsellors and psychotherapists. We build secure, professional websites that attract your ideal clients. Simple process. No-risk guarantee.',
     imageUrl: '/Firststep/firststep1.png',
     imageAlt: 'First Step Digital - Professional websites for therapists',
     aiHint: 'therapy website design',
