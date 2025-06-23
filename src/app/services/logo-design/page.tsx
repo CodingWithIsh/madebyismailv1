@@ -223,52 +223,49 @@ export default function LogoDesignPage() {
           </TabsList>
           
           {processProjects.map((project) => (
-            <TabsContent key={project.id} value={project.id} className="space-y-12">
+            <TabsContent key={project.id} value={project.id} className="space-y-16">
               {project.stages.map((stage, stageIndex) => (
-                <Card key={stageIndex} className="overflow-hidden border-border bg-card shadow-sm">
-                  <CardHeader>
-                    <CardTitle className="text-2xl text-primary-foreground">{stage.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <p className="text-muted-foreground">{stage.description}</p>
-                    {stage.images && (
-                        <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-4`}>
-                        {stage.images.map((image, imgIndex) => (
-                            <div key={imgIndex} className="aspect-[4/3] relative rounded-md overflow-hidden border border-border">
-                            <Image
-                                src={image.src}
-                                alt={image.alt}
-                                fill
-                                className="object-cover"
-                                data-ai-hint={image.hint}
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                            />
-                            </div>
-                        ))}
-                        </div>
-                    )}
-                    {stage.colors && (
-                        <div className="flex flex-wrap gap-6 pt-2">
-                        {stage.colors.map(color => (
-                            <div key={color.hex} className="text-center">
-                                <div className={`h-20 w-20 rounded-md shadow-inner border border-border ${color.hex === '#f3e9d2' ? 'border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
-                                <p className="mt-2 text-sm font-medium text-foreground">{color.name}</p>
-                                <p className="text-xs text-muted-foreground font-mono">{color.hex}</p>
-                            </div>
-                        ))}
-                        </div>
-                    )}
-                    {stage.link && (
-                      <div className="mt-6">
-                        <Link href={stage.link} passHref>
-                          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
-                            {stage.linkText || 'Learn More'}
-                          </Button>
-                        </Link>
+                <section key={stageIndex} className="text-left">
+                  <h3 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">{stage.title}</h3>
+                  <p className="text-lg text-muted-foreground mb-8 max-w-3xl">{stage.description}</p>
+                  
+                  {stage.images && (
+                      <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
+                      {stage.images.map((image, imgIndex) => (
+                          <div key={imgIndex} className="aspect-[4/3] relative rounded-lg overflow-hidden border border-border shadow-xl">
+                          <Image
+                              src={image.src}
+                              alt={image.alt}
+                              fill
+                              className="object-cover"
+                              data-ai-hint={image.hint}
+                              sizes="(max-width: 768px) 100vw, 50vw"
+                          />
+                          </div>
+                      ))}
                       </div>
-                    )}
-                  </CardContent>
-                </Card>
+                  )}
+                  {stage.colors && (
+                      <div className="flex flex-wrap gap-8 pt-4">
+                      {stage.colors.map(color => (
+                          <div key={color.hex} className="text-center">
+                              <div className={`h-24 w-24 rounded-lg shadow-md border border-border ${color.hex === '#f3e9d2' ? 'border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
+                              <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
+                              <p className="text-muted-foreground font-mono">{color.hex}</p>
+                          </div>
+                      ))}
+                      </div>
+                  )}
+                  {stage.link && (
+                    <div className="mt-8">
+                      <Link href={stage.link} passHref>
+                        <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+                          {stage.linkText || 'Learn More'}
+                        </Button>
+                      </Link>
+                    </div>
+                  )}
+                </section>
               ))}
             </TabsContent>
           ))}
