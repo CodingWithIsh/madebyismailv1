@@ -46,16 +46,16 @@ const processProjects = [
     name: 'Project 1: Aura Wellness',
     stages: [
       {
-        title: 'Stage 1: Moodboard & Inspiration',
+        title: 'Moodboard & Inspiration',
         description: 'We started by creating a moodboard that captures the essence of tranquility, nature, and holistic well-being. The color palette is soft and earthy, evoking a sense of calm and connection to the natural world.',
         images: [
-          { src: 'https://placehold.co/400x300.png', alt: 'Aura Wellness Moodboard 1', hint: 'serene nature' },
-          { src: 'https://placehold.co/400x300.png', alt: 'Aura Wellness Moodboard 2', hint: 'yoga lifestyle' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Moodboard 1', hint: 'serene nature' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Moodboard 2', hint: 'yoga lifestyle' },
         ],
         gridCols: 2,
       },
       {
-        title: 'Stage 2: Initial Sketches',
+        title: 'Initial Sketches',
         description: 'Our initial sketches explored organic forms, lotus flowers, and graceful lines. The goal was to find a symbol that was simple, memorable, and represented balance and growth.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Sketches', hint: 'logo sketches paper' },
@@ -63,7 +63,7 @@ const processProjects = [
         gridCols: 1,
       },
       {
-        title: 'Stage 3: Brand Color Palette',
+        title: 'Brand Color Palette',
         description: 'The color palette is directly inspired by our moodboard, focusing on natural, calming tones. We selected earthy greens and soft neutrals to evoke feelings of peace, growth, and connection to nature, reinforcing the brand\'s wellness ethos.',
         colors: [
           { name: 'Forest Green', hex: '#344E41' },
@@ -73,7 +73,7 @@ const processProjects = [
         ]
       },
       {
-        title: 'Stage 4: Digital Variations',
+        title: 'Digital Variations',
         description: 'Moving to digital, we refined the strongest concepts. We experimented with typography and the interaction between the icon and the brand name to create a harmonious lockup.',
         images: [
           { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Digital Variation 1', hint: 'wellness logo concept' },
@@ -82,7 +82,7 @@ const processProjects = [
         gridCols: 2,
       },
       {
-        title: 'Stage 5: The Final Logo',
+        title: 'The Final Logo',
         description: 'The final logo combines a stylized, geometric lotus with a clean, elegant sans-serif font. It perfectly represents Aura Wellness as a modern, serene, and trustworthy brand in the wellness space.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Final Logo', hint: 'modern wellness logo' },
@@ -98,16 +98,16 @@ const processProjects = [
     name: 'Project 2: Apex Industries',
     stages: [
       {
-        title: 'Stage 1: Moodboard & Inspiration',
+        title: 'Moodboard & Inspiration',
         description: 'For Apex Industries, a leader in manufacturing, the moodboard focused on strength, precision, and technology. We used a palette of deep blues and metallic greys to convey professionalism and reliability.',
         images: [
-          { src: 'https://placehold.co/400x300.png', alt: 'Apex Industries Moodboard 1', hint: 'industrial machine' },
-          { src: 'https://placehold.co/400x300.png', alt: 'Apex Industries Moodboard 2', hint: 'metal texture' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Moodboard 1', hint: 'industrial machine' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Moodboard 2', hint: 'metal texture' },
         ],
         gridCols: 2,
       },
       {
-        title: 'Stage 2: Initial Sketches',
+        title: 'Initial Sketches',
         description: 'Sketches centered on geometric shapes, abstract mountain peaks (representing "Apex"), and strong, bold lines to communicate stability and cutting-edge performance.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Sketches', hint: 'geometric logo sketch' },
@@ -115,7 +115,7 @@ const processProjects = [
         gridCols: 1,
       },
       {
-        title: 'Stage 3: Brand Color Palette',
+        title: 'Brand Color Palette',
         description: 'To communicate strength, trust, and technological prowess, we developed a corporate palette of deep blues and greys. These colors are professional and authoritative, while the metallic silver adds a modern, innovative edge.',
         colors: [
           { name: 'Midnight Blue', hex: '#0a2463' },
@@ -125,7 +125,7 @@ const processProjects = [
         ]
       },
       {
-        title: 'Stage 4: Digital Variations',
+        title: 'Digital Variations',
         description: 'The digital phase focused on creating a clean, scalable mark. We explored several sans-serif typefaces that were both modern and authoritative to complement the icon.',
         images: [
           { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Digital Variation 1', hint: 'corporate logo' },
@@ -134,7 +134,7 @@ const processProjects = [
         gridCols: 2,
       },
       {
-        title: 'Stage 5: The Final Logo',
+        title: 'The Final Logo',
         description: 'The final design is a powerful, abstract "A" mark that suggests a mountain peak and forward momentum. Paired with a robust typeface, the logo establishes Apex Industries as a strong, trustworthy industry leader.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Final Logo', hint: 'industrial logo' },
@@ -150,16 +150,16 @@ const processProjects = [
     name: 'Project 3: Nomad Coffee',
     stages: [
       {
-        title: 'Stage 1: Moodboard & Inspiration',
+        title: 'Moodboard & Inspiration',
         description: 'For Nomad Coffee, a brand for adventurous spirits, the moodboard was filled with rustic textures, travel-inspired imagery, and warm, inviting colors. The aesthetic is artisanal and grounded.',
         images: [
-          { src: 'https://placehold.co/400x300.png', alt: 'Nomad Coffee Moodboard 1', hint: 'coffee beans' },
-          { src: 'https://placehold.co/400x300.png', alt: 'Nomad Coffee Moodboard 2', hint: 'mountain landscape' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Nomad Coffee Moodboard 1', hint: 'coffee beans' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Nomad Coffee Moodboard 2', hint: 'mountain landscape' },
         ],
         gridCols: 2,
       },
       {
-        title: 'Stage 2: Initial Sketches',
+        title: 'Initial Sketches',
         description: 'We sketched concepts that blended elements of travel (like compasses and maps) with coffee (beans and cups). Hand-drawn lettering was a key focus to achieve a personal, crafted feel.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Nomad Coffee Sketches', hint: 'hand-drawn logo' },
@@ -167,7 +167,7 @@ const processProjects = [
         gridCols: 1,
       },
       {
-        title: 'Stage 3: Brand Color Palette',
+        title: 'Brand Color Palette',
         description: 'The Nomad palette is warm, earthy, and inviting, reflecting the artisanal nature of the brand. We chose rich coffee and clay tones to create a sense of authenticity and comfort, like a perfectly brewed cup of coffee.',
         colors: [
           { name: 'Rich Coffee', hex: '#6f4e37' },
@@ -177,7 +177,7 @@ const processProjects = [
         ]
       },
       {
-        title: 'Stage 4: Digital Variations',
+        title: 'Digital Variations',
         description: 'In the digital stage, we developed several badge-style logos that would work well on packaging and merchandise. We chose typefaces with character and a hand-rendered quality.',
         images: [
           { src: 'https://placehold.co/600x400.png', alt: 'Nomad Coffee Digital Variation 1', hint: 'coffee shop logo' },
@@ -186,7 +186,7 @@ const processProjects = [
         gridCols: 2,
       },
       {
-        title: 'Stage 5: The Final Logo',
+        title: 'The Final Logo',
         description: 'The final logo is a circular badge that feels like a stamp from a well-traveled passport. It combines a simple mountain range icon with a warm, friendly script, perfect for a brand that\'s all about great coffee and adventure.',
         images: [
           { src: 'https://placehold.co/800x600.png', alt: 'Nomad Coffee Final Logo', hint: 'artisanal coffee logo' },
@@ -224,49 +224,65 @@ export default function LogoDesignPage() {
           
           {processProjects.map((project) => (
             <TabsContent key={project.id} value={project.id} className="space-y-16">
-              {project.stages.map((stage, stageIndex) => (
-                <section key={stageIndex} className="text-left">
-                  <h3 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">{stage.title}</h3>
-                  <p className="text-lg text-muted-foreground mb-8 max-w-3xl">{stage.description}</p>
-                  
-                  {stage.images && (
-                      <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
-                      {stage.images.map((image, imgIndex) => (
-                          <div key={imgIndex} className="aspect-[4/3] relative rounded-lg overflow-hidden border border-border shadow-xl">
-                          <Image
-                              src={image.src}
-                              alt={image.alt}
-                              fill
-                              className="object-cover"
-                              data-ai-hint={image.hint}
-                              sizes="(max-width: 768px) 100vw, 50vw"
-                          />
-                          </div>
-                      ))}
+              {project.stages.map((stage, stageIndex) => {
+                if (stage.colors) {
+                  // Special style for the Brand Colors stage
+                  return (
+                    <section key={stageIndex}>
+                      <div className="text-center mb-12">
+                        <h3 className="text-3xl md:text-4xl font-bold text-primary-foreground">{stage.title}</h3>
+                        <p className="mt-3 text-lg text-muted-foreground max-w-3xl mx-auto">{stage.description}</p>
                       </div>
-                  )}
-                  {stage.colors && (
-                      <div className="flex flex-wrap gap-8 pt-4">
-                      {stage.colors.map(color => (
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+                        {stage.colors.map(color => (
                           <div key={color.hex} className="text-center">
-                              <div className={`h-24 w-24 rounded-lg shadow-md border border-border ${color.hex === '#f3e9d2' ? 'border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
-                              <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
-                              <p className="text-muted-foreground font-mono">{color.hex}</p>
+                            <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
+                            <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
+                            <p className="text-muted-foreground font-mono">{color.hex}</p>
                           </div>
-                      ))}
+                        ))}
                       </div>
-                  )}
-                  {stage.link && (
-                    <div className="mt-8">
-                      <Link href={stage.link} passHref>
-                        <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
-                          {stage.linkText || 'Learn More'}
-                        </Button>
-                      </Link>
+                    </section>
+                  );
+                }
+
+                // Default style for other stages
+                return (
+                  <section key={stageIndex} className="text-left space-y-8">
+                    <div className="max-w-3xl">
+                      <h3 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">{stage.title}</h3>
+                      <p className="text-lg text-muted-foreground">{stage.description}</p>
                     </div>
-                  )}
-                </section>
-              ))}
+                    
+                    {stage.images && (
+                        <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
+                        {stage.images.map((image, imgIndex) => (
+                            <div key={imgIndex} className="aspect-[4/3] relative rounded-lg overflow-hidden border border-border shadow-xl">
+                            <Image
+                                src={image.src}
+                                alt={image.alt}
+                                fill
+                                className="object-cover"
+                                data-ai-hint={image.hint}
+                                sizes="(max-width: 768px) 100vw, 50vw"
+                            />
+                            </div>
+                        ))}
+                        </div>
+                    )}
+                    
+                    {stage.link && (
+                      <div className="mt-8">
+                        <Link href={stage.link} passHref>
+                          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
+                            {stage.linkText || 'Learn More'}
+                          </Button>
+                        </Link>
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
             </TabsContent>
           ))}
         </Tabs>
