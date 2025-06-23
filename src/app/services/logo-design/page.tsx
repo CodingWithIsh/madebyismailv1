@@ -199,7 +199,7 @@ export default function LogoDesignPage() {
     <div className="space-y-20 md:space-y-32 py-12">
       {/* Hero Section */}
       <section className="text-center max-w-3xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-bold text-primary mb-4">Strategic Logo Design for Brands That Matter</h1>
+        <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">Strategic Logo Design for Brands That Matter</h1>
         <p className="text-lg md:text-xl text-muted-foreground mb-8">We craft unique, memorable logos that form the foundation of your brand identity and connect with your audience.</p>
         <Link href="/contact">
           <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Start Your Project</Button>
