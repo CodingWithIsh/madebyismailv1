@@ -75,6 +75,18 @@
   }
 }
 
+@layer utilities {
+  .gradient-text-aura {
+    @apply bg-gradient-to-r from-[#588157] to-[#3a5a40] bg-clip-text text-transparent;
+  }
+  .gradient-text-apex {
+    @apply bg-gradient-to-r from-[#3e7cb1] to-[#0a2463] bg-clip-text text-transparent;
+  }
+  .gradient-text-nomad {
+      @apply bg-gradient-to-r from-[#c9a66b] to-[#6f4e37] bg-clip-text text-transparent;
+  }
+}
+
 /* Loading Screen Styles */
 #loading-screen {
   position: fixed;
