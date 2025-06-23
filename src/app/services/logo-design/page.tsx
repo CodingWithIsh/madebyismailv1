@@ -88,8 +88,6 @@ const processProjects = [
           { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Final Logo', hint: 'modern wellness logo' },
         ],
         gridCols: 1,
-        link: '/aura-showcase',
-        linkText: 'View Full Showcase',
       }
     ]
   },
@@ -140,8 +138,6 @@ const processProjects = [
           { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Final Logo', hint: 'industrial logo' },
         ],
         gridCols: 1,
-        link: '/apex-showcase',
-        linkText: 'View Full Showcase',
       }
     ]
   },
@@ -192,8 +188,6 @@ const processProjects = [
           { src: 'https://placehold.co/800x600.png', alt: 'Nomad Coffee Final Logo', hint: 'artisanal coffee logo' },
         ],
         gridCols: 1,
-        link: '/nomad-showcase',
-        linkText: 'View Full Showcase',
       }
     ]
   }
@@ -269,16 +263,6 @@ export default function LogoDesignPage() {
                             </div>
                         ))}
                         </div>
-                    )}
-                    
-                    {stage.link && (
-                      <div className="mt-8">
-                        <Link href={stage.link} passHref>
-                          <Button className="bg-accent text-accent-foreground hover:bg-accent/90">
-                            {stage.linkText || 'Learn More'}
-                          </Button>
-                        </Link>
-                      </div>
                     )}
                   </section>
                 );

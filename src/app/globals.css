@@ -14,7 +14,7 @@
     --popover: 0 0% 2%; 
     --popover-foreground: 0 0% 100%;
 
-    --primary: 340 90% 60%; /* Original Pink for theme */
+    --primary: 151 100% 20%; /* #006400 */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 240 4.8% 95.9%;
@@ -23,15 +23,15 @@
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 0 0% 78%; /* Lighter grey for better contrast */
 
-    --accent: 200 100% 70%; /* Original Baby Blue for theme */
-    --accent-foreground: 0 0% 0%; /* Black text on baby blue accent */
+    --accent: 90 76% 50%; /* #32CD32 */
+    --accent-foreground: 0 0% 0%; /* Black text on lime green accent */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 15%;
     --input: 0 0% 10%;
-    --ring: 200 100% 70%; /* Matches accent blue */
+    --ring: 90 76% 50%; /* Matches accent lime */
 
     --chart-1: 200 80% 70%;
     --chart-2: 340 70% 60%;
@@ -76,15 +76,6 @@
 }
 
 @layer utilities {
-  .gradient-text-aura {
-    @apply bg-gradient-to-r from-[#588157] to-[#3a5a40] bg-clip-text text-transparent;
-  }
-  .gradient-text-apex {
-    @apply bg-gradient-to-r from-[#3e7cb1] to-[#0a2463] bg-clip-text text-transparent;
-  }
-  .gradient-text-nomad {
-      @apply bg-gradient-to-r from-[#c9a66b] to-[#6f4e37] bg-clip-text text-transparent;
-  }
 }
 
 /* Loading Screen Styles */
