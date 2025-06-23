@@ -21,7 +21,7 @@
     --secondary-foreground: 0 0% 0%; /* Adjusted for better contrast on secondary if needed */
 
     --muted: 240 3.7% 15.9%;
-    --muted-foreground: 0 0% 60%; /* User's text-muted-foreground was 0 0% 100%, changed for typical muted */
+    --muted-foreground: 0 0% 78%; /* Lighter grey for better contrast */
 
     --accent: 200 100% 70%; /* Original Baby Blue for theme */
     --accent-foreground: 0 0% 0%; /* Black text on baby blue accent */
