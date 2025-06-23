@@ -2,6 +2,7 @@
 import { getProjectById, projects as staticProjectsList } from '@/lib/projects';
 import type { Project } from '@/lib/types';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ExternalLink, MessageCircle, DraftingCompass, Rocket } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -66,10 +67,23 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
         </Link>
 
         <div className="space-y-20 md:space-y-24 py-8">
-          <header className="text-center max-w-3xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-primary">Project Case Study: The First Step Digital Initiative</h1>
-            <p className="text-xl text-muted-foreground">Building a Secure & Welcoming Digital Front Door for Therapists</p>
-          </header>
+          <section>
+            <header className="text-center max-w-3xl mx-auto">
+              <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-primary">Project Case Study: The First Step Digital Initiative</h1>
+              <p className="text-xl text-muted-foreground">Building a Secure & Welcoming Digital Front Door for Therapists</p>
+            </header>
+            <div className="mt-12">
+              <Image
+                src="/Firststep/firststep1.png"
+                alt="First Step Digital homepage showcase"
+                width={1200}
+                height={800}
+                className="rounded-lg shadow-xl mx-auto border border-border"
+                priority
+                data-ai-hint="website homepage"
+              />
+            </div>
+          </section>
 
           <section className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Challenge: Bridging the Digital Gap for Practitioners</h2>
