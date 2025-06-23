@@ -22,9 +22,9 @@ const processSteps = [
 ];
 
 const pricingTiers = [
-    { title: 'Essential', price: '$999', features: ['2 Logo Concepts', '3 Rounds of Revisions', 'Full Color & B/W Logos', 'Web-Ready Files (PNG)'], cta: 'Choose Essential' },
-    { title: 'Professional', price: '$1,899', features: ['4 Logo Concepts', '5 Rounds of Revisions', 'Full Color & B/W Logos', 'Print & Web Files (SVG, PNG)', 'Basic Brand Style Guide'], cta: 'Choose Professional', popular: true },
-    { title: 'Premium', price: '$2,999', features: ['6 Logo Concepts', 'Unlimited Revisions', 'Complete Logo Suite', 'Full Brand Style Guide', 'Social Media Kit'], cta: 'Choose Premium' },
+    { title: 'Essential', price: '£100', slashedPrice: '£199', features: ['2 Logo Concepts', '3 Rounds of Revisions', 'Full Color & B/W Logos', 'Web-Ready Files (PNG)'], cta: 'Choose Essential' },
+    { title: 'Professional', price: '£299', features: ['4 Logo Concepts', '5 Rounds of Revisions', 'Full Color & B/W Logos', 'Print & Web Files (SVG, PNG)', 'Basic Brand Style Guide'], cta: 'Choose Professional', popular: true },
+    { title: 'Premium', price: '£500', features: ['6 Logo Concepts', 'Unlimited Revisions', 'Complete Logo Suite', 'Full Brand Style Guide', 'Social Media Kit'], cta: 'Choose Premium' },
 ];
 
 const testimonials = [
@@ -108,7 +108,14 @@ export default function LogoDesignPage() {
             <Card key={tier.title} className={`flex flex-col ${tier.popular ? 'border-accent' : 'border-border'}`}>
               <CardHeader className="text-center">
                 <CardTitle className="text-2xl">{tier.title}</CardTitle>
-                <CardDescription className="text-4xl font-bold text-primary my-2">{tier.price}</CardDescription>
+                <CardDescription className="text-4xl font-bold text-primary my-2 flex items-baseline justify-center">
+                  {tier.slashedPrice && (
+                    <del className="text-2xl font-normal text-muted-foreground mr-2">
+                      {tier.slashedPrice}
+                    </del>
+                  )}
+                  <span>{tier.price}</span>
+                </CardDescription>
               </CardHeader>
               <CardContent className="flex-grow">
                 <ul className="space-y-4">
