@@ -2,6 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle, Palette, DraftingCompass, Bot, Milestone, Briefcase, Lightbulb, Users, BarChart, FileText } from 'lucide-react';
@@ -39,6 +40,130 @@ const faqs = [
   { q: 'Will I own the copyright to my logo?', a: 'Absolutely. Upon final payment, we transfer the full copyright of the final logo design to you. You will have 100% ownership.' },
 ];
 
+const processProjects = [
+  {
+    id: 'aura-wellness',
+    name: 'Project 1: Aura Wellness',
+    stages: [
+      {
+        title: 'Stage 1: Moodboard & Inspiration',
+        description: 'We started by creating a moodboard that captures the essence of tranquility, nature, and holistic well-being. The color palette is soft and earthy, evoking a sense of calm and connection to the natural world.',
+        images: [
+          { src: 'https://placehold.co/400x300.png', alt: 'Aura Wellness Moodboard 1', hint: 'serene nature' },
+          { src: 'https://placehold.co/400x300.png', alt: 'Aura Wellness Moodboard 2', hint: 'yoga lifestyle' },
+        ],
+        gridCols: 2,
+      },
+      {
+        title: 'Stage 2: Initial Sketches',
+        description: 'Our initial sketches explored organic forms, lotus flowers, and graceful lines. The goal was to find a symbol that was simple, memorable, and represented balance and growth.',
+        images: [
+          { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Sketches', hint: 'logo sketches paper' },
+        ],
+        gridCols: 1,
+      },
+      {
+        title: 'Stage 3: Digital Variations',
+        description: 'Moving to digital, we refined the strongest concepts. We experimented with typography and the interaction between the icon and the brand name to create a harmonious lockup.',
+        images: [
+          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Digital Variation 1', hint: 'wellness logo concept' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Digital Variation 2', hint: 'minimalist logo' },
+        ],
+        gridCols: 2,
+      },
+      {
+        title: 'Stage 4: The Final Logo',
+        description: 'The final logo combines a stylized, geometric lotus with a clean, elegant sans-serif font. It perfectly represents Aura Wellness as a modern, serene, and trustworthy brand in the wellness space.',
+        images: [
+          { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Final Logo', hint: 'modern wellness logo' },
+        ],
+        gridCols: 1,
+      }
+    ]
+  },
+  {
+    id: 'apex-industries',
+    name: 'Project 2: Apex Industries',
+    stages: [
+      {
+        title: 'Stage 1: Moodboard & Inspiration',
+        description: 'For Apex Industries, a leader in manufacturing, the moodboard focused on strength, precision, and technology. We used a palette of deep blues and metallic greys to convey professionalism and reliability.',
+        images: [
+          { src: 'https://placehold.co/400x300.png', alt: 'Apex Industries Moodboard 1', hint: 'industrial machine' },
+          { src: 'https://placehold.co/400x300.png', alt: 'Apex Industries Moodboard 2', hint: 'metal texture' },
+        ],
+        gridCols: 2,
+      },
+      {
+        title: 'Stage 2: Initial Sketches',
+        description: 'Sketches centered on geometric shapes, abstract mountain peaks (representing "Apex"), and strong, bold lines to communicate stability and cutting-edge performance.',
+        images: [
+          { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Sketches', hint: 'geometric logo sketch' },
+        ],
+        gridCols: 1,
+      },
+      {
+        title: 'Stage 3: Digital Variations',
+        description: 'The digital phase focused on creating a clean, scalable mark. We explored several sans-serif typefaces that were both modern and authoritative to complement the icon.',
+        images: [
+          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Digital Variation 1', hint: 'corporate logo' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Digital Variation 2', hint: 'tech logo' },
+        ],
+        gridCols: 2,
+      },
+      {
+        title: 'Stage 4: The Final Logo',
+        description: 'The final design is a powerful, abstract "A" mark that suggests a mountain peak and forward momentum. Paired with a robust typeface, the logo establishes Apex Industries as a strong, trustworthy industry leader.',
+        images: [
+          { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Final Logo', hint: 'industrial logo' },
+        ],
+        gridCols: 1,
+      }
+    ]
+  },
+  {
+    id: 'nomad-coffee',
+    name: 'Project 3: Nomad Coffee',
+    stages: [
+      {
+        title: 'Stage 1: Moodboard & Inspiration',
+        description: 'For Nomad Coffee, a brand for adventurous spirits, the moodboard was filled with rustic textures, travel-inspired imagery, and warm, inviting colors. The aesthetic is artisanal and grounded.',
+        images: [
+          { src: 'https://placehold.co/400x300.png', alt: 'Nomad Coffee Moodboard 1', hint: 'coffee beans' },
+          { src: 'https://placehold.co/400x300.png', alt: 'Nomad Coffee Moodboard 2', hint: 'mountain landscape' },
+        ],
+        gridCols: 2,
+      },
+      {
+        title: 'Stage 2: Initial Sketches',
+        description: 'We sketched concepts that blended elements of travel (like compasses and maps) with coffee (beans and cups). Hand-drawn lettering was a key focus to achieve a personal, crafted feel.',
+        images: [
+          { src: 'https://placehold.co/800x600.png', alt: 'Nomad Coffee Sketches', hint: 'hand-drawn logo' },
+        ],
+        gridCols: 1,
+      },
+      {
+        title: 'Stage 3: Digital Variations',
+        description: 'In the digital stage, we developed several badge-style logos that would work well on packaging and merchandise. We chose typefaces with character and a hand-rendered quality.',
+        images: [
+          { src: 'https://placehold.co/600x400.png', alt: 'Nomad Coffee Digital Variation 1', hint: 'coffee shop logo' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Nomad Coffee Digital Variation 2', hint: 'vintage badge logo' },
+        ],
+        gridCols: 2,
+      },
+      {
+        title: 'Stage 4: The Final Logo',
+        description: 'The final logo is a circular badge that feels like a stamp from a well-traveled passport. It combines a simple mountain range icon with a warm, friendly script, perfect for a brand that\'s all about great coffee and adventure.',
+        images: [
+          { src: 'https://placehold.co/800x600.png', alt: 'Nomad Coffee Final Logo', hint: 'artisanal coffee logo' },
+        ],
+        gridCols: 1,
+      }
+    ]
+  }
+];
+
+
 export default function LogoDesignPage() {
   return (
     <div className="space-y-20 md:space-y-32 py-12">
@@ -51,22 +176,45 @@ export default function LogoDesignPage() {
         </Link>
       </section>
 
-      {/* Portfolio Showcase */}
+      {/* Our Process in Action */}
       <section>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Our Logo Design Work</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Card key={i} className="overflow-hidden border-border hover:border-accent transition-colors">
-              <CardHeader className="p-0">
-                <Image src={`https://placehold.co/600x400.png`} alt={`Logo project ${i}`} width={600} height={400} className="object-cover" data-ai-hint="modern logo" />
-              </CardHeader>
-              <CardContent className="p-6">
-                <CardTitle className="text-xl mb-2">Brand Vision {i}</CardTitle>
-                <CardDescription>A minimalist and modern logo for a tech startup.</CardDescription>
-              </CardContent>
-            </Card>
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">From Concept to Creation</h2>
+        <Tabs defaultValue={processProjects[0].id} className="w-full max-w-5xl mx-auto">
+          <TabsList className="grid w-full grid-cols-1 md:grid-cols-3 h-auto mb-8">
+            {processProjects.map((project) => (
+              <TabsTrigger key={project.id} value={project.id} className="py-2">{project.name}</TabsTrigger>
+            ))}
+          </TabsList>
+          
+          {processProjects.map((project) => (
+            <TabsContent key={project.id} value={project.id} className="space-y-12">
+              {project.stages.map((stage, stageIndex) => (
+                <Card key={stageIndex} className="overflow-hidden border-border bg-card shadow-sm">
+                  <CardHeader>
+                    <CardTitle className="text-2xl text-primary-foreground">{stage.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <p className="text-muted-foreground">{stage.description}</p>
+                    <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-4`}>
+                      {stage.images.map((image, imgIndex) => (
+                        <div key={imgIndex} className="aspect-[4/3] relative rounded-md overflow-hidden border border-border">
+                          <Image
+                            src={image.src}
+                            alt={image.alt}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={image.hint}
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </TabsContent>
           ))}
-        </div>
+        </Tabs>
       </section>
       
       {/* What's Included */}
