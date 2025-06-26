@@ -77,6 +77,15 @@ const processProjects = [
         gridCols: 3,
       },
       {
+        title: 'Brand Color Palette',
+        description: 'The final palette combines a bold, seductive pink with classic black and white to create a modern, high-contrast look that is both playful and professional.',
+        colors: [
+          { name: 'The art of seduction', hex: '#d60898' },
+          { name: 'Black', hex: '#000000' },
+          { name: 'White', hex: '#ffffff' },
+        ]
+      },
+      {
         title: 'The Final Design: Glide Kanban',
         description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango Pink to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
         images: [
@@ -139,7 +148,7 @@ const processProjects = [
         title: 'The Final Logo',
         description: 'The final design is a powerful, abstract "A" mark that suggests a mountain peak and forward momentum. Paired with a robust typeface, the logo establishes Apex Industries as a strong, trustworthy industry leader.',
         images: [
-          { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Final Logo', hint: 'industrial logo' },
+          { src: 'https://placehold.co/800x600/0a2463/ffffff?text=APEX', alt: 'Apex Industries Final Logo', hint: 'industrial logo' },
         ],
         gridCols: 1,
       }
@@ -189,7 +198,7 @@ const processProjects = [
         title: 'The Final Logo',
         description: 'The final logo is a circular badge that feels like a stamp from a well-traveled passport. It combines a simple mountain range icon with a warm, friendly script, perfect for a brand that\'s all about great coffee and adventure.',
         images: [
-          { src: 'https://placehold.co/800x600.png', alt: 'Nomad Coffee Final Logo', hint: 'artisanal coffee logo' },
+          { src: 'https://placehold.co/800x600/6f4e37/ffffff?text=Nomad', alt: 'Nomad Coffee Final Logo', hint: 'artisanal coffee logo' },
         ],
         gridCols: 1,
       }
@@ -234,7 +243,7 @@ export default function LogoDesignPage() {
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
                         {stage.colors.map(color => (
                           <div key={color.hex} className="text-center">
-                            <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
+                            <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' || color.hex === '#ffffff' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
                             <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
                             <p className="text-muted-foreground font-mono">{color.hex}</p>
                           </div>
