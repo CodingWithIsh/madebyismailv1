@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CheckCircle, Palette, DraftingCompass, Bot, Milestone, Briefcase, Lightbulb, Users, BarChart, FileText } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const includedItems = [
   { icon: <Palette className="w-8 h-8 text-accent" />, title: 'Multiple Logo Concepts', description: 'We explore various directions to find the perfect visual identity for your brand.' },
@@ -89,7 +90,7 @@ const processProjects = [
         title: 'The Final Design: Glide Kanban',
         description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango Pink to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
         images: [
-          { src: '/glide/GlideappLogo.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink' },
+          { src: '/glide/GlideappLogo.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink', bgWhite: true },
         ],
         gridCols: 1,
       },
@@ -264,12 +265,15 @@ export default function LogoDesignPage() {
                     {stage.images && (
                         <div className={`grid grid-cols-1 ${stage.gridCols === 3 ? 'md:grid-cols-3' : stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
                         {stage.images.map((image, imgIndex) => (
-                            <div key={imgIndex} className="aspect-[4/3] relative rounded-lg overflow-hidden border border-border shadow-xl">
+                            <div key={imgIndex} className={cn(
+                                "aspect-[4/3] relative rounded-lg overflow-hidden border border-border shadow-xl",
+                                (image as any).bgWhite && "bg-white p-8"
+                            )}>
                             <Image
                                 src={image.src}
                                 alt={image.alt}
                                 fill
-                                className="object-cover"
+                                className={cn((image as any).bgWhite ? "object-contain" : "object-cover")}
                                 data-ai-hint={image.hint}
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
