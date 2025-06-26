@@ -89,7 +89,7 @@ const processProjects = [
         title: 'The Final Design: Glide Kanban',
         description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango Pink to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
         images: [
-          { src: 'https://placehold.co/800x600/DE5D83/FFFFFF?text=Glide', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink' },
+          { src: '/glide/GlideappLogo.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink' },
         ],
         gridCols: 1,
       },
@@ -212,7 +212,7 @@ export default function LogoDesignPage() {
     <div className="space-y-20 md:space-y-32 py-12">
       {/* Hero Section */}
       <section className="text-center max-w-3xl mx-auto">
-        <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-4">Strategic Logo Design for Brands That Matter</h1>
+        <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">Strategic Logo Design for Brands That Matter</h1>
         <p className="text-lg md:text-xl text-muted-foreground mb-8">We craft unique, memorable logos that form the foundation of your brand identity and connect with your audience.</p>
         <Link href="/contact">
           <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Start Your Project</Button>
