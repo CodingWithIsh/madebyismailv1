@@ -42,53 +42,57 @@ const faqs = [
 
 const processProjects = [
   {
-    id: 'aura-wellness',
-    name: 'Project 1: Aura Wellness',
+    id: 'glide-kanban',
+    name: 'Glide Kanban',
     stages: [
       {
-        title: 'Moodboard & Inspiration',
-        description: 'We started by creating a moodboard that captures the essence of tranquility, nature, and holistic well-being. The color palette is soft and earthy, evoking a sense of calm and connection to the natural world.',
+        title: 'The Challenge: A Modern Identity for Mobile Productivity',
+        description: "The project began with a clear brief from the client, Mikes. He needed a modern, minimalist, and playful logo for 'Glide Kanban,' a new mobile productivity app designed for professionals. The logo had to compete with established players like Notion and Trello, while visually conveying the core concept of swiping cards.",
         images: [
-          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Moodboard 1', hint: 'serene nature' },
-          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Moodboard 2', hint: 'yoga lifestyle' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Glide Kanban Moodboard 1', hint: 'minimalist ui' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Glide Kanban Moodboard 2', hint: 'productivity app' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Glide Kanban Moodboard 3', hint: 'clean interface' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Glide Kanban Moodboard 4', hint: 'modern design' },
         ],
         gridCols: 2,
       },
       {
-        title: 'Initial Sketches',
-        description: 'Our initial sketches explored organic forms, lotus flowers, and graceful lines. The goal was to find a symbol that was simple, memorable, and represented balance and growth.',
+        title: "Initial Concepts & The Client's Choice",
+        description: "Based on the initial brief and moodboard, we developed several unique concepts. While exploring different avenues, one concept immediately resonated with the client: an abstract mark representing swiping cards. This design captured the 'glide' motion and the essence of a Kanban board, setting a clear direction for the project.",
         images: [
-          { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Sketches', hint: 'logo sketches paper' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Abstract Logo Concept', hint: 'abstract logo concept' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Swiping Cards Logo Concept', hint: 'swiping cards logo' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Letter G Logo Concept', hint: 'letter G logo' },
+        ],
+        gridCols: 3,
+      },
+      {
+        title: 'The Color Journey: Nailing the Perfect Palette',
+        description: "Collaboration was key to finding the perfect color palette. The client felt the initial colors weren't vibrant enough, requesting something 'darker and more saturated' to stand out. Through an iterative process, we landed on a bold combination of Fandango Pink and Rouge Pink. Mikes' feedback was clear: this vibrant palette would 'make people stop and look,' giving the app a memorable and energetic presence.",
+        images: [
+          { src: 'https://placehold.co/600x400.png', alt: 'Glide Kanban Logo with blue colors', hint: 'logo color option blue' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Glide Kanban Logo with green colors', hint: 'logo color option green' },
+          { src: 'https://placehold.co/600x400.png', alt: 'Glide Kanban Logo with purple colors', hint: 'logo color option purple' },
+        ],
+        gridCols: 3,
+      },
+      {
+        title: 'The Final Design: Glide Kanban',
+        description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango Pink to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
+        images: [
+          { src: 'https://placehold.co/800x600/DE5D83/FFFFFF?text=Glide', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink' },
         ],
         gridCols: 1,
       },
       {
-        title: 'Brand Color Palette',
-        description: 'The color palette is directly inspired by our moodboard, focusing on natural, calming tones. We selected earthy greens and soft neutrals to evoke feelings of peace, growth, and connection to nature, reinforcing the brand\'s wellness ethos.',
-        colors: [
-          { name: 'Forest Green', hex: '#344E41' },
-          { name: 'Moss Green', hex: '#588157' },
-          { name: 'Sage', hex: '#A3B18A' },
-          { name: 'Sand', hex: '#DAD7CD' },
-        ]
-      },
-      {
-        title: 'Digital Variations',
-        description: 'Moving to digital, we refined the strongest concepts. We experimented with typography and the interaction between the icon and the brand name to create a harmonious lockup.',
+        title: 'App-Ready: Light & Dark Mode Icons',
+        description: "The final step was to translate the new brand identity into practical, real-world assets. As per the client's request, we delivered production-ready app icons for both light and dark modes, ensuring a seamless and beautiful user experience on any device.",
         images: [
-          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Digital Variation 1', hint: 'wellness logo concept' },
-          { src: 'https://placehold.co/600x400.png', alt: 'Aura Wellness Digital Variation 2', hint: 'minimalist logo' },
+          { src: 'https://placehold.co/600x400/DE5D83/FFFFFF?text=G', alt: 'Glide Kanban App Icon - Light Mode', hint: 'app icon light' },
+          { src: 'https://placehold.co/600x400/000000/DE5D83?text=G', alt: 'Glide Kanban App Icon - Dark Mode', hint: 'app icon dark' },
         ],
         gridCols: 2,
       },
-      {
-        title: 'The Final Logo',
-        description: 'The final logo combines a stylized, geometric lotus with a clean, elegant sans-serif font. It perfectly represents Aura Wellness as a modern, serene, and trustworthy brand in the wellness space.',
-        images: [
-          { src: 'https://placehold.co/800x600.png', alt: 'Aura Wellness Final Logo', hint: 'modern wellness logo' },
-        ],
-        gridCols: 1,
-      }
     ]
   },
   {
@@ -249,7 +253,7 @@ export default function LogoDesignPage() {
                     </div>
                     
                     {stage.images && (
-                        <div className={`grid grid-cols-1 ${stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
+                        <div className={`grid grid-cols-1 ${stage.gridCols === 3 ? 'md:grid-cols-3' : stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
                         {stage.images.map((image, imgIndex) => (
                             <div key={imgIndex} className="aspect-[4/3] relative rounded-lg overflow-hidden border border-border shadow-xl">
                             <Image
