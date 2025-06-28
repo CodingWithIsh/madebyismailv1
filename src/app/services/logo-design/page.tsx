@@ -61,9 +61,9 @@ const processProjects = [
         title: "Initial Concepts & The Client's Choice",
         description: "Based on the initial brief and moodboard, we developed several unique concepts. While exploring different avenues, one concept immediately resonated with the client: an abstract mark representing swiping cards. This design captured the 'glide' motion and the essence of a Kanban board, setting a clear direction for the project.",
         images: [
-          { src: 'https://placehold.co/600x400.png', alt: 'Abstract Logo Concept', hint: 'abstract logo concept' },
-          { src: 'https://placehold.co/600x400.png', alt: 'Swiping Cards Logo Concept', hint: 'swiping cards logo' },
-          { src: 'https://placehold.co/600x400.png', alt: 'Letter G Logo Concept', hint: 'letter G logo' },
+          { src: '/glide/5.png', alt: 'Abstract Logo Concept', hint: 'abstract logo concept' },
+          { src: '/glide/6.png', alt: 'Swiping Cards Logo Concept', hint: 'swiping cards logo' },
+          { src: '/glide/7.png', alt: 'Letter G Logo Concept', hint: 'letter G logo' },
         ],
         gridCols: 3,
       },
