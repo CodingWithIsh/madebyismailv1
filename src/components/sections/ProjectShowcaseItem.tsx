@@ -12,6 +12,7 @@ interface ProjectShowcaseItemProps {
 
 export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseItemProps) {
   const isReversed = index % 2 !== 0;
+  const isTemporarilyUnclickable = project.title === 'Apex Industries' || project.title === 'Nomad Coffee';
 
   // Determine link properties for the text link based on project ID or default behavior
   let linkText: string;
@@ -47,6 +48,7 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
   }
 
   const imageContainerClasses = "block rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-border";
+  const unclickableImageContainerClasses = "block rounded-2xl overflow-hidden shadow-lg transition-shadow duration-300 border border-border";
 
   const projectImageElement = (
     <Image
@@ -64,7 +66,11 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          {project.id === 'first-step-digital' ? (
+          {isTemporarilyUnclickable ? (
+            <div className={unclickableImageContainerClasses}>
+              {projectImageElement}
+            </div>
+          ) : project.id === 'first-step-digital' ? (
             <Link href={`/projects/${project.id}`} className={imageContainerClasses}>
               {projectImageElement}
             </Link>
@@ -85,18 +91,19 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               </Badge>
             ))}
           </div>
-          <ActualLinkComponent
-            href={actualHref}
-            target={isExternalLink ? '_blank' : undefined}
-            rel={isExternalLink ? 'noopener noreferrer' : undefined}
-            className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
-          >
-            {linkText}
-            <LinkIconComponent size={18} className={`ml-2 transform transition-transform duration-300 ${isExternalLink ? 'group-hover:scale-110' : 'group-hover:translate-x-1'}`} />
-          </ActualLinkComponent>
+          {!isTemporarilyUnclickable && (
+            <ActualLinkComponent
+              href={actualHref}
+              target={isExternalLink ? '_blank' : undefined}
+              rel={isExternalLink ? 'noopener noreferrer' : undefined}
+              className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
+            >
+              {linkText}
+              <LinkIconComponent size={18} className={`ml-2 transform transition-transform duration-300 ${isExternalLink ? 'group-hover:scale-110' : 'group-hover:translate-x-1'}`} />
+            </ActualLinkComponent>
+          )}
         </div>
       </div>
     </article>
   );
 }
-
