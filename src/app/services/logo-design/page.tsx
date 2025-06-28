@@ -98,16 +98,17 @@ const processProjects = [
         title: 'App-Ready: Light & Dark Mode Icons',
         description: "The final step was to translate the new brand identity into practical, real-world assets. As per the client's request, we delivered production-ready app icons for both light and dark modes, ensuring a seamless and beautiful user experience on any device.",
         images: [
-          { src: 'https://placehold.co/600x400/DE5D83/FFFFFF?text=G', alt: 'Glide Kanban App Icon - Light Mode', hint: 'app icon light' },
+          { src: '/glide/GlideappLIGHT4.png', alt: 'Glide Kanban App Icon - Light Mode', hint: 'app icon light' },
           { src: '/glide/GlideappDark2.png', alt: 'Glide Kanban App Icon - Dark Mode', hint: 'app icon dark' },
         ],
         gridCols: 2,
+        imageContainerClass: 'aspect-square rounded-2xl',
       },
     ]
   },
   {
     id: 'apex-industries',
-    name: 'Project 2: Apex Industries',
+    name: 'Apex Industries',
     stages: [
       {
         title: 'Moodboard & Inspiration',
@@ -157,7 +158,7 @@ const processProjects = [
   },
   {
     id: 'nomad-coffee',
-    name: 'Project 3: Nomad Coffee',
+    name: 'Nomad Coffee',
     stages: [
       {
         title: 'Moodboard & Inspiration',
@@ -266,7 +267,8 @@ export default function LogoDesignPage() {
                         <div className={`grid grid-cols-1 ${stage.gridCols === 3 ? 'md:grid-cols-3' : stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
                         {stage.images.map((image, imgIndex) => (
                             <div key={imgIndex} className={cn(
-                                "aspect-[4/3] relative rounded-lg overflow-hidden border border-border shadow-xl",
+                                "relative overflow-hidden border border-border shadow-xl",
+                                (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg",
                                 (image as any).bgWhite && "bg-white p-8"
                             )}>
                             <Image
