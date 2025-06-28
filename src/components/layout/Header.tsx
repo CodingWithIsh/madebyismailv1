@@ -23,6 +23,7 @@ import {
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
+  { href: '/pfad', label: 'PFAD' },
   { 
     label: 'Services', 
     subItems: [
