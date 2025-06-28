@@ -45,7 +45,7 @@ const processProjects = [
   {
     id: 'glide-kanban',
     name: 'Glide Kanban',
-    externalUrl: 'https://glidekanban.com',
+    externalUrl: 'https://www.glidekanban.app/',
     stages: [
       {
         title: 'The Challenge: A Modern Identity for Mobile Productivity',
@@ -408,5 +408,3 @@ export default function LogoDesignPage() {
     </div>
   );
 }
-
-    
