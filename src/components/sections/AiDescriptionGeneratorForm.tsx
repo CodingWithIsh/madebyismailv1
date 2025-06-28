@@ -102,7 +102,7 @@ export default function AiDescriptionGeneratorForm() {
   return (
     <Card className="w-full max-w-2xl mx-auto shadow-sm bg-card border border-border">
       <CardHeader>
-        <CardTitle className="text-3xl font-headline text-primary-foreground flex items-center">
+        <CardTitle className="text-3xl font-headline text-primary flex items-center">
           <Wand2 className="mr-3 text-accent" size={30}/> AI Project Description Generator
         </CardTitle>
         <CardDescription className="text-muted-foreground">
@@ -112,7 +112,7 @@ export default function AiDescriptionGeneratorForm() {
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="projectImage" className="text-primary-foreground">Project Image</Label>
+            <Label htmlFor="projectImage" className="text-primary">Project Image</Label>
             <Input 
               id="projectImage" 
               name="projectImage" 
@@ -145,7 +145,7 @@ export default function AiDescriptionGeneratorForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="projectTitle" className="text-primary-foreground">Project Title</Label>
+            <Label htmlFor="projectTitle" className="text-primary">Project Title</Label>
             <Input 
               id="projectTitle" 
               {...form.register('projectTitle')} 
@@ -156,7 +156,7 @@ export default function AiDescriptionGeneratorForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="projectType" className="text-primary-foreground">Project Type</Label>
+            <Label htmlFor="projectType" className="text-primary">Project Type</Label>
             <Input 
               id="projectType" 
               {...form.register('projectType')} 
@@ -167,7 +167,7 @@ export default function AiDescriptionGeneratorForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="keywords" className="text-primary-foreground">Keywords (comma-separated)</Label>
+            <Label htmlFor="keywords" className="text-primary">Keywords (comma-separated)</Label>
             <Input 
               id="keywords" 
               {...form.register('keywords')} 

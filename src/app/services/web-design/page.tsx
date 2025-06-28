@@ -79,7 +79,7 @@ export default function WebDesignPage() {
               {serviceTypes.map(item => (
                   <Card key={item.title} className="bg-card border-border text-center p-6 flex flex-col items-center">
                       {item.icon}
-                      <h3 className="text-xl font-semibold mt-4 mb-2 text-primary-foreground">{item.title}</h3>
+                      <h3 className="text-xl font-semibold mt-4 mb-2 text-primary">{item.title}</h3>
                       <p className="text-muted-foreground text-sm">{item.description}</p>
                   </Card>
               ))}
@@ -95,7 +95,7 @@ export default function WebDesignPage() {
             {processSteps.map(step => (
               <div key={step.step} className="text-center flex flex-col items-center">
                 <div className="bg-card border-2 border-accent rounded-full w-20 h-20 flex items-center justify-center mb-4 z-10">{step.icon}</div>
-                <h3 className="text-lg font-bold text-primary-foreground">{step.step}. {step.title}</h3>
+                <h3 className="text-lg font-bold text-primary">{step.step}. {step.title}</h3>
                 <p className="text-sm text-muted-foreground mt-1">{step.description}</p>
               </div>
             ))}
@@ -124,7 +124,7 @@ export default function WebDesignPage() {
             <Card key={t.name} className="bg-card border-border">
               <CardContent className="p-8">
                 <p className="text-lg italic text-foreground mb-6">"{t.quote}"</p>
-                <p className="font-bold text-primary-foreground">{t.name}</p>
+                <p className="font-bold text-primary">{t.name}</p>
                 <p className="text-sm text-muted-foreground">{t.company}</p>
               </CardContent>
             </Card>
@@ -147,7 +147,7 @@ export default function WebDesignPage() {
 
       {/* Final CTA */}
       <section className="bg-card border border-border rounded-lg p-8 md:p-16 text-center max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">Have a Project in Mind?</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Have a Project in Mind?</h2>
         <p className="text-lg text-muted-foreground mb-8">Let's discuss how we can bring your vision to life with a stunning new website.</p>
         <Link href="/contact">
           <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Book Your Free Call</Button>

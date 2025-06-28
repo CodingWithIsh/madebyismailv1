@@ -30,7 +30,7 @@ export default function AboutPage() {
         </div>
         <div className="md:w-2/3">
           <CardHeader>
-            <CardTitle className="text-3xl font-headline text-primary-foreground">Hello, I'm Ismail Yusuf</CardTitle>
+            <CardTitle className="text-3xl font-headline text-primary">Hello, I'm Ismail Yusuf</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-lg text-muted-foreground leading-relaxed">
@@ -47,13 +47,13 @@ export default function AboutPage() {
       </Card>
 
       <section>
-        <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary-foreground">My Skills & Approach</h2>
+        <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary">My Skills & Approach</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skills.map((skill) => (
             <Card key={skill.name} className="bg-card hover:border-accent transition-colors duration-300 shadow-sm">
               <CardHeader className="flex flex-row items-center space-x-4 pb-3">
                 {skill.icon}
-                <CardTitle className="text-xl font-headline text-primary-foreground">{skill.name}</CardTitle>
+                <CardTitle className="text-xl font-headline text-primary">{skill.name}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground">{skill.description}</p>

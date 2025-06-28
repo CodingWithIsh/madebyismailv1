@@ -241,7 +241,7 @@ export default function LogoDesignPage() {
                   return (
                     <section key={stageIndex}>
                       <div className="text-center mb-12">
-                        <h3 className="text-3xl md:text-4xl font-bold text-primary-foreground">{stage.title}</h3>
+                        <h3 className="text-3xl md:text-4xl font-bold text-primary">{stage.title}</h3>
                         <p className="mt-3 text-lg text-muted-foreground max-w-3xl mx-auto">{stage.description}</p>
                       </div>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
@@ -261,7 +261,7 @@ export default function LogoDesignPage() {
                 return (
                   <section key={stageIndex} className="text-left space-y-8">
                     <div className="max-w-3xl">
-                      <h3 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">{stage.title}</h3>
+                      <h3 className="text-3xl font-headline font-semibold mb-4 text-primary">{stage.title}</h3>
                       <p className="text-lg text-muted-foreground">{stage.description}</p>
                     </div>
                     
@@ -309,7 +309,7 @@ export default function LogoDesignPage() {
               {includedItems.map(item => (
                   <Card key={item.title} className="bg-card border-border text-center p-6 flex flex-col items-center">
                       {item.icon}
-                      <h3 className="text-xl font-semibold mt-4 mb-2 text-primary-foreground">{item.title}</h3>
+                      <h3 className="text-xl font-semibold mt-4 mb-2 text-primary">{item.title}</h3>
                       <p className="text-muted-foreground text-sm">{item.description}</p>
                   </Card>
               ))}
@@ -325,7 +325,7 @@ export default function LogoDesignPage() {
             {processSteps.map(step => (
               <div key={step.step} className="text-center flex flex-col items-center">
                 <div className="bg-card border-2 border-accent rounded-full w-20 h-20 flex items-center justify-center mb-4 z-10">{step.icon}</div>
-                <h3 className="text-lg font-bold text-primary-foreground">{step.step}. {step.title}</h3>
+                <h3 className="text-lg font-bold text-primary">{step.step}. {step.title}</h3>
                 <p className="text-sm text-muted-foreground mt-1">{step.description}</p>
               </div>
             ))}
@@ -376,7 +376,7 @@ export default function LogoDesignPage() {
             <Card key={t.name} className="bg-card border-border">
               <CardContent className="p-8">
                 <p className="text-lg italic text-foreground mb-6">"{t.quote}"</p>
-                <p className="font-bold text-primary-foreground">{t.name}</p>
+                <p className="font-bold text-primary">{t.name}</p>
                 <p className="text-sm text-muted-foreground">{t.company}</p>
               </CardContent>
             </Card>
@@ -399,7 +399,7 @@ export default function LogoDesignPage() {
 
       {/* Final CTA */}
       <section className="bg-card border border-border rounded-lg p-8 md:p-16 text-center max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">Ready to Build Your Brand?</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Ready to Build Your Brand?</h2>
         <p className="text-lg text-muted-foreground mb-8">Let's create a logo that tells your story and sets you apart.</p>
         <Link href="/contact">
           <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Get in Touch</Button>

@@ -32,7 +32,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </CardHeader>
       <CardContent className="p-6 flex-grow">
         <Link href={`/projects/${project.id}`}> {/* Title also links to internal case study */}
-            <CardTitle className="text-xl font-headline mb-2 text-primary-foreground hover:text-accent transition-colors">{project.title}</CardTitle>
+            <CardTitle className="text-xl font-headline mb-2 text-primary hover:text-accent transition-colors">{project.title}</CardTitle>
         </Link>
         <Badge variant="secondary" className="mb-2 bg-primary/10 text-primary border border-primary/30">{project.type}</Badge>
         <p className="text-muted-foreground text-sm mb-4 line-clamp-3">{project.shortDescription}</p>

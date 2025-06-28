@@ -11,7 +11,7 @@ export default function PrivacyPolicyPage() {
 
       <div className="prose prose-invert lg:prose-lg mx-auto space-y-6">
         <section>
-          <h2 className="text-2xl font-headline font-semibold text-primary-foreground">1. Introduction</h2>
+          <h2 className="text-2xl font-headline font-semibold text-primary">1. Introduction</h2>
           <p>
             Welcome to madebyismail.com ("we", "us", "our"). This website serves as the online portfolio for Ismail Yusuf, a freelance web developer specializing in web and logo design services. We are committed to protecting the privacy of our website visitors and potential clients. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website and use our services.
           </p>
@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-headline font-semibold text-primary-foreground">2. What Data We Collect</h2>
+          <h2 className="text-2xl font-headline font-semibold text-primary">2. What Data We Collect</h2>
           <p>
             We collect information in the following ways:
           </p>
@@ -36,7 +36,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-headline font-semibold text-primary-foreground">3. How We Use Your Data</h2>
+          <h2 className="text-2xl font-headline font-semibold text-primary">3. How We Use Your Data</h2>
           <p>
             Your personal data is used for the following specific purposes:
           </p>
@@ -51,14 +51,14 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-headline font-semibold text-primary-foreground">4. Our Lawful Basis for Processing</h2>
+          <h2 className="text-2xl font-headline font-semibold text-primary">4. Our Lawful Basis for Processing</h2>
           <p>
             Under UK GDPR, our lawful basis for processing the personal data you provide through the contact form is "Legitimate Interests." It is in our legitimate business interest to be able to respond to your direct inquiries and manage our business communications.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-headline font-semibold text-primary-foreground">5. Data Sharing and Third-Party Services</h2>
+          <h2 className="text-2xl font-headline font-semibold text-primary">5. Data Sharing and Third-Party Services</h2>
           <p>
             We do not sell your personal data. To operate our website and services effectively, we rely on trusted third-party providers who have their own robust security and privacy policies.
           </p>
@@ -73,7 +73,7 @@ export default function PrivacyPolicyPage() {
         </section>
         
         <section>
-          <h2 className="text-2xl font-headline font-semibold text-primary-foreground">6. Data Security</h2>
+          <h2 className="text-2xl font-headline font-semibold text-primary">6. Data Security</h2>
           <p>
             We take the security of your data seriously and have implemented the following measures:
           </p>
@@ -84,12 +84,12 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-            <h2 className="text-2xl font-headline font-semibold text-primary-foreground">7. Data Retention</h2>
+            <h2 className="text-2xl font-headline font-semibold text-primary">7. Data Retention</h2>
             <p>We will only retain your personal data for as long as necessary to fulfil the purposes we collected it for, including for the purposes of satisfying any legal, accounting, or reporting requirements. If you contact us but do not become a client, we will typically delete your inquiry details within a reasonable timeframe.</p>
         </section>
 
         <section>
-            <h2 className="text-2xl font-headline font-semibold text-primary-foreground">8. Your Data Protection Rights</h2>
+            <h2 className="text-2xl font-headline font-semibold text-primary">8. Your Data Protection Rights</h2>
             <p>Under UK GDPR, you have the right to:</p>
             <ul className="list-disc list-outside ml-5 space-y-2">
                 <li>Request access to your personal data.</li>
@@ -102,12 +102,12 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-            <h2 className="text-2xl font-headline font-semibold text-primary-foreground">9. Changes to This Privacy Policy</h2>
+            <h2 className="text-2xl font-headline font-semibold text-primary">9. Changes to This Privacy Policy</h2>
             <p>We may update this policy from time to time. The "Effective Date" at the top of this page will always indicate when the last changes were made.</p>
         </section>
 
         <section>
-            <h2 className="text-2xl font-headline font-semibold text-primary-foreground">10. Contact Us</h2>
+            <h2 className="text-2xl font-headline font-semibold text-primary">10. Contact Us</h2>
             <p>If you have any questions about this Privacy Policy or our data practices, please contact us at: <a href="mailto:contact@madebyismail.com" className="text-accent hover:underline">contact@madebyismail.com</a></p>
         </section>
       </div>

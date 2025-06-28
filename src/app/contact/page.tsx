@@ -13,7 +13,7 @@ export default function ContactPage() {
         <ContactForm />
         
         <div className="space-y-8 p-6 md:p-8 bg-card rounded-lg shadow-sm border border-border">
-          <h2 className="text-2xl font-headline font-semibold text-primary-foreground">Contact Information</h2>
+          <h2 className="text-2xl font-headline font-semibold text-primary">Contact Information</h2>
           <p className="text-muted-foreground">
             Feel free to reach out through any of the channels below. I strive to respond within 24 business hours.
           </p>

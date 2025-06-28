@@ -69,7 +69,7 @@ export default function ContactForm() {
   return (
     <Card className="w-full max-w-lg mx-auto shadow-sm bg-card border border-border">
       <CardHeader>
-        <CardTitle className="text-3xl font-headline text-primary-foreground">Get in Touch</CardTitle>
+        <CardTitle className="text-3xl font-headline text-primary">Get in Touch</CardTitle>
         <CardDescription className="text-foreground pt-2">
           I'd love to hear from you! Whether you have a project idea, a question about your website, or just want to connect and get some free advice, feel free to reach out and inquire about how we can help.
         </CardDescription>
@@ -77,7 +77,7 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit}>
         <CardContent className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-primary-foreground">Full Name</Label>
+            <Label htmlFor="name" className="text-primary">Full Name</Label>
             <Input 
               id="name" 
               name="name" 
@@ -90,7 +90,7 @@ export default function ContactForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-primary-foreground">Email Address</Label>
+            <Label htmlFor="email" className="text-primary">Email Address</Label>
             <Input 
               id="email" 
               name="email" 
@@ -104,7 +104,7 @@ export default function ContactForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="message" className="text-primary-foreground">Message</Label>
+            <Label htmlFor="message" className="text-primary">Message</Label>
             <Textarea 
               id="message" 
               name="message" 

@@ -24,7 +24,7 @@ export default function AuraShowcasePage() {
           className="mx-auto mb-8 shadow-2xl rounded-full border-4 border-card"
           data-ai-hint="modern wellness logo"
         />
-        <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground">Aura</h1>
+        <h1 className="text-5xl md:text-7xl font-bold text-primary">Aura</h1>
         <p className="mt-4 text-xl md:text-2xl text-muted-foreground max-w-2xl">A clean, scalable, and meaningful identity representing wellness and growth.</p>
       </header>
 
@@ -44,7 +44,7 @@ export default function AuraShowcasePage() {
         {/* Color Palette Section */}
         <section>
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-primary-foreground">Brand Colors</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-primary">Brand Colors</h2>
             <p className="mt-3 text-lg text-muted-foreground max-w-3xl mx-auto">A palette inspired by nature to evoke feelings of calm, trust, and vitality.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
@@ -61,7 +61,7 @@ export default function AuraShowcasePage() {
         {/* Mockup Showcase Section */}
         <section>
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold text-primary-foreground">Real-World Application</h2>
+            <h2 className="text-4xl md:text-5xl font-bold text-primary">Real-World Application</h2>
             <p className="mt-3 text-lg text-muted-foreground max-w-3xl mx-auto">The Aura logo is designed for versatility, looking just as strong on digital screens as it does on physical products.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -81,7 +81,7 @@ export default function AuraShowcasePage() {
       
       {/* Footer CTA */}
       <section className="bg-card border border-border rounded-lg p-8 md:p-16 text-center max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">Have a project in mind?</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Have a project in mind?</h2>
         <p className="text-lg text-muted-foreground mb-8">Let's create something beautiful and effective together.</p>
         <Link href="/contact">
           <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Get in Touch</Button>

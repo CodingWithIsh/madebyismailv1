@@ -86,21 +86,21 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
           </section>
 
           <section className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Challenge: Bridging the Digital Gap for Practitioners</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">The Challenge: Bridging the Digital Gap for Practitioners</h2>
             <p className="text-muted-foreground leading-relaxed">
               Many of the UK's most skilled and compassionate therapists are dedicated to their clients' well-being, but their online presence doesn't reflect their expertise. A missing or outdated website can be a significant barrier for potential clients who are taking the brave first step of seeking help. They are looking for a digital space that feels as safe, professional, and trustworthy as the therapy room itself.
             </p>
           </section>
 
           <section className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">Our Approach: Empathy-Led Design & Secure Foundations</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Our Approach: Empathy-Led Design & Secure Foundations</h2>
             <p className="text-muted-foreground leading-relaxed">
               Our philosophy is that a therapist's website is more than just code and images; it's a seamless extension of their practice. We specialise in translating the core values of a therapeutic approach—empathy, safety, confidentiality—into a digital experience. Every design choice is made with the end-client in mind, ensuring the final website is not only beautiful and professional but also fundamentally reassuring. We build on modern, secure frameworks and prioritise features like encrypted contact forms to protect client privacy from the very first interaction.
             </p>
           </section>
 
           <section className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-center text-primary-foreground">A Simple, Three-Step Journey</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-center text-primary">A Simple, Three-Step Journey</h2>
             <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
               We've refined our process to be as clear and stress-free as possible for busy practitioners.
             </p>
@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
               {processSteps.map((step) => (
                 <Card key={step.title} className="bg-card border-border text-center p-6 flex flex-col items-center">
                   <div className="bg-card border-2 border-accent rounded-full w-20 h-20 flex items-center justify-center mb-4 z-10">{step.icon}</div>
-                  <CardTitle className="text-xl font-bold text-primary-foreground mb-2">{step.title}</CardTitle>
+                  <CardTitle className="text-xl font-bold text-primary mb-2">{step.title}</CardTitle>
                   <CardDescription className="text-muted-foreground text-sm">{step.description}</CardDescription>
                 </Card>
               ))}
@@ -116,7 +116,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
           </section>
 
           <section className="bg-card border border-border rounded-lg p-8 md:p-12 text-center max-w-3xl mx-auto">
-             <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">Our No-Risk Guarantee: Pay Only If You Love It</h2>
+             <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Our No-Risk Guarantee: Pay Only If You Love It</h2>
              <p className="text-muted-foreground leading-relaxed">
               Trust is the foundation of any good therapeutic relationship, and we believe it should be the foundation of our partnership, too. We are so confident in our ability to create a website that you will be proud of that we build the initial draft with no upfront cost. You only decide to move forward with the project after you have seen the result and are 100% satisfied. It's a risk-free first step.
              </p>
@@ -124,13 +124,13 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
 
           {project.caseStudy.images && project.caseStudy.images.length > 0 && (
             <section>
-              <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary-foreground">Examples of Our Work</h2>
+              <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary">Examples of Our Work</h2>
               <ProjectGalleryClient images={project.caseStudy.images} />
             </section>
           )}
 
           <section className="bg-card border border-border rounded-lg p-8 md:p-16 text-center max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-primary-foreground mb-4">Ready to Create Your Digital Front Door?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Ready to Create Your Digital Front Door?</h2>
             <p className="text-lg text-muted-foreground mb-8">If you're ready to create a professional online presence that truly reflects the quality of your practice, I'd love to hear from you.</p>
             <Link href="/contact">
               <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Book a Free Discovery Call</Button>
@@ -169,7 +169,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
         
         <Card className="mb-12 bg-card shadow-sm">
           <CardHeader>
-            <CardTitle className="text-2xl font-headline text-primary-foreground">Project Overview</CardTitle>
+            <CardTitle className="text-2xl font-headline text-primary">Project Overview</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-lg text-foreground leading-relaxed">{project.shortDescription}</p>
@@ -180,17 +180,17 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
 
         <section className="space-y-8">
           <div>
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Challenge</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">The Challenge</h2>
             <p className="text-foreground leading-relaxed">{project.caseStudy.problem}</p>
           </div>
 
           <div>
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">Our Solution</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Our Solution</h2>
             <p className="text-foreground leading-relaxed">{project.caseStudy.solution}</p>
           </div>
 
           <div>
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Process</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">The Process</h2>
             <ul className="list-disc list-outside ml-5 space-y-2 text-foreground">
               {project.caseStudy.process.map((step, index) => (
                 <li key={index} className="leading-relaxed">{step}</li>
@@ -199,7 +199,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
           </div>
 
           <div>
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary-foreground">The Impact</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">The Impact</h2>
             <p className="text-foreground leading-relaxed">{project.caseStudy.impact}</p>
           </div>
         </section>
@@ -208,7 +208,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
           <>
             <Separator className="my-12" />
             <section>
-              <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary-foreground">Project Gallery</h2>
+              <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary">Project Gallery</h2>
               <ProjectGalleryClient images={project.caseStudy.images.slice(1)} />
             </section>
           </>
