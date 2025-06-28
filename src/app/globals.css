@@ -14,8 +14,8 @@
     --popover: 0 0% 2%; 
     --popover-foreground: 0 0% 100%;
 
-    --primary: 151 100% 20%; /* #006400 */
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 0% 100%; /* Changed from green to white */
+    --primary-foreground: 0 0% 0%; /* Changed from white to black for contrast */
 
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 0 0% 0%; /* Adjusted for better contrast on secondary if needed */
@@ -23,15 +23,15 @@
     --muted: 240 3.7% 15.9%;
     --muted-foreground: 0 0% 78%; /* Lighter grey for better contrast */
 
-    --accent: 90 76% 50%; /* #32CD32 */
-    --accent-foreground: 0 0% 0%; /* Black text on lime green accent */
+    --accent: 0 0% 100%; /* Changed from green to white */
+    --accent-foreground: 0 0% 0%; /* Black text on white accent */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 15%;
     --input: 0 0% 10%;
-    --ring: 90 76% 50%; /* Matches accent lime */
+    --ring: 0 0% 100%; /* Matches new accent */
 
     --chart-1: 200 80% 70%;
     --chart-2: 340 70% 60%;
@@ -250,11 +250,6 @@ p {
     pointer-events: none;
 }
 
-@keyframes pulse {
-    0% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.9); }
-    100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
-}
-
 .particles-container {
     position: fixed;
     top: 0;
@@ -272,3 +267,5 @@ p {
     opacity: 0; /* Initial opacity, JS will animate */
     pointer-events: none; /* Individual particles should not block */
 }
+
+    
