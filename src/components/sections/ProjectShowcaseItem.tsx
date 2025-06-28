@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { Project } from '@/lib/types';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight, ExternalLink as ExternalLinkIcon } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 interface ProjectShowcaseItemProps {
   project: Project;
@@ -91,16 +92,22 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               </Badge>
             ))}
           </div>
-          {!isTemporarilyUnclickable && (
-            <ActualLinkComponent
-              href={actualHref}
-              target={isExternalLink ? '_blank' : undefined}
-              rel={isExternalLink ? 'noopener noreferrer' : undefined}
-              className="inline-flex items-center text-accent hover:text-accent/80 font-semibold group text-sm"
-            >
-              {linkText}
-              <LinkIconComponent size={18} className={`ml-2 transform transition-transform duration-300 ${isExternalLink ? 'group-hover:scale-110' : 'group-hover:translate-x-1'}`} />
-            </ActualLinkComponent>
+          {isTemporarilyUnclickable ? (
+            <Button variant="default" disabled>
+              Learn more
+              <ArrowRight size={16} className="ml-2" />
+            </Button>
+          ) : (
+            <Button asChild variant="default">
+              <ActualLinkComponent
+                href={actualHref}
+                target={isExternalLink ? '_blank' : undefined}
+                rel={isExternalLink ? 'noopener noreferrer' : undefined}
+              >
+                {linkText}
+                <LinkIconComponent size={16} className="ml-2" />
+              </ActualLinkComponent>
+            </Button>
           )}
         </div>
       </div>
