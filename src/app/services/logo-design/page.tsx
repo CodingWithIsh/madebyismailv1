@@ -104,7 +104,7 @@ const processProjects = [
           { src: '/glide/GlideappDark2.png', alt: 'Glide Kanban App Icon - Dark Mode', hint: 'app icon dark' },
         ],
         gridCols: 2,
-        imageContainerClass: 'aspect-square rounded-3xl',
+        imageContainerClass: 'aspect-square rounded-[2.5rem]',
       },
     ]
   },
