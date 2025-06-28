@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle, Palette, DraftingCompass, Bot, Milestone, Briefcase, Lightbulb, Users, BarChart, FileText } from 'lucide-react';
+import { CheckCircle, Palette, DraftingCompass, Bot, Milestone, Briefcase, Lightbulb, Users, BarChart, FileText, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const includedItems = [
@@ -45,6 +45,7 @@ const processProjects = [
   {
     id: 'glide-kanban',
     name: 'Glide Kanban',
+    externalUrl: 'https://glidekanban.com',
     stages: [
       {
         title: 'The Challenge: A Modern Identity for Mobile Productivity',
@@ -287,6 +288,15 @@ export default function LogoDesignPage() {
                   </section>
                 );
               })}
+               {(project as any).externalUrl && (
+                <section className="text-center pt-8">
+                  <Link href={(project as any).externalUrl} target="_blank" rel="noopener noreferrer">
+                    <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                      Visit Website <ExternalLink className="ml-2" />
+                    </Button>
+                  </Link>
+                </section>
+              )}
             </TabsContent>
           ))}
         </Tabs>
