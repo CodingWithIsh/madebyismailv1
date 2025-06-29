@@ -144,19 +144,7 @@ export default function PfadPage() {
         <p className="text-lg text-muted-foreground mb-8">
           I had the privilege of participating in a series of LGBTQ+ expressive arts workshops led by artist Mahenderpal Sorya. The sessions involved a range of creative exercises, from developing still scenes (tableaux) with polaroid photography to learning the technical craft of operating a 16mm film camera. The experience culminated in a final project focused on silk painting, which provided a powerful medium to express personal stories of identity and belonging. This project was made possible by The National Lottery Heritage Fund.
         </p>
-        <div className="space-y-8">
-            <ProjectGalleryClient images={qghlImages} />
-            <div className="aspect-video relative rounded-md overflow-hidden shadow-sm border border-border">
-                <video
-                    className="w-full h-full object-cover"
-                    controls
-                    src="/PFAD/qghl-video.mp4"
-                    aria-label="Queer Global Heritage Lab workshop video"
-                >
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-        </div>
+        <ProjectGalleryClient images={qghlImages} />
       </section>
 
     </div>
