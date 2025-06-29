@@ -48,6 +48,12 @@ const museumImages = [
   { url: '/PFAD/museum3.jpg', alt: 'Critical studies notebook entry' },
 ];
 
+const qghlImages = [
+  { url: '/PFAD/qghl1.jpg', alt: 'Creative exercise from the Queer Global Heritage Lab' },
+  { url: '/PFAD/qghl2.jpg', alt: 'Still scene tableau created during the workshop' },
+  { url: '/PFAD/qghl3.jpg', alt: 'Silk painting final project' },
+];
+
 
 export default function PfadPage() {
   return (
@@ -130,6 +136,29 @@ export default function PfadPage() {
         <ProjectGalleryClient images={museumImages} />
       </section>
       
+      <Separator />
+
+      {/* Section 6: Extracurricular Project */}
+      <section>
+        <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Extracurricular Project: Queer Global Heritage Lab Workshops</h2>
+        <p className="text-lg text-muted-foreground mb-8">
+          I had the privilege of participating in a series of LGBTQ+ expressive arts workshops led by artist Mahenderpal Sorya. The sessions involved a range of creative exercises, from developing still scenes (tableaux) with polaroid photography to learning the technical craft of operating a 16mm film camera. The experience culminated in a final project focused on silk painting, which provided a powerful medium to express personal stories of identity and belonging. This project was made possible by The National Lottery Heritage Fund.
+        </p>
+        <div className="space-y-8">
+            <ProjectGalleryClient images={qghlImages} />
+            <div className="aspect-video relative rounded-md overflow-hidden shadow-sm border border-border">
+                <video
+                    className="w-full h-full object-cover"
+                    controls
+                    src="/PFAD/qghl-video.mp4"
+                    aria-label="Queer Global Heritage Lab workshop video"
+                >
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+      </section>
+
     </div>
   );
 }
