@@ -162,7 +162,7 @@ export default function Header() {
                         </AccordionItem>
                       </Accordion>
                     ) : (
-                      <SheetClose asChild key={item.href}>
+                      <SheetClose asChild key={item.label}>
                         <Link
                           href={item.href!}
                           className="block py-3 px-3 rounded-md text-base font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
