@@ -13,7 +13,32 @@ interface ProjectShowcaseItemProps {
 
 export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseItemProps) {
   const isReversed = index % 2 !== 0;
-  const isTemporarilyUnclickable = project.title === 'Apex Industries' || project.title === 'Nomad Coffee';
+  const isComingSoon = project.title === 'Apex Industries' || project.title === 'Nomad Coffee';
+
+  if (isComingSoon) {
+    return (
+      <article>
+        <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
+          <div className="md:w-1/2 w-full">
+            <div className="block rounded-2xl overflow-hidden shadow-lg border border-border aspect-[4/3] bg-card flex items-center justify-center">
+              <Image
+                src="https://placehold.co/800x600/0f0f0f/333333?text=Coming+Soon"
+                alt="Work coming soon placeholder"
+                width={800}
+                height={600}
+                className="object-cover w-full h-auto"
+                data-ai-hint="placeholder abstract"
+              />
+            </div>
+          </div>
+          <div className="md:w-1/2 w-full md:px-4">
+            <h3 className="text-3xl lg:text-4xl font-headline text-foreground mb-2">Work Coming Soon...</h3>
+            <p className="text-muted-foreground mb-6 leading-relaxed text-base">This case study is being polished and will be available shortly. Check back soon!</p>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   // Determine link properties for the text link based on project ID or default behavior
   let linkText: string;
@@ -49,7 +74,6 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
   }
 
   const imageContainerClasses = "block rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 border border-border";
-  const unclickableImageContainerClasses = "block rounded-2xl overflow-hidden shadow-lg transition-shadow duration-300 border border-border";
 
   const projectImageElement = (
     <Image
@@ -67,11 +91,7 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          {isTemporarilyUnclickable ? (
-            <div className={unclickableImageContainerClasses}>
-              {projectImageElement}
-            </div>
-          ) : project.id === 'first-step-digital' ? (
+          {project.id === 'first-step-digital' ? (
             <Link href={`/projects/${project.id}`} className={imageContainerClasses}>
               {projectImageElement}
             </Link>
@@ -92,23 +112,16 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
               </Badge>
             ))}
           </div>
-          {isTemporarilyUnclickable ? (
-            <Button variant="default" disabled>
-              Learn more
-              <ArrowRight size={16} className="ml-2" />
-            </Button>
-          ) : (
-            <Button asChild variant="default">
-              <ActualLinkComponent
-                href={actualHref}
-                target={isExternalLink ? '_blank' : undefined}
-                rel={isExternalLink ? 'noopener noreferrer' : undefined}
-              >
-                {linkText}
-                <LinkIconComponent size={16} className="ml-2" />
-              </ActualLinkComponent>
-            </Button>
-          )}
+          <Button asChild variant="default">
+            <ActualLinkComponent
+              href={actualHref}
+              target={isExternalLink ? '_blank' : undefined}
+              rel={isExternalLink ? 'noopener noreferrer' : undefined}
+            >
+              {linkText}
+              <LinkIconComponent size={16} className="ml-2" />
+            </ActualLinkComponent>
+          </Button>
         </div>
       </div>
     </article>
