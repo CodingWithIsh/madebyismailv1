@@ -235,67 +235,78 @@ export default function LogoDesignPage() {
           
           {processProjects.map((project) => (
             <TabsContent key={project.id} value={project.id} className="space-y-16">
-              {project.stages.map((stage, stageIndex) => {
-                if (stage.colors) {
-                  // Special style for the Brand Colors stage
-                  return (
-                    <section key={stageIndex}>
-                      <div className="text-center mb-12">
-                        <h3 className="text-3xl md:text-4xl font-bold text-primary">{stage.title}</h3>
-                        <p className="mt-3 text-lg text-muted-foreground max-w-3xl mx-auto">{stage.description}</p>
-                      </div>
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-                        {stage.colors.map(color => (
-                          <div key={color.hex} className="text-center">
-                            <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' || color.hex === '#ffffff' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
-                            <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
-                            <p className="text-muted-foreground font-mono">{color.hex}</p>
+               {project.id === 'apex-industries' || project.id === 'nomad-coffee' ? (
+                <div className="text-center py-16 max-w-2xl mx-auto">
+                  <h3 className="text-3xl font-headline font-semibold mb-4 text-primary">New Case Study Coming Soon...</h3>
+                  <p className="text-lg text-muted-foreground">
+                    I'm currently putting the finishing touches on another exciting project. Check back soon to see the full design process.
+                  </p>
+                </div>
+              ) : (
+                <>
+                  {project.stages.map((stage, stageIndex) => {
+                    if (stage.colors) {
+                      // Special style for the Brand Colors stage
+                      return (
+                        <section key={stageIndex}>
+                          <div className="text-center mb-12">
+                            <h3 className="text-3xl md:text-4xl font-bold text-primary">{stage.title}</h3>
+                            <p className="mt-3 text-lg text-muted-foreground max-w-3xl mx-auto">{stage.description}</p>
                           </div>
-                        ))}
-                      </div>
-                    </section>
-                  );
-                }
+                          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+                            {stage.colors.map(color => (
+                              <div key={color.hex} className="text-center">
+                                <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' || color.hex === '#ffffff' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
+                                <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
+                                <p className="text-muted-foreground font-mono">{color.hex}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </section>
+                      );
+                    }
 
-                // Default style for other stages
-                return (
-                  <section key={stageIndex} className="text-left space-y-8">
-                    <div className="max-w-3xl">
-                      <h3 className="text-3xl font-headline font-semibold mb-4 text-primary">{stage.title}</h3>
-                      <p className="text-lg text-muted-foreground">{stage.description}</p>
-                    </div>
-                    
-                    {stage.images && (
-                        <div className={`grid grid-cols-1 ${stage.gridCols === 3 ? 'md:grid-cols-3' : stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
-                        {stage.images.map((image, imgIndex) => (
-                            <div key={imgIndex} className={cn(
-                                "relative overflow-hidden border border-border shadow-xl",
-                                (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg",
-                                (image as any).bgWhite && "bg-white p-8"
-                            )}>
-                            <Image
-                                src={image.src}
-                                alt={image.alt}
-                                fill
-                                className={cn((image as any).bgWhite ? "object-contain" : "object-cover")}
-                                data-ai-hint={image.hint}
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                            />
-                            </div>
-                        ))}
+                    // Default style for other stages
+                    return (
+                      <section key={stageIndex} className="text-left space-y-8">
+                        <div className="max-w-3xl">
+                          <h3 className="text-3xl font-headline font-semibold mb-4 text-primary">{stage.title}</h3>
+                          <p className="text-lg text-muted-foreground">{stage.description}</p>
                         </div>
-                    )}
-                  </section>
-                );
-              })}
-               {(project as any).externalUrl && (
-                <section className="text-center pt-8">
-                  <Link href={(project as any).externalUrl} target="_blank" rel="noopener noreferrer">
-                    <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                      Visit Website <ExternalLink className="ml-2" />
-                    </Button>
-                  </Link>
-                </section>
+                        
+                        {stage.images && (
+                            <div className={`grid grid-cols-1 ${stage.gridCols === 3 ? 'md:grid-cols-3' : stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
+                            {stage.images.map((image, imgIndex) => (
+                                <div key={imgIndex} className={cn(
+                                    "relative overflow-hidden border border-border shadow-xl",
+                                    (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg",
+                                    (image as any).bgWhite && "bg-white p-8"
+                                )}>
+                                <Image
+                                    src={image.src}
+                                    alt={image.alt}
+                                    fill
+                                    className={cn((image as any).bgWhite ? "object-contain" : "object-cover")}
+                                    data-ai-hint={image.hint}
+                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                />
+                                </div>
+                            ))}
+                            </div>
+                        )}
+                      </section>
+                    );
+                  })}
+                  {(project as any).externalUrl && (
+                    <section className="text-center pt-8">
+                      <Link href={(project as any).externalUrl} target="_blank" rel="noopener noreferrer">
+                        <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                          Visit Website <ExternalLink className="ml-2" />
+                        </Button>
+                      </Link>
+                    </section>
+                  )}
+                </>
               )}
             </TabsContent>
           ))}
