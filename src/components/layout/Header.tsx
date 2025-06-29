@@ -35,7 +35,7 @@ const navItems = [
 const socialLinks = [
   { href: 'https://youtube.com', label: 'YouTube', icon: <Youtube size={20} /> },
   { href: 'https://twitter.com', label: 'Twitter', icon: <Twitter size={20} /> },
-  { href: 'https://instagram.com/madeby.ismail', label: 'Instagram', icon: <Instagram size={20} /> },
+  { href: 'https://www.instagram.com/madeby.ismail', label: 'Instagram', icon: <Instagram size={20} /> },
   { href: 'https://linkedin.com', label: 'LinkedIn', icon: <Linkedin size={20} /> },
   { href: 'https://facebook.com', label: 'Facebook', icon: <Facebook size={20} /> },
 ];
