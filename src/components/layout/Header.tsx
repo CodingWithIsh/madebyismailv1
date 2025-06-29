@@ -95,7 +95,7 @@ export default function Header() {
         <div className="hidden md:flex space-x-4 items-center">
           {socialLinks.map((social) => (
             <a
-              key={social.label}
+              key={social.href}
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -178,7 +178,7 @@ export default function Header() {
                   <p className="text-sm text-muted-foreground mb-3 text-center">Connect with me</p>
                   <div className="flex justify-center space-x-4">
                     {socialLinks.map((social) => (
-                       <SheetClose asChild key={social.label}>
+                       <SheetClose asChild key={social.href}>
                         <a
                           href={social.href}
                           target="_blank"
