@@ -125,7 +125,7 @@ export default function PfadPage() {
       <section>
         <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Learning from the Masters: Museum & Critical Studies</h2>
         <p className="text-lg text-muted-foreground mb-8">
-          Our studio practice was consistently enriched by external research and critical studies. Visits to institutions like the Tate Modern and the British Museum provided vital context, allowing us to situate our own work within the broader history of art and design and learn directly from established masters.
+          Our museum studies tasked us with a unique challenge: to sketch various pieces and then fuse different elements together into new compositions. This practice was essential for developing our skills in observation, reinterpretation, and creative synthesis.
         </p>
         <ProjectGalleryClient images={museumImages} />
       </section>
