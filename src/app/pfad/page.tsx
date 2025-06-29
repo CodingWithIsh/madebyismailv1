@@ -1,57 +1,135 @@
 
-import ProjectGalleryClient from '@/components/sections/ProjectGalleryClient';
 import type { Metadata } from 'next';
+import ProjectGalleryClient from '@/components/sections/ProjectGalleryClient';
+import { Separator } from '@/components/ui/separator';
 
 export const metadata: Metadata = {
-  title: 'PFAD Gallery - Ismail Yusuf',
-  description: 'A showcase gallery of 30 images.',
+  title: 'Pre-Foundation in Art & Design - Ismail Yusuf',
+  description: 'A showcase of work and projects completed during the VA650 course at City Lit, documenting a year of foundational learning, experimentation, and conceptual development.',
 };
 
-const pfadImages = [
-  { url: '/PFAD/1.png', alt: 'PFAD Image 1' },
-  { url: '/PFAD/2.png', alt: 'PFAD Image 2' },
-  { url: '/PFAD/3.png', alt: 'PFAD Image 3' },
-  { url: '/PFAD/4.png', alt: 'PFAD Image 4' },
-  { url: '/PFAD/5.png', alt: 'PFAD Image 5' },
-  { url: '/PFAD/6.png', alt: 'PFAD Image 6' },
-  { url: '/PFAD/7.png', alt: 'PFAD Image 7' },
-  { url: '/PFAD/8.png', alt: 'PFAD Image 8' },
-  { url: '/PFAD/9.png', alt: 'PFAD Image 9' },
-  { url: '/PFAD/10.png', alt: 'PFAD Image 10' },
-  { url: '/PFAD/11.png', alt: 'PFAD Image 11' },
-  { url: '/PFAD/12.png', alt: 'PFAD Image 12' },
-  { url: '/PFAD/13.png', alt: 'PFAD Image 13' },
-  { url: '/PFAD/14.png', alt: 'PFAD Image 14' },
-  { url: '/PFAD/15.png', alt: 'PFAD Image 15' },
-  { url: '/PFAD/16.png', alt: 'PFAD Image 16' },
-  { url: '/PFAD/17.png', alt: 'PFAD Image 17' },
-  { url: '/PFAD/18.png', alt: 'PFAD Image 18' },
-  { url: '/PFAD/19.png', alt: 'PFAD Image 19' },
-  { url: '/PFAD/20.png', alt: 'PFAD Image 20' },
-  { url: '/PFAD/21.png', alt: 'PFAD Image 21' },
-  { url: '/PFAD/22.png', alt: 'PFAD Image 22' },
-  { url: '/PFAD/23.png', alt: 'PFAD Image 23' },
-  { url: '/PFAD/24.png', alt: 'PFAD Image 24' },
-  { url: '/PFAD/25.png', alt: 'PFAD Image 25' },
-  { url: '/PFAD/26.png', alt: 'PFAD Image 26' },
-  { url: '/PFAD/27.png', alt: 'PFAD Image 27' },
-  { url: '/PFAD/28.png', alt: 'PFAD Image 28' },
-  { url: '/PFAD/29.png', alt: 'PFAD Image 29' },
-  { url: '/PFAD/30.png', alt: 'PFAD Image 30' },
+// Data for the image galleries
+const foundationalSkillsImages = [
+  { url: '/PFAD/foundations1.jpg', alt: 'Observational drawing of a plant' },
+  { url: '/PFAD/foundations2.jpg', alt: 'Experimental mark-making with ink' },
+  { url: '/PFAD/foundations3.jpg', alt: 'Color theory study with swatches' },
 ];
+
+const sketchbookImages = [
+  { url: '/PFAD/sketchbook1.jpg', alt: 'Sketchbook page with juxtaposition concepts' },
+  { url: '/PFAD/sketchbook2.jpg', alt: 'Research and development in sketchbook' },
+  { url: '/PFAD/sketchbook3.jpg', alt: 'Idea generation in sketchbook for a project' },
+];
+
+const collageImages = [
+  { url: '/PFAD/collage1.jpg', alt: 'Mixed-media collage with textured paper' },
+  { url: '/PFAD/collage2.jpg', alt: 'Narrative collage combining photos and drawings' },
+  { url: '/PFAD/collage3.jpg', alt: 'Abstract collage focusing on composition' },
+  { url: '/PFAD/collage4.jpg', alt: 'Layered multimedia artwork' },
+];
+
+const sculptureImages = [
+  { url: '/PFAD/sculpture1.jpg', alt: 'Early 3D experiment with wire' },
+  { url: '/PFAD/sculpture2.jpg', alt: 'Clay form exploration' },
+  { url: '/PFAD/sculpture3.jpg', alt: 'Small-scale assemblage sculpture' },
+  { url: '/PFAD/sculpture4.jpg', alt: 'Abstract sculpture in plaster' },
+];
+
+const plinthDioramaImages = [
+  { url: '/PFAD/plinth1.jpg', alt: 'Conceptual sculpture on a plinth' },
+  { url: '/PFAD/plinth2.jpg', alt: 'Close-up of the plinth project' },
+  { url: '/PFAD/diorama1.jpg', alt: 'Detailed diorama project in a box' },
+  { url: '/PFAD/diorama2.jpg', alt: 'Another view of the narrative diorama' },
+];
+
+const museumImages = [
+  { url: '/PFAD/museum1.jpg', alt: 'Sketching at the Tate Modern' },
+  { url: '/PFAD/museum2.jpg', alt: 'Observational drawing at the British Museum' },
+  { url: '/PFAD/museum3.jpg', alt: 'Critical studies notebook entry' },
+];
+
 
 export default function PfadPage() {
   return (
-    <div className="py-8 space-y-12">
+    <div className="max-w-4xl mx-auto py-8 space-y-16">
+      
+      {/* Hero Section */}
       <header className="text-center">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-primary">PFAD Gallery</h1>
-        <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-          A collection of 30 curated images.
+        <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-primary">Pre-Foundation in Art & Design: Building the Creative Toolkit</h1>
+        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          This page documents a year of foundational learning, experimentation, and conceptual development undertaken during the VA650 Pre-Foundation course at City Lit.
         </p>
       </header>
+      
+      <Separator />
+
+      {/* Section 1: Foundational Skills */}
       <section>
-        <ProjectGalleryClient images={pfadImages} />
+        <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">The Formal Elements: Line, Tone, and Texture</h2>
+        <p className="text-lg text-muted-foreground mb-8">
+          The course began with a focus on core principles. Through a series of structured exercises, we honed our skills in observational drawing, explored experimental mark-making to develop a personal visual language, and studied colour theory to understand its emotional and compositional impact.
+        </p>
+        <ProjectGalleryClient images={foundationalSkillsImages} />
       </section>
+
+      <Separator />
+
+      {/* Section 2: Conceptual Development */}
+      <section>
+        <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">The Sketchbook as a Laboratory: Juxtaposition & Ideas</h2>
+        <p className="text-lg text-muted-foreground mb-8">
+          A key focus of the course was using the sketchbook not just as a visual diary, but as a laboratory for research and development. Projects like "Juxtaposition" challenged us to bring disparate ideas together, fostering a process of critical thinking and creative problem-solving that became central to our practice.
+        </p>
+        <ProjectGalleryClient images={sketchbookImages} />
+      </section>
+
+      <Separator />
+
+      {/* Section 3: Collaging and Multimedia */}
+      <section>
+        <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Exploring Layers: Collaging and Multimedia</h2>
+        <p className="text-lg text-muted-foreground mb-8">
+          We delved into mixed-media techniques, exploring how to combine different materials, textures, and found imagery. This practice of collaging allowed for the creation of layered compositions with complex narratives, moving beyond a single medium to tell richer stories.
+        </p>
+        <ProjectGalleryClient images={collageImages} />
+      </section>
+
+      <Separator />
+
+      {/* Section 4: Exploring 3D Form */}
+      <section>
+        <h2 className="text-3xl font-headline font-semibold mb-12 text-center text-primary">Thinking in Three Dimensions</h2>
+        
+        <div className="space-y-12">
+          <div>
+            <h3 className="text-2xl font-headline font-semibold mb-4 text-primary">Early Sculptural Explorations</h3>
+            <p className="text-lg text-muted-foreground mb-8">
+              This section details the progression of our 3D work, starting from initial, intuitive experiments with form and material, and gradually moving toward more complex, themed projects that engaged with space and structure.
+            </p>
+            <ProjectGalleryClient images={sculptureImages} />
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-headline font-semibold mb-4 text-primary">The Plinth & Diorama Projects</h3>
+            <p className="text-lg text-muted-foreground mb-8">
+              Later assignments introduced conceptual challenges that required us to think critically about presentation and context. The "Plinth" project questioned the nature of the art object, while the "Diorama" assignment focused on creating self-contained narrative worlds, pushing our understanding of space and storytelling.
+            </p>
+            <ProjectGalleryClient images={plinthDioramaImages} />
+          </div>
+        </div>
+      </section>
+
+      <Separator />
+      
+      {/* Section 5: Research & Context */}
+      <section>
+        <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Learning from the Masters: Museum & Critical Studies</h2>
+        <p className="text-lg text-muted-foreground mb-8">
+          Our studio practice was consistently enriched by external research and critical studies. Visits to institutions like the Tate Modern and the British Museum provided vital context, allowing us to situate our own work within the broader history of art and design and learn directly from established masters.
+        </p>
+        <ProjectGalleryClient images={museumImages} />
+      </section>
+      
     </div>
   );
 }
