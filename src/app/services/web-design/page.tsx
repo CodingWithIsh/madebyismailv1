@@ -93,7 +93,7 @@ export default function WebDesignPage() {
                 <p className="text-muted-foreground mb-6 leading-relaxed">
                   The goal for Tranquil Sites was to create a calming, professional, and user-friendly digital space. The design focuses on building trust with a serene color palette and providing clear, accessible information about services and fees, ensuring potential clients feel safe and supported from their very first click.
                 </p>
-                <a href="https://studio--tranquil-sites.us-central1.hosted.app/fees" target="_blank" rel="noopener noreferrer">
+                <a href="https://studio--tranquil-sites.us-central1.hosted.app/" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
                     View Live Demo <ExternalLink className="ml-2 h-4 w-4" />
                   </Button>
