@@ -72,9 +72,11 @@ const processProjects = [
         title: 'The Color Journey: Nailing the Perfect Palette',
         description: "Collaboration was key to finding the perfect color palette. The client felt the initial colors weren't vibrant enough, requesting something 'darker and more saturated' to stand out. Through an iterative process, we explored a range between 'The art of seduction' and 'Fandango,' ultimately landing somewhere between a combination of both colors. Mikes' feedback was clear: this vibrant palette would 'make people stop and look,' giving the app a memorable and energetic presence.",
         images: [
-          { src: '/glide/colors4.png', alt: 'Glide Kanban Logo with color options', hint: 'logo color options' },
+          { src: '/glide/colors1.png', alt: 'Glide Kanban initial color concepts', hint: 'logo color options' },
+          { src: '/glide/colors4.png', alt: 'Glide Kanban Logo with color options', hint: 'logo color palette' },
+          { src: '/glide/colors3.png', alt: 'Glide Kanban more color options', hint: 'logo color variations' },
         ],
-        gridCols: 1,
+        gridCols: 3,
       },
       {
         title: 'Brand Color Palette',
