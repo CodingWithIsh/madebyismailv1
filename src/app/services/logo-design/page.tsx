@@ -300,9 +300,9 @@ export default function LogoDesignPage() {
                       </section>
                     );
                   })}
-                  {(project as any).externalUrl && (
+                  {project.externalUrl && (
                     <section className="text-center pt-8">
-                      <a href={(project as any).externalUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={project.externalUrl} target="_blank" rel="noopener noreferrer">
                         <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
                           Visit Website <ExternalLink className="ml-2" />
                         </Button>
