@@ -92,7 +92,7 @@ const processProjects = [
         title: 'The Final Design: Glide Kanban',
         description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
         images: [
-          { src: '/glide/GlideappLogo.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink', bgWhite: true },
+          { src: '/glide/GlideappLogo.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink' },
         ],
         gridCols: 1,
       },
@@ -279,14 +279,13 @@ export default function LogoDesignPage() {
                             {stage.images.map((image, imgIndex) => (
                                 <div key={imgIndex} className={cn(
                                     "relative overflow-hidden border border-border shadow-xl",
-                                    (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg",
-                                    (image as any).bgWhite && "bg-white p-8"
+                                    (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg"
                                 )}>
                                 <Image
                                     src={image.src}
                                     alt={image.alt}
                                     fill
-                                    className={cn((image as any).bgWhite ? "object-contain" : "object-cover")}
+                                    className="object-cover"
                                     data-ai-hint={image.hint}
                                     sizes="(max-width: 768px) 100vw, 50vw"
                                 />
