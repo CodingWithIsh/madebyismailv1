@@ -109,50 +109,51 @@ const processProjects = [
     ]
   },
   {
-    id: 'apex-industries',
-    name: 'Apex Industries',
+    id: 'calm-london',
+    name: 'Calm London',
+    externalUrl: 'https://calm.london',
     stages: [
       {
-        title: 'Moodboard & Inspiration',
-        description: 'For Apex Industries, a leader in manufacturing, the moodboard focused on strength, precision, and technology. We used a palette of deep blues and metallic greys to convey professionalism and reliability.',
+        title: 'The Challenge: A Serene Identity for a Modern Wellness Brand',
+        description: 'Calm London, a new wellness-focused venture, required a distinctive brand identity that could convey a sense of peace and sophistication to resonate with a discerning urban audience.',
         images: [
-          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Moodboard 1', hint: 'industrial machine' },
-          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Moodboard 2', hint: 'metal texture' },
+          { src: 'https://placehold.co/600x400/AEC6CF/36454F?text=Serene+Mood', alt: 'Calm London Moodboard 1', hint: 'serene wellness' },
+          { src: 'https://placehold.co/600x400/E4D8C4/36454F?text=Natural+Textures', alt: 'Calm London Moodboard 2', hint: 'minimalist interior' },
         ],
         gridCols: 2,
       },
       {
-        title: 'Initial Sketches',
-        description: 'Sketches centered on geometric shapes, abstract mountain peaks (representing "Apex"), and strong, bold lines to communicate stability and cutting-edge performance.',
+        title: 'Initial Sketches & Concepts',
+        description: "Our initial explorations focused on clean typography and abstract symbols representing tranquility and balance. We sketched various concepts to capture the essence of 'calm' in a modern, elegant form.",
         images: [
-          { src: 'https://placehold.co/800x600.png', alt: 'Apex Industries Sketches', hint: 'geometric logo sketch' },
+          { src: 'https://placehold.co/800x600/F4F4F4/36454F?text=Logo+Sketches', alt: 'Calm London logo sketches', hint: 'logo sketches' },
         ],
         gridCols: 1,
       },
       {
         title: 'Brand Color Palette',
-        description: 'To communicate strength, trust, and technological prowess, we developed a corporate palette of deep blues and greys. These colors are professional and authoritative, while the metallic silver adds a modern, innovative edge.',
+        description: 'A muted and sophisticated palette was chosen to evoke a sense of peace and clarity. Soft, natural tones create a welcoming and premium feel, aligning perfectly with the brand\'s ethos.',
         colors: [
-          { name: 'Midnight Blue', hex: '#0a2463' },
-          { name: 'Steel Blue', hex: '#3e7cb1' },
-          { name: 'Silver', hex: '#dbe4ee' },
-          { name: 'Charcoal', hex: '#1e1b18' },
+          { name: 'Serene Blue', hex: '#AEC6CF' },
+          { name: 'Warm Beige', hex: '#E4D8C4' },
+          { name: 'Deep Charcoal', hex: '#36454F' },
+          { name: 'Off-White', hex: '#F4F4F4' },
         ]
       },
       {
-        title: 'Digital Variations',
-        description: 'The digital phase focused on creating a clean, scalable mark. We explored several sans-serif typefaces that were both modern and authoritative to complement the icon.',
+        title: 'Digital Variations & Refinement',
+        description: 'We translated the chosen concept into a clean, scalable digital format. The focus was on a minimalist logotype that is both timeless and versatile, suitable for everything from app icons to printed materials.',
         images: [
-          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Digital Variation 1', hint: 'corporate logo' },
-          { src: 'https://placehold.co/600x400.png', alt: 'Apex Industries Digital Variation 2', hint: 'tech logo' },
+          { src: 'https://placehold.co/600x400/ffffff/36454F?text=Logo+Detail', alt: 'Calm London logo detail', hint: 'logo detail' },
+          { src: 'https://placehold.co/600x400/E4D8C4/36454F?text=Stationery', alt: 'Calm London brand stationery', hint: 'brand stationery' },
         ],
         gridCols: 2,
       },
       {
         title: 'The Final Logo',
-        description: 'The final design is a powerful, abstract "A" mark that suggests a mountain peak and forward momentum. Paired with a robust typeface, the logo establishes Apex Industries as a strong, trustworthy industry leader.',
+        description: 'The final logo is a custom-designed wordmark that embodies simplicity and sophistication. Its clean lines and balanced spacing create a feeling of tranquility, providing a strong and memorable identity for the brand.',
         images: [
-          { src: 'https://placehold.co/800x600/0a2463/ffffff?text=APEX', alt: 'Apex Industries Final Logo', hint: 'industrial logo' },
+          { src: '/calm.jpg', alt: 'Calm London Final Logo', hint: 'minimalist logo wellness' },
         ],
         gridCols: 1,
       }
@@ -235,7 +236,7 @@ export default function LogoDesignPage() {
           
           {processProjects.map((project) => (
             <TabsContent key={project.id} value={project.id} className="space-y-16">
-               {project.id === 'apex-industries' || project.id === 'nomad-coffee' ? (
+               {project.id === 'nomad-coffee' ? (
                 <div className="text-center py-16 max-w-2xl mx-auto">
                   <h3 className="text-3xl font-headline font-semibold mb-4 text-primary">New Case Study Coming Soon...</h3>
                   <p className="text-lg text-muted-foreground">
@@ -256,7 +257,7 @@ export default function LogoDesignPage() {
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
                             {stage.colors.map(color => (
                               <div key={color.hex} className="text-center">
-                                <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' || color.hex === '#ffffff' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
+                                <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' || color.hex === '#ffffff' || color.hex === '#F4F4F4' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
                                 <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
                                 <p className="text-muted-foreground font-mono">{color.hex}</p>
                               </div>
