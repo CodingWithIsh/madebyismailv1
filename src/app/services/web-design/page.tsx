@@ -2,21 +2,23 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from '@/components/ui/carousel';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CheckCircle, LayoutTemplate, Store, Briefcase, Code, Search, Rocket, Lightbulb, Users, BarChart } from 'lucide-react';
+import { CheckCircle, LayoutTemplate, Store, Briefcase, Search, Rocket, Lightbulb, Users, BarChart, HeartHandshake, ExternalLink } from 'lucide-react';
 
 const serviceTypes = [
   { icon: <Briefcase className="w-8 h-8 text-accent" />, title: 'Business Websites', description: 'Professional, lead-generating websites for small and large businesses.' },
   { icon: <Store className="w-8 h-8 text-accent" />, title: 'E-commerce Stores', description: 'Powerful and scalable online stores to sell your products globally.' },
   { icon: <LayoutTemplate className="w-8 h-8 text-accent" />, title: 'Portfolio Websites', description: 'Stunning, visual-first websites for creatives and professionals to showcase their work.' },
-  { icon: <Code className="w-8 h-8 text-accent" />, title: 'Custom Web Apps', description: 'Tailored web applications to meet your unique business requirements.' },
+  { icon: <HeartHandshake className="w-8 h-8 text-accent" />, title: 'Therapist & Counselling Websites', description: 'Creating serene, professional, and confidential online spaces for therapists, counsellors, and mental health professionals. We focus on building trust and making it easy for clients to find the information they need.' },
 ];
 
 const processSteps = [
   { icon: <Lightbulb className="w-10 h-10 text-accent" />, step: '01', title: 'Strategy & Planning', description: 'We define your project goals, target audience, and create a roadmap for success.' },
   { icon: <Users className="w-10 h-10 text-accent" />, step: '02', title: 'UI/UX Design', description: 'We design an intuitive, user-friendly interface that provides an exceptional user experience.' },
-  { icon: <Code className="w-10 h-10 text-accent" />, step: '03', title: 'Development', description: 'Our developers bring the designs to life with clean, efficient, and scalable code.' },
+  { icon: <HeartHandshake className="w-10 h-10 text-accent" />, step: '03', title: 'Development', description: 'Our developers bring the designs to life with clean, efficient, and scalable code.' },
   { icon: <Search className="w-10 h-10 text-accent" />, step: '04', title: 'Testing & QA', description: 'We rigorously test your website across all devices to ensure a flawless launch.' },
   { icon: <Rocket className="w-10 h-10 text-accent" />, step: '05', title: 'Launch & Support', description: 'We handle the deployment and provide ongoing support to ensure your site runs smoothly.' },
 ];
@@ -42,6 +44,13 @@ const faqs = [
   { q: 'Will I be able to update the website myself?', a: 'Absolutely! We build most of our websites on user-friendly Content Management Systems (CMS) and provide you with training so you can easily update content, images, and blog posts.' },
 ];
 
+const tranquilSitesImages = [
+    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites homepage', hint: 'therapy website homepage' },
+    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites services page', hint: 'therapy services' },
+    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites fees page', hint: 'therapy website fees' },
+    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites contact form', hint: 'secure contact form' },
+];
+
 export default function WebDesignPage() {
   return (
     <div className="space-y-20 md:space-y-32 py-12">
@@ -54,22 +63,58 @@ export default function WebDesignPage() {
         </Link>
       </section>
 
-      {/* Portfolio Showcase */}
+      {/* Featured Work Section */}
       <section>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Our Web Design Portfolio</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {[1, 2, 3, 4].map((i) => (
-            <Card key={i} className="overflow-hidden border-border hover:border-accent transition-colors">
-              <CardHeader className="p-0">
-                <Image src={`https://placehold.co/800x600.png`} alt={`Web project ${i}`} width={800} height={600} className="object-cover" data-ai-hint="website design" />
-              </CardHeader>
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Featured Work</h2>
+        <Tabs defaultValue="tranquil-sites" className="w-full max-w-4xl mx-auto">
+          <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 h-auto">
+            <TabsTrigger value="tranquil-sites">Tranquil Sites</TabsTrigger>
+            <TabsTrigger value="project-2">Project Two (Coming Soon)</TabsTrigger>
+            <TabsTrigger value="project-3">Project Three (Coming Soon)</TabsTrigger>
+            <TabsTrigger value="project-4">Project Four (Coming Soon)</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="tranquil-sites" className="mt-8">
+            <Card className="border-border bg-card overflow-hidden">
               <CardContent className="p-6">
-                <CardTitle className="text-xl mb-2">E-commerce Platform {i}</CardTitle>
-                <CardDescription>A full-featured online store for a fashion brand.</CardDescription>
+                <Carousel className="w-full rounded-lg mb-6 border border-border">
+                  <CarouselContent>
+                    {tranquilSitesImages.map((image, index) => (
+                      <CarouselItem key={index}>
+                        <div className="aspect-video relative">
+                          <Image src={image.src} fill alt={image.alt} className="object-cover" data-ai-hint={image.hint} />
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious className="left-4" />
+                  <CarouselNext className="right-4" />
+                </Carousel>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  The goal for Tranquil Sites was to create a calming, professional, and user-friendly digital space. The design focuses on building trust with a serene color palette and providing clear, accessible information about services and fees, ensuring potential clients feel safe and supported from their very first click.
+                </p>
+                <a href="https://studio--tranquil-sites.us-central1.hosted.app/fees" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    View Live Demo <ExternalLink className="ml-2 h-4 w-4" />
+                  </Button>
+                </a>
               </CardContent>
             </Card>
+          </TabsContent>
+          
+          {['project-2', 'project-3', 'project-4'].map(tab => (
+            <TabsContent key={tab} value={tab} className="mt-8">
+              <Card className="border-border bg-card">
+                <CardContent className="p-16 flex flex-col items-center justify-center text-center min-h-[400px]">
+                  <h3 className="text-2xl font-bold text-primary mb-2">New Case Study In Progress</h3>
+                  <p className="text-muted-foreground max-w-md">
+                    We are currently documenting another exciting web design project. Please check back soon for a detailed look into our process and the final result.
+                  </p>
+                </CardContent>
+              </Card>
+            </TabsContent>
           ))}
-        </div>
+        </Tabs>
       </section>
       
       {/* My Web Design Services */}
