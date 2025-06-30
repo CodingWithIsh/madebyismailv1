@@ -45,10 +45,11 @@ const faqs = [
 ];
 
 const tranquilSitesImages = [
-    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites homepage', hint: 'therapy website homepage' },
-    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites services page', hint: 'therapy services' },
-    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites fees page', hint: 'therapy website fees' },
-    { src: 'https://placehold.co/1200x800.png', alt: 'Tranquil Sites contact form', hint: 'secure contact form' },
+    { src: '/Tranquil/1.png', alt: 'Tranquil Sites homepage hero section', hint: 'therapy website homepage' },
+    { src: '/Tranquil/2.png', alt: 'Tranquil Sites services overview', hint: 'therapy services' },
+    { src: '/Tranquil/3.png', alt: 'Tranquil Sites detailed about page', hint: 'therapist profile' },
+    { src: '/Tranquil/4.png', alt: 'Tranquil Sites resource page mockup', hint: 'blog articles' },
+    { src: '/Tranquil/5.png', alt: 'Tranquil Sites secure contact form', hint: 'secure contact form' },
 ];
 
 export default function WebDesignPage() {
