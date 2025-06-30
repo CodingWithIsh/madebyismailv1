@@ -70,7 +70,7 @@ const processProjects = [
       },
       {
         title: 'The Color Journey: Nailing the Perfect Palette',
-        description: "Collaboration was key to finding the perfect color palette. The client felt the initial colors weren't vibrant enough, requesting something 'darker and more saturated' to stand out. Through an iterative process, we explored a range between 'Fandango' and 'The art of seduction,' ultimately landing on a bold combination of both. Mikes' feedback was clear: this vibrant palette would 'make people stop and look,' giving the app a memorable and energetic presence.",
+        description: "Collaboration was key to finding the perfect color palette. The client felt the initial colors weren't vibrant enough, requesting something 'darker and more saturated' to stand out. Through an iterative process, we explored a range between 'The art of seduction' and 'Fandango,' ultimately landing somewhere between a combination of both colors. Mikes' feedback was clear: this vibrant palette would 'make people stop and look,' giving the app a memorable and energetic presence.",
         images: [
           { src: '/glide/colors1.png', alt: 'Glide Kanban Logo with blue colors', hint: 'logo color option blue' },
           { src: '/glide/colors2.png', alt: 'Glide Kanban Logo with green colors', hint: 'logo color option green' },
@@ -100,7 +100,7 @@ const processProjects = [
         title: 'App-Ready: Light & Dark Mode Icons',
         description: "The final step was to translate the new brand identity into practical, real-world assets. As per the client's request, we delivered production-ready app icons for both light and dark modes, ensuring a seamless and beautiful user experience on any device.",
         images: [
-          { src: '/glide/Glideapplight2.png', alt: 'Glide Kanban App Icon - Light Mode', hint: 'app icon light' },
+          { src: '/glide/Glideapplight2.png', alt: 'Glide Kanban App Icon - Light Mode', hint: 'app icon light', bgWhite: true },
           { src: '/glide/GlideappDark2.png', alt: 'Glide Kanban App Icon - Dark Mode', hint: 'app icon dark' },
         ],
         gridCols: 2,
