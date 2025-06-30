@@ -74,7 +74,7 @@ const processProjects = [
         images: [
           { src: '/glide/colors1.png', alt: 'Glide Kanban Logo with blue colors', hint: 'logo color option blue' },
           { src: '/glide/colors2.png', alt: 'Glide Kanban Logo with green colors', hint: 'logo color option green' },
-          { src: '/glide/colors3.png', alt: 'Glide Kanban Logo with purple colors', hint: 'logo color option purple' },
+          { src: '/glide/colors4.png', alt: 'Glide Kanban Logo with color options', hint: 'logo color options' },
         ],
         gridCols: 3,
       },
