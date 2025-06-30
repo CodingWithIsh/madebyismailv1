@@ -122,6 +122,39 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
              </p>
           </section>
 
+          {/* Live Project Demo Section */}
+          <section className="bg-card border border-border rounded-lg p-8 md:p-12">
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+              <div className="relative aspect-video rounded-md overflow-hidden shadow-lg">
+                <Image
+                  src="/Tranquil/1.png"
+                  alt="Tranquil Sites live demo preview"
+                  fill
+                  className="object-cover"
+                  data-ai-hint="calm website design"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+              <div className="flex flex-col justify-center">
+                <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Live Project Demo: Tranquil Sites</h2>
+                <p className="text-muted-foreground mb-8 leading-relaxed">
+                  Take a look at a live website built for a therapy practice. This demo showcases a clean, calming design focused on user trust, clear navigation, and a professional aesthetic.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <a href="https://studio--tranquil-sites.us-central1.hosted.app/fees" target="_blank" rel="noopener noreferrer">
+                     <Button size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
+                       View Live Demo
+                       <ExternalLink className="ml-2" />
+                     </Button>
+                  </a>
+                  <Link href="/services/web-design">
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto">See Web Design Services</Button>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {project.caseStudy.images && project.caseStudy.images.length > 0 && (
             <section>
               <h2 className="text-3xl font-headline font-semibold mb-8 text-center text-primary">Examples of Our Work</h2>
