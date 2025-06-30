@@ -70,7 +70,7 @@ const processProjects = [
       },
       {
         title: 'The Color Journey: Nailing the Perfect Palette',
-        description: "Collaboration was key to finding the perfect color palette. The client felt the initial colors weren't vibrant enough, requesting something 'darker and more saturated' to stand out. Through an iterative process, we landed on a bold combination of Fandango Pink and Rouge Pink. Mikes' feedback was clear: this vibrant palette would 'make people stop and look,' giving the app a memorable and energetic presence.",
+        description: "Collaboration was key to finding the perfect color palette. The client felt the initial colors weren't vibrant enough, requesting something 'darker and more saturated' to stand out. Through an iterative process, we landed on a bold combination of Fandango and Rouge Pink. Mikes' feedback was clear: this vibrant palette would 'make people stop and look,' giving the app a memorable and energetic presence.",
         images: [
           { src: '/glide/colors1.png', alt: 'Glide Kanban Logo with blue colors', hint: 'logo color option blue' },
           { src: '/glide/colors2.png', alt: 'Glide Kanban Logo with green colors', hint: 'logo color option green' },
@@ -83,14 +83,14 @@ const processProjects = [
         description: 'The final palette combines bold, seductive pinks with classic black and white to create a modern, high-contrast look that is both playful and professional.',
         colors: [
           { name: 'The art of seduction', hex: '#d60898' },
-          { name: 'Fandango Pink', hex: '#DE5285' },
+          { name: 'Fandango', hex: '#DE5285' },
           { name: 'Black', hex: '#000000' },
           { name: 'White', hex: '#ffffff' },
         ]
       },
       {
         title: 'The Final Design: Glide Kanban',
-        description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango Pink to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
+        description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
         images: [
           { src: '/glide/GlideappLogo.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink', bgWhite: true },
         ],
