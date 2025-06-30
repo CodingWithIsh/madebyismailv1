@@ -53,12 +53,12 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     actualHref = `/projects/${project.id}`;
     isExternalLink = false;
     ActualLinkComponent = Link;
-  } else if (project.id === 'calm-london') {
-    linkText = "Visit Website";
-    LinkIconComponent = ExternalLinkIcon;
-    actualHref = project.externalUrl || `/projects/${project.id}`; 
-    isExternalLink = !!project.externalUrl;
-    ActualLinkComponent = project.externalUrl ? 'a' : Link;
+  } else if (project.id === 'calm-london-branding') {
+    linkText = "View Case Study";
+    LinkIconComponent = ArrowRight;
+    actualHref = `/services/logo-design`;
+    isExternalLink = false;
+    ActualLinkComponent = Link;
   } else {
     // Default behavior for other projects
     isExternalLink = !!project.externalUrl;
@@ -91,8 +91,8 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          {project.id === 'first-step-digital' ? (
-            <Link href={`/projects/${project.id}`} className={imageContainerClasses}>
+          {project.id === 'first-step-digital' || project.id === 'calm-london-branding' ? (
+            <Link href={actualHref} className={imageContainerClasses}>
               {projectImageElement}
             </Link>
           ) : (
