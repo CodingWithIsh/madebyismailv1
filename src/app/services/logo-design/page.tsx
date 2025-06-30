@@ -92,7 +92,7 @@ const processProjects = [
         title: 'The Final Design: Glide Kanban',
         description: "After refining the concept and color palette through close collaboration, we arrived at the final logo. The design perfectly captures the brand's essence of fluid, accessible task management, using a slight gradient in the Fandango to add depth and dynamism. It's a modern, clean, and playful mark ready to make an impact.",
         images: [
-          { src: '/glide/GlideLogo.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink' },
+          { src: '/glide/GlideLogoFinal.png', alt: 'Glide Kanban Final Logo', hint: 'kanban app logo pink' },
         ],
         gridCols: 1,
       },
@@ -109,7 +109,7 @@ const processProjects = [
     ]
   },
   {
-    id: 'calm-foundation',
+    id: 'calm-london',
     name: 'Calm London',
     externalUrl: 'https://calm.london',
     stages: [
@@ -299,11 +299,11 @@ export default function LogoDesignPage() {
                   })}
                   {(project as any).externalUrl && (
                     <section className="text-center pt-8">
-                      <Link href={(project as any).externalUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={(project as any).externalUrl} target="_blank" rel="noopener noreferrer">
                         <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
                           Visit Website <ExternalLink className="ml-2" />
                         </Button>
-                      </Link>
+                      </a>
                     </section>
                   )}
                 </>
