@@ -131,6 +131,15 @@ const processProjects = [
         gridCols: 1,
       },
       {
+        title: 'The Color Journey: Finding Tranquility',
+        description: "The color palette was a crucial element. We explored various combinations of soft, muted tones to find the perfect balance. The final selection of Serene Blue and Warm Beige was chosen to create a feeling of calm and professionalism, ensuring the brand felt both welcoming and premium.",
+        images: [
+          { src: 'https://placehold.co/600x400/F4F4F4/AEC6CF?text=Color+Exploration+1', alt: 'Color exploration for Calm London', hint: 'color palette design' },
+          { src: 'https://placehold.co/600x400/F4F4F4/E4D8C4?text=Color+Exploration+2', alt: 'More color options for Calm London', hint: 'brand color selection' },
+        ],
+        gridCols: 2,
+      },
+      {
         title: 'Brand Color Palette',
         description: 'A muted and sophisticated palette was chosen to evoke a sense of peace and clarity. Soft, natural tones create a welcoming and premium feel, aligning perfectly with the brand\'s ethos.',
         colors: [
@@ -141,22 +150,22 @@ const processProjects = [
         ]
       },
       {
-        title: 'Digital Variations & Refinement',
-        description: 'We translated the chosen concept into a clean, scalable digital format. The focus was on a minimalist logotype that is both timeless and versatile, suitable for everything from app icons to printed materials.',
-        images: [
-          { src: 'https://placehold.co/600x400/ffffff/36454F?text=Logo+Detail', alt: 'Calm London logo detail', hint: 'logo detail' },
-          { src: 'https://placehold.co/600x400/E4D8C4/36454F?text=Stationery', alt: 'Calm London brand stationery', hint: 'brand stationery' },
-        ],
-        gridCols: 2,
-      },
-      {
-        title: 'The Final Logo',
+        title: 'The Final Design: Calm London',
         description: 'The final logo is a custom-designed wordmark that embodies simplicity and sophistication. Its clean lines and balanced spacing create a feeling of tranquility, providing a strong and memorable identity for the brand.',
         images: [
           { src: '/calm.jpg', alt: 'Calm London Final Logo', hint: 'minimalist logo wellness' },
         ],
         gridCols: 1,
-      }
+      },
+      {
+        title: 'Real-World Application',
+        description: "The identity was designed for versatility, ensuring it looks clean and elegant across all brand touchpoints, from digital platforms to physical products.",
+        images: [
+          { src: 'https://placehold.co/600x400/E4D8C4/36454F?text=Stationery', alt: 'Calm London brand stationery', hint: 'brand stationery' },
+          { src: 'https://placehold.co/600x400/ffffff/36454F?text=Website+Mockup', alt: 'Calm London website mockup', hint: 'website mockup' },
+        ],
+        gridCols: 2,
+      },
     ]
   },
   {
