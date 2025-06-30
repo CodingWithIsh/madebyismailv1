@@ -110,7 +110,8 @@ const processProjects = [
   },
   {
     id: 'calm-foundation',
-    name: 'Calm Foundation',
+    name: 'Calm London',
+    externalUrl: 'https://calm.london',
     stages: [
       {
         title: 'The Challenge: An Abstract Identity for a Foundation',
@@ -120,10 +121,10 @@ const processProjects = [
         title: 'Concept Exploration',
         description: "Our initial exploration was broad, testing various abstract designs. Through this process, we discovered that specific, recognizable imagery could detract from the universal feeling of 'calm.' This key insight led us to pivot towards a clean, minimalist aesthetic, which would form the foundation of the brand's identity.",
         images: [
-          { src: '/calm/concept1.jpg', alt: 'Calm Foundation Concept 1', hint: 'abstract logo concept' },
-          { src: '/calm/concept2.jpg', alt: 'Calm Foundation Concept 2', hint: 'geometric logo' },
-          { src: '/calm/concept3.jpg', alt: 'Calm Foundation Concept 3', hint: 'minimalist typography' },
-          { src: '/calm/concept4.jpg', alt: 'Calm Foundation Concept 4', hint: 'logo design idea' },
+          { src: '/calm/concept1.jpg', alt: 'Calm London Concept 1', hint: 'abstract logo concept' },
+          { src: '/calm/concept2.jpg', alt: 'Calm London Concept 2', hint: 'geometric logo' },
+          { src: '/calm/concept3.jpg', alt: 'Calm London Concept 3', hint: 'minimalist typography' },
+          { src: '/calm/concept4.jpg', alt: 'Calm London Concept 4', hint: 'logo design idea' },
         ],
         gridCols: 2,
       },
@@ -131,9 +132,9 @@ const processProjects = [
         title: 'New Direction / Color Journey',
         description: "Having committed to a minimalist approach, we introduced a clean geometric background to provide structure and visual interest without being overly descriptive. We then embarked on a color journey, experimenting with a range of blues to find a palette that evoked trust, peace, and clarity, ensuring the final choice was both serene and professional.",
         images: [
-          { src: '/calm/color1.jpg', alt: 'Calm Foundation Color Palette 1', hint: 'blue color palette' },
-          { src: '/calm/color2.jpg', alt: 'Calm Foundation Color Palette 2', hint: 'color options' },
-          { src: '/calm/color3.jpg', alt: 'Calm Foundation Color Palette 3', hint: 'brand colors' },
+          { src: '/calm/color1.jpg', alt: 'Calm London Color Palette 1', hint: 'blue color palette' },
+          { src: '/calm/color2.jpg', alt: 'Calm London Color Palette 2', hint: 'color options' },
+          { src: '/calm/color3.jpg', alt: 'Calm London Color Palette 3', hint: 'brand colors' },
         ],
         gridCols: 3,
       },
@@ -148,10 +149,10 @@ const processProjects = [
         ]
       },
       {
-        title: 'The Final Design: Calm Foundation',
+        title: 'The Final Design: Calm London',
         description: "The final logo is a result of a truly collaborative partnership. The abstract, geometric mark, paired with clean typography, successfully meets the brief for a versatile and universally appealing brand identity.",
         images: [
-          { src: '/calm/final-logo.jpg', alt: 'Calm Foundation Final Logo', hint: 'abstract foundation logo' },
+          { src: '/calm/final-logo.jpg', alt: 'Calm London Final Logo', hint: 'abstract foundation logo' },
         ],
         gridCols: 1,
       },
