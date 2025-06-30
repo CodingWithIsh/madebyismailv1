@@ -114,11 +114,11 @@ const processProjects = [
     stages: [
       {
         title: 'The Challenge: An Abstract Identity for a Foundation',
-        description: "The project began with a client who had a strong conceptual vision. The brief was to create an abstract logo to avoid specific imagery that might alienate viewers, focusing on geometric water patterns as a base.",
+        description: "The project began with a client who had a strong conceptual vision. The brief was to create a brand identity that represented 'calm' through an abstract logo.",
       },
       {
         title: 'Concept Exploration',
-        description: "We explored various concepts, and after a collaborative discussion, we aligned on a direction that combined the client's preferred geometric background with clean, minimalist typography. This formed the foundation for our design.",
+        description: "Our initial exploration was broad, testing various abstract designs. Through this process, we discovered that specific, recognizable imagery could detract from the universal feeling of 'calm.' This key insight led us to pivot towards a clean, minimalist aesthetic, which would form the foundation of the brand's identity.",
         images: [
           { src: '/calm/concept1.jpg', alt: 'Calm Foundation Concept 1', hint: 'abstract logo concept' },
           { src: '/calm/concept2.jpg', alt: 'Calm Foundation Concept 2', hint: 'geometric logo' },
@@ -128,8 +128,8 @@ const processProjects = [
         gridCols: 2,
       },
       {
-        title: 'The Color Journey: Finding the Right Blues',
-        description: "With the core design established, we embarked on a color journey to find the perfect palette. We experimented with a range of blues to evoke a sense of trust, peace, and clarity, ensuring the final choice was both serene and professional.",
+        title: 'New Direction / Color Journey',
+        description: "Having committed to a minimalist approach, we introduced a clean geometric background to provide structure and visual interest without being overly descriptive. We then embarked on a color journey, experimenting with a range of blues to find a palette that evoked trust, peace, and clarity, ensuring the final choice was both serene and professional.",
         images: [
           { src: '/calm/color1.jpg', alt: 'Calm Foundation Color Palette 1', hint: 'blue color palette' },
           { src: '/calm/color2.jpg', alt: 'Calm Foundation Color Palette 2', hint: 'color options' },
