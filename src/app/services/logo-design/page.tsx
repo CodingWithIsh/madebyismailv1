@@ -279,7 +279,8 @@ export default function LogoDesignPage() {
                             {stage.images.map((image, imgIndex) => (
                                 <div key={imgIndex} className={cn(
                                     "relative overflow-hidden border border-border shadow-xl",
-                                    (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg"
+                                    (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg",
+                                    (image as any).bgWhite && 'bg-white'
                                 )}>
                                 <Image
                                     src={image.src}
