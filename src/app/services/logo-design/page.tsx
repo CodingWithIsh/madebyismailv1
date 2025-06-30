@@ -82,8 +82,8 @@ const processProjects = [
         title: 'Brand Color Palette',
         description: 'The final palette combines bold, seductive pinks with classic black and white to create a modern, high-contrast look that is both playful and professional.',
         colors: [
-          { name: 'The art of seduction', hex: '#d60898' },
-          { name: 'Fandango', hex: '#DE5285' },
+          { name: 'The art of seduction', hex: '#D60898' },
+          { name: 'Fandango', hex: '#b53389' },
           { name: 'Black', hex: '#000000' },
           { name: 'White', hex: '#ffffff' },
         ]
