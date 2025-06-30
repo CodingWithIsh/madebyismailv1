@@ -12,7 +12,7 @@ const serviceTypes = [
   { icon: <Briefcase className="w-8 h-8 text-accent" />, title: 'Business Websites', description: 'Professional, lead-generating websites for small and large businesses.' },
   { icon: <Store className="w-8 h-8 text-accent" />, title: 'E-commerce Stores', description: 'Powerful and scalable online stores to sell your products globally.' },
   { icon: <LayoutTemplate className="w-8 h-8 text-accent" />, title: 'Portfolio Websites', description: 'Stunning, visual-first websites for creatives and professionals to showcase their work.' },
-  { icon: <HeartHandshake className="w-8 h-8 text-accent" />, title: 'Therapist & Counselling Websites', description: 'Creating serene, professional, and confidential online spaces for therapists, counsellors, and mental health professionals. We focus on building trust and making it easy for clients to find the information they need.' },
+  { icon: <HeartHandshake className="w-8 h-8 text-accent" />, title: 'Therapist & Counselling Websites', description: 'Creating serene, professional, and confidential online spaces for therapists.' },
 ];
 
 const processSteps = [
