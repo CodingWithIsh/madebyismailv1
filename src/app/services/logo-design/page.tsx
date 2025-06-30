@@ -100,7 +100,7 @@ const processProjects = [
         title: 'App-Ready: Light & Dark Mode Icons',
         description: "The final step was to translate the new brand identity into practical, real-world assets. As per the client's request, we delivered production-ready app icons for both light and dark modes, ensuring a seamless and beautiful user experience on any device.",
         images: [
-          { src: '/glide/GlideappLIGHT2.png', alt: 'Glide Kanban App Icon - Light Mode', hint: 'app icon light' },
+          { src: '/glide/Glideapplight2.png', alt: 'Glide Kanban App Icon - Light Mode', hint: 'app icon light' },
           { src: '/glide/GlideappDark2.png', alt: 'Glide Kanban App Icon - Dark Mode', hint: 'app icon dark' },
         ],
         gridCols: 2,
