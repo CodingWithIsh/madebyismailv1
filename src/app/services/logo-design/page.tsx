@@ -109,62 +109,51 @@ const processProjects = [
     ]
   },
   {
-    id: 'calm-london',
-    name: 'Calm London',
-    externalUrl: 'https://calm.london',
+    id: 'calm-foundation',
+    name: 'Calm Foundation',
     stages: [
       {
-        title: 'The Challenge: A Serene Identity for a Modern Wellness Brand',
-        description: 'Calm London, a new wellness-focused venture, required a distinctive brand identity that could convey a sense of peace and sophistication to resonate with a discerning urban audience.',
+        title: 'The Challenge: An Abstract Identity for a Foundation',
+        description: "The project began with a client who had a strong conceptual vision. The brief was to create an abstract logo to avoid specific imagery that might alienate viewers, focusing on geometric water patterns as a base.",
+      },
+      {
+        title: 'Concept Exploration',
+        description: "We explored various concepts, and after a collaborative discussion, we aligned on a direction that combined the client's preferred geometric background with clean, minimalist typography. This formed the foundation for our design.",
         images: [
-          { src: 'https://placehold.co/600x400/AEC6CF/36454F?text=Serene+Mood', alt: 'Calm London Moodboard 1', hint: 'serene wellness' },
-          { src: 'https://placehold.co/600x400/E4D8C4/36454F?text=Natural+Textures', alt: 'Calm London Moodboard 2', hint: 'minimalist interior' },
+          { src: '/calm/concept1.jpg', alt: 'Calm Foundation Concept 1', hint: 'abstract logo concept' },
+          { src: '/calm/concept2.jpg', alt: 'Calm Foundation Concept 2', hint: 'geometric logo' },
+          { src: '/calm/concept3.jpg', alt: 'Calm Foundation Concept 3', hint: 'minimalist typography' },
+          { src: '/calm/concept4.jpg', alt: 'Calm Foundation Concept 4', hint: 'logo design idea' },
         ],
         gridCols: 2,
       },
       {
-        title: 'Initial Sketches & Concepts',
-        description: "Our initial explorations focused on clean typography and abstract symbols representing tranquility and balance. We sketched various concepts to capture the essence of 'calm' in a modern, elegant form.",
+        title: 'The Color Journey: Finding the Right Blues',
+        description: "With the core design established, we embarked on a color journey to find the perfect palette. We experimented with a range of blues to evoke a sense of trust, peace, and clarity, ensuring the final choice was both serene and professional.",
         images: [
-          { src: 'https://placehold.co/800x600/F4F4F4/36454F?text=Logo+Sketches', alt: 'Calm London logo sketches', hint: 'logo sketches' },
+          { src: '/calm/color1.jpg', alt: 'Calm Foundation Color Palette 1', hint: 'blue color palette' },
+          { src: '/calm/color2.jpg', alt: 'Calm Foundation Color Palette 2', hint: 'color options' },
+          { src: '/calm/color3.jpg', alt: 'Calm Foundation Color Palette 3', hint: 'brand colors' },
         ],
-        gridCols: 1,
+        gridCols: 3,
       },
       {
-        title: 'The Color Journey: Finding Tranquility',
-        description: "The color palette was a crucial element. We explored various combinations of soft, muted tones to find the perfect balance. The final selection of Serene Blue and Warm Beige was chosen to create a feeling of calm and professionalism, ensuring the brand felt both welcoming and premium.",
-        images: [
-          { src: 'https://placehold.co/600x400/F4F4F4/AEC6CF?text=Color+Exploration+1', alt: 'Color exploration for Calm London', hint: 'color palette design' },
-          { src: 'https://placehold.co/600x400/F4F4F4/E4D8C4?text=Color+Exploration+2', alt: 'More color options for Calm London', hint: 'brand color selection' },
-        ],
-        gridCols: 2,
-      },
-      {
-        title: 'Brand Color Palette',
-        description: 'A muted and sophisticated palette was chosen to evoke a sense of peace and clarity. Soft, natural tones create a welcoming and premium feel, aligning perfectly with the brand\'s ethos.',
+        title: 'Final Brand Palette',
+        description: 'The final palette uses a harmonious range of blues to create a feeling of calm and professionalism, ensuring the brand feels both welcoming and trustworthy.',
         colors: [
-          { name: 'Serene Blue', hex: '#AEC6CF' },
-          { name: 'Warm Beige', hex: '#E4D8C4' },
-          { name: 'Deep Charcoal', hex: '#36454F' },
-          { name: 'Off-White', hex: '#F4F4F4' },
+          { name: 'Picton Blue', hex: '#49bdef' },
+          { name: 'Curious Blue', hex: '#1a7bd6' },
+          { name: 'Seagull', hex: '#75bce5' },
+          { name: 'White', hex: '#FFFFFF' },
         ]
       },
       {
-        title: 'The Final Design: Calm London',
-        description: 'The final logo is a custom-designed wordmark that embodies simplicity and sophistication. Its clean lines and balanced spacing create a feeling of tranquility, providing a strong and memorable identity for the brand.',
+        title: 'The Final Design: Calm Foundation',
+        description: "The final logo is a result of a truly collaborative partnership. The abstract, geometric mark, paired with clean typography, successfully meets the brief for a versatile and universally appealing brand identity.",
         images: [
-          { src: '/calm.jpg', alt: 'Calm London Final Logo', hint: 'minimalist logo wellness' },
+          { src: '/calm/final-logo.jpg', alt: 'Calm Foundation Final Logo', hint: 'abstract foundation logo' },
         ],
         gridCols: 1,
-      },
-      {
-        title: 'Real-World Application',
-        description: "The identity was designed for versatility, ensuring it looks clean and elegant across all brand touchpoints, from digital platforms to physical products.",
-        images: [
-          { src: 'https://placehold.co/600x400/E4D8C4/36454F?text=Stationery', alt: 'Calm London brand stationery', hint: 'brand stationery' },
-          { src: 'https://placehold.co/600x400/ffffff/36454F?text=Website+Mockup', alt: 'Calm London website mockup', hint: 'website mockup' },
-        ],
-        gridCols: 2,
       },
     ]
   },
@@ -255,7 +244,8 @@ export default function LogoDesignPage() {
               ) : (
                 <>
                   {project.stages.map((stage, stageIndex) => {
-                    if (stage.colors) {
+                    if ((stage as any).colors) {
+                      const colorStage = stage as any;
                       // Special style for the Brand Colors stage
                       return (
                         <section key={stageIndex}>
@@ -264,9 +254,9 @@ export default function LogoDesignPage() {
                             <p className="mt-3 text-lg text-muted-foreground max-w-3xl mx-auto">{stage.description}</p>
                           </div>
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-                            {stage.colors.map(color => (
+                            {colorStage.colors.map((color: any) => (
                               <div key={color.hex} className="text-center">
-                                <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' || color.hex === '#ffffff' || color.hex === '#F4F4F4' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
+                                <div className={`h-32 w-full rounded-lg shadow-md ${color.hex === '#f3e9d2' || color.hex === '#dbe4ee' || color.hex.toLowerCase() === '#ffffff' || color.hex === '#F4F4F4' ? 'border border-border' : ''}`} style={{ backgroundColor: color.hex }}></div>
                                 <h4 className="mt-4 font-bold text-lg text-foreground">{color.name}</h4>
                                 <p className="text-muted-foreground font-mono">{color.hex}</p>
                               </div>
@@ -284,9 +274,9 @@ export default function LogoDesignPage() {
                           <p className="text-lg text-muted-foreground">{stage.description}</p>
                         </div>
                         
-                        {stage.images && (
+                        {(stage as any).images && (
                             <div className={`grid grid-cols-1 ${stage.gridCols === 3 ? 'md:grid-cols-3' : stage.gridCols === 2 ? 'md:grid-cols-2' : ''} gap-8`}>
-                            {stage.images.map((image, imgIndex) => (
+                            {(stage as any).images.map((image: any, imgIndex: number) => (
                                 <div key={imgIndex} className={cn(
                                     "relative overflow-hidden border border-border shadow-xl",
                                     (stage as any).imageContainerClass || "aspect-[4/3] rounded-lg"
