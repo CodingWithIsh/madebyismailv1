@@ -132,7 +132,7 @@ const processProjects = [
         title: 'New Direction / Color Journey',
         description: "Having committed to a minimalist approach, we introduced a clean geometric background to provide structure and visual interest without being overly descriptive. We then embarked on a color journey, experimenting with a range of blues to find a palette that evoked trust, peace, and clarity, ensuring the final choice was both serene and professional.",
         images: [
-          { src: '/calm/color1.jpg', alt: 'Calm London Color Palette 1', hint: 'blue color palette', contain: true },
+          { src: '/calm/color.jpg', alt: 'Calm London Color Palette', hint: 'blue color palette', contain: true },
           { src: '/calm/color2.jpg', alt: 'Calm London Color Palette 2', hint: 'color options', contain: true },
           { src: '/calm/color3.jpg', alt: 'Calm London Color Palette 3', hint: 'brand colors' },
         ],
