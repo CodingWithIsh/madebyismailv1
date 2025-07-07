@@ -30,7 +30,7 @@ const pricingTiers = [
 ];
 
 const testimonials = [
-  { quote: 'The logo they designed perfectly captures our brand essence. The process was smooth and collaborative. Highly recommended!', name: 'Alex Johnson', company: 'CEO of Innovate Inc.' },
+  { quote: 'The logo they designed perfectly captures our brand essence. The process was smooth and collaborative. Highly recommended!', name: 'Michael Willer', company: 'Founder of Glide Kanban' },
   { quote: 'I was blown away by the creativity and attention to detail. Our new brand identity has received so much positive feedback.', name: 'Samantha Lee', company: 'Founder of MarketRise' },
 ];
 
@@ -114,7 +114,7 @@ const processProjects = [
     externalUrl: 'https://calm.london',
     stages: [
       {
-        title: 'The Challenge: An Abstract Identity for a Foundation',
+        title: "The Challenge: An Abstract Identity for a Foundation",
         description: "The project began with a client who had a strong conceptual vision. The brief was to create a brand identity that represented 'calm' through an abstract logo.",
       },
       {
