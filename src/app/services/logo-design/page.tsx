@@ -31,7 +31,7 @@ const pricingTiers = [
 
 const testimonials = [
   { quote: 'The logo they designed perfectly captures our brand essence. The process was smooth and collaborative. Highly recommended!', name: 'Michael Willer', company: 'Founder of Glide Kanban' },
-  { quote: 'I was blown away by the creativity and attention to detail. Our new brand identity has received so much positive feedback.', name: 'Samantha Lee', company: 'Founder of MarketRise' },
+  { quote: 'I was blown away by the creativity and attention to detail. Our new brand identity has received so much positive feedback.', name: '', company: 'Founder of Calm London' },
 ];
 
 const faqs = [
@@ -387,10 +387,10 @@ export default function LogoDesignPage() {
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {testimonials.map(t => (
-            <Card key={t.name} className="bg-card border-border">
+            <Card key={t.company} className="bg-card border-border">
               <CardContent className="p-8">
                 <p className="text-lg italic text-foreground mb-6">"{t.quote}"</p>
-                <p className="font-bold text-primary">{t.name}</p>
+                {t.name && <p className="font-bold text-primary">{t.name}</p>}
                 <p className="text-sm text-muted-foreground">{t.company}</p>
               </CardContent>
             </Card>
