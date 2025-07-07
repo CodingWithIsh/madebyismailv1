@@ -32,11 +32,6 @@ const includedFeatures = [
     'Post-Launch Training & Support',
 ];
 
-const testimonials = [
-  { quote: 'Our new website has been a game-changer for our business. The design is beautiful and the user experience is seamless.', name: 'Jane Doe', company: 'Director of Operations, TechSolutions' },
-  { quote: 'They took our vision and turned it into a reality that exceeded all expectations. The team was professional, responsive, and incredibly talented.', name: 'John Smith', company: 'Owner of The Corner Cafe' },
-];
-
 const faqs = [
   { q: 'How much does a new website cost?', a: 'The cost of a website depends on its complexity, features, and size. We provide custom quotes after an initial discovery call. Our typical projects start around £3,000.' },
   { q: 'How long will it take to build my website?', a: 'A standard business website usually takes 6-8 weeks from start to launch. E-commerce or custom web apps can take longer, depending on the requirements.' },
@@ -159,22 +154,6 @@ export default function WebDesignPage() {
                     <span className="text-lg text-foreground">{feature}</span>
                 </div>
             ))}
-        </div>
-      </section>
-      
-      {/* Testimonials */}
-      <section>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {testimonials.map(t => (
-            <Card key={t.name} className="bg-card border-border">
-              <CardContent className="p-8">
-                <p className="text-lg italic text-foreground mb-6">"{t.quote}"</p>
-                <p className="font-bold text-primary">{t.name}</p>
-                <p className="text-sm text-muted-foreground">{t.company}</p>
-              </CardContent>
-            </Card>
-          ))}
         </div>
       </section>
       
