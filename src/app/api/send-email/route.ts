@@ -21,7 +21,12 @@ async function* streamIterator(stream: ReadableStream<Uint8Array>) {
 // Helper function to process the multipart form data
 async function parseFormData(request: Request): Promise<{ fields: { [key: string]: string }, file?: { content: Buffer, filename: string, contentType: string } }> {
   return new Promise((resolve, reject) => {
-    const bb = busboy({ headers: request.headers as any });
+    const contentType = request.headers.get('content-type');
+    if (!contentType) {
+      return reject(new Error('Missing content-type header'));
+    }
+
+    const bb = busboy({ headers: { 'content-type': contentType } });
     const fields: { [key: string]: string } = {};
     let fileData: { content: Buffer, filename: string, contentType: string } | undefined;
 
