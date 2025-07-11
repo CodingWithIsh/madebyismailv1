@@ -8,30 +8,59 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Paperclip, X } from 'lucide-react';
 
 export default function ContactForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [attachment, setAttachment] = useState<File | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0] || null;
+    if (file && file.size > 10 * 1024 * 1024) { // 10MB limit
+      toast({
+        title: 'File too large',
+        description: 'Please select a file smaller than 10MB.',
+        variant: 'destructive',
+      });
+      setAttachment(null);
+      event.target.value = ''; // Clear the input
+    } else {
+      setAttachment(file);
+    }
+  };
+
+  const removeAttachment = () => {
+    setAttachment(null);
+    const fileInput = document.getElementById('attachment') as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = '';
+    }
+  };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setIsLoading(true);
 
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('email', email);
+    formData.append('message', message);
+    if (attachment) {
+      formData.append('attachment', attachment);
+    }
+
     try {
       const response = await fetch('/api/send-email', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ name, email, message }),
+        body: formData, // No 'Content-Type' header needed, browser sets it
       });
 
       if (response.ok) {
-        const result = await response.json(); // Safe to call .json() if response.ok
+        const result = await response.json();
         toast({
           title: 'Success!',
           description: result.message || 'Your message has been sent successfully.',
@@ -41,14 +70,13 @@ export default function ContactForm() {
         setName('');
         setEmail('');
         setMessage('');
+        removeAttachment();
       } else {
-        // Try to get more specific error message
         let errorMessage = 'Failed to send message. Server returned an error.';
         try {
-          const errorResult = await response.json(); // Try to parse as JSON first
+          const errorResult = await response.json();
           errorMessage = errorResult.error || errorMessage;
         } catch (jsonError) {
-          // If it's not JSON, it might be HTML.
           const errorText = await response.text();
           console.error('Server response was not JSON:', errorText);
           errorMessage = `Server error: ${response.status} ${response.statusText}. Check console for details.`;
@@ -116,6 +144,28 @@ export default function ContactForm() {
               onChange={(e) => setMessage(e.target.value)}
               disabled={isLoading}
             />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="attachment" className="text-primary">Attach a File (Optional, max 10MB)</Label>
+            <Input 
+              id="attachment" 
+              name="attachment" 
+              type="file" 
+              className="bg-input text-input-foreground placeholder:text-muted-foreground file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+              onChange={handleFileChange}
+              disabled={isLoading}
+            />
+            {attachment && (
+              <div className="mt-2 flex items-center justify-between p-2 bg-input rounded-md border border-border">
+                <div className="flex items-center gap-2 truncate">
+                  <Paperclip className="h-4 w-4 shrink-0" />
+                  <span className="text-sm truncate">{attachment.name}</span>
+                </div>
+                <Button type="button" variant="ghost" size="icon" onClick={removeAttachment} disabled={isLoading} className="h-6 w-6 shrink-0">
+                  <X className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
           </div>
         </CardContent>
         <CardFooter>

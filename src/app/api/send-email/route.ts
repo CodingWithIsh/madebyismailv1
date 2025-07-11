@@ -1,11 +1,74 @@
 
 import { NextResponse } from 'next/server';
 import sgMail from '@sendgrid/mail';
+import type { NextApiRequest, NextApiResponse } from 'next';
+import busboy from 'busboy';
+
+// This is required for busboy to work in Next.js Edge/Serverless Functions
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+};
+
+// Helper function to process the multipart form data
+async function parseFormData(request: Request): Promise<{ fields: { [key: string]: string }, file?: { content: Buffer, filename: string, contentType: string } }> {
+  return new Promise((resolve, reject) => {
+    const bb = busboy({ headers: request.headers as any });
+    const fields: { [key: string]: string } = {};
+    let fileData: { content: Buffer, filename: string, contentType: string } | undefined;
+
+    bb.on('field', (name, val) => {
+      fields[name] = val;
+    });
+
+    bb.on('file', (name, file, info) => {
+      const { filename, mimeType } = info;
+      const chunks: Buffer[] = [];
+      file.on('data', (chunk) => {
+        chunks.push(chunk);
+      });
+      file.on('end', () => {
+        fileData = {
+          content: Buffer.concat(chunks),
+          filename,
+          contentType: mimeType,
+        };
+      });
+    });
+
+    bb.on('finish', () => {
+      resolve({ fields, file: fileData });
+    });
+
+    bb.on('error', reject);
+    
+    // Pipe the request body to busboy
+    if (request.body) {
+      const reader = request.body.getReader();
+      const stream = new ReadableStream({
+        async start(controller) {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            controller.enqueue(value);
+          }
+          controller.close();
+        },
+      });
+      // @ts-ignore
+      stream.pipe(bb);
+    } else {
+        reject(new Error('Request body is null'));
+    }
+  });
+}
+
 
 export async function POST(request: Request) {
   // Check if the API key is available in environment variables
   if (!process.env.SENDGRID_API_KEY) {
-    console.error('SENDGRID_API_KEY is not set in your .env.local file.');
+    console.error('SENDGRID_API_KEY is not set in your .env file.');
     return NextResponse.json({ error: 'Server configuration error: SendGrid API Key is missing.' }, { status: 500 });
   }
 
@@ -19,20 +82,20 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Get the form data from the incoming request
-    const { name, email, message } = await request.json();
+    const { fields, file } = await parseFormData(request);
+    const { name, email, message } = fields;
 
     // Basic validation to make sure all fields are present
     if (!name || !email || !message) {
-      return NextResponse.json({ error: 'Bad Request: Missing form fields.' }, { status: 400 });
+      return NextResponse.json({ error: 'Bad Request: Missing required form fields.' }, { status: 400 });
     }
 
     // Create the email message object
-    const msg = {
-      to: process.env.EMAIL_TO, // Checked above
+    const msg: sgMail.MailDataRequired = {
+      to: process.env.EMAIL_TO,
       from: {
-        name: "Crafted Showcase Contact Form", // Updated sender name
-        email: process.env.EMAIL_FROM_ADDRESS || "contact@example.com", // Ensure you have EMAIL_FROM_ADDRESS in .env.local
+        name: "Crafted Showcase Contact Form",
+        email: process.env.EMAIL_FROM_ADDRESS || "contact@example.com",
       },
       replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
@@ -46,19 +109,29 @@ export async function POST(request: Request) {
           <h3>Message</h3>
           <p>${message.replace(/\n/g, '<br>')}</p>
       `,
+      attachments: [],
     };
+
+    // Add attachment if it exists
+    if (file && msg.attachments) {
+      msg.attachments.push({
+        content: file.content.toString('base64'),
+        filename: file.filename,
+        type: file.contentType,
+        disposition: 'attachment',
+      });
+    }
 
     // Use SendGrid to send the email
     await sgMail.send(msg);
     return NextResponse.json({ message: 'Your message has been sent successfully!' }, { status: 200 });
 
-  } catch (error: any) { // Catch any error
+  } catch (error: any) {
     console.error("Error sending email:", error);
-    // Check if the error object has response and data properties (common with API client errors like SendGrid's)
     if (error.response && error.response.body && error.response.body.errors) {
         const sendGridErrors = error.response.body.errors.map((e: any) => e.message).join(', ');
         return NextResponse.json({ error: `Failed to send email via SendGrid: ${sendGridErrors}` }, { status: 500 });
     }
-    return NextResponse.json({ error: 'Failed to send email. An unexpected error occurred.' }, { status: 500 });
+    return NextResponse.json({ error: `Failed to send email. ${error.message || 'An unexpected error occurred.'}` }, { status: 500 });
   }
 }
