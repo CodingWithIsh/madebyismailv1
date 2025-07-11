@@ -30,8 +30,8 @@ const pricingTiers = [
 ];
 
 const testimonials = [
-  { quote: 'The logo they designed perfectly captures our brand essence. The process was smooth and collaborative. Highly recommended!', name: 'Michael Willer', company: 'Founder of Glide Kanban' },
-  { quote: 'I was blown away by the creativity and attention to detail. Our new brand identity has received so much positive feedback.', name: '', company: 'Founder of Calm London' },
+  { quote: "Working with Ismail was a fantastic experience. He took my vision for Glide Kanban and translated it into a logo that's both modern and playful. The collaborative process was seamless, and his attention to detail ensured the final design was exactly what we needed to stand out.", name: 'Michael Willer', company: 'Founder of Glide Kanban' },
+  { quote: "I was blown away by Ismail's creativity and his ability to bring our abstract concept of 'calm' to life. He was incredibly attentive to detail throughout the entire process, and the final brand identity has received so much positive feedback. I highly recommend him.", name: '', company: 'Founder of Calm London' },
 ];
 
 const faqs = [
@@ -111,7 +111,6 @@ const processProjects = [
   {
     id: 'calm-london',
     name: 'Calm London',
-    externalUrl: 'https://calm.london',
     stages: [
       {
         title: "The Challenge: An Abstract Identity for a Foundation",
@@ -156,7 +155,8 @@ const processProjects = [
         ],
         gridCols: 1,
       },
-    ]
+    ],
+    externalUrl: 'https://calm.london',
   },
   {
     id: 'nomad-coffee',
@@ -422,3 +422,5 @@ export default function LogoDesignPage() {
     </div>
   );
 }
+
+    
