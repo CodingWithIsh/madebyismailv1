@@ -32,9 +32,14 @@ const includedFeatures = [
     'Post-Launch Training & Support',
 ];
 
+const testimonials = [
+  { quote: "Working with Ismail was a fantastic experience. He took my vision for Glide Kanban and translated it into a logo that's both modern and playful. The collaborative process was seamless, and his attention to detail ensured the final design was exactly what we needed to stand out.", name: 'Michael Willer', company: 'Founder of Glide Kanban' },
+  { quote: "I was blown away by Ismail's creativity and his ability to bring our abstract concept of 'calm' to life. He was incredibly attentive to detail throughout the entire process, and the final brand identity has received so much positive feedback. I highly recommend him.", name: '', company: 'Founder of Calm London' },
+];
+
 const faqs = [
-  { q: 'How much does a new website cost?', a: 'Each project is different. The range is £300 - £1000+ depending on time, but please contact us for a detailed quote tailored to your specific needs.' },
-  { q: 'How long will it take to build my website?', a: 'The timeline for a website build can range from one to eight weeks. The exact duration depends on the project\'s complexity, features, and the content required.' },
+  { q: 'How much does a new website cost?', a: "Each project is different. The range is £300 - £1000+ depending on time, but please contact us for a detailed quote tailored to your specific needs." },
+  { q: 'How long will it take to build my website?', a: "The timeline for a website build can range from one to eight weeks. The exact duration depends on the project's complexity, features, and the content required." },
   { q: 'Can you help with content and SEO?', a: 'Yes, we build all our websites with an SEO-friendly foundation. We also offer content strategy and ongoing SEO services as an additional package to help you rank higher.' },
 ];
 
@@ -156,6 +161,22 @@ export default function WebDesignPage() {
         </div>
       </section>
       
+      {/* Testimonials */}
+      <section>
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">What Our Clients Say</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {testimonials.map(t => (
+            <Card key={t.company} className="bg-card border-border">
+              <CardContent className="p-8">
+                <p className="text-lg italic text-foreground mb-6">"{t.quote}"</p>
+                {t.name && <p className="font-bold text-primary">{t.name}</p>}
+                <p className="text-sm text-muted-foreground">{t.company}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
       {/* FAQ */}
       <section>
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
