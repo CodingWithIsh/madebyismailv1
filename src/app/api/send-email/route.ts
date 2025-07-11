@@ -1,69 +1,27 @@
 
 import { NextResponse } from 'next/server';
 import sgMail from '@sendgrid/mail';
-import busboy from 'busboy';
-import { Readable } from 'stream';
-
-// Helper to convert a Web Stream to a Node.js Readable stream
-function webStreamToNodeStream(stream: ReadableStream<Uint8Array>): Readable {
-  const reader = stream.getReader();
-  const nodeStream = new Readable({
-    async read() {
-      const { done, value } = await reader.read();
-      if (done) {
-        this.push(null);
-      } else {
-        this.push(Buffer.from(value));
-      }
-    }
-  });
-  return nodeStream;
-}
-
 
 // Helper function to process the multipart form data
 async function parseFormData(request: Request): Promise<{ fields: { [key: string]: string }, file?: { content: Buffer, filename: string, contentType: string } }> {
-  return new Promise((resolve, reject) => {
-    const contentType = request.headers.get('content-type');
-    if (!contentType) {
-      return reject(new Error('Missing content-type header'));
-    }
+  const formData = await request.formData();
+  const fields: { [key: string]: string } = {};
+  let fileData: { content: Buffer, filename: string, contentType: string } | undefined;
 
-    const bb = busboy({ headers: { 'content-type': contentType } });
-    const fields: { [key: string]: string } = {};
-    let fileData: { content: Buffer, filename: string, contentType: string } | undefined;
-
-    bb.on('field', (name, val) => {
-      fields[name] = val;
-    });
-
-    bb.on('file', (name, file, info) => {
-      const { filename, mimeType } = info;
-      const chunks: Buffer[] = [];
-      file.on('data', (chunk) => {
-        chunks.push(chunk);
-      });
-      file.on('end', () => {
-        fileData = {
-          content: Buffer.concat(chunks),
-          filename,
-          contentType: mimeType,
-        };
-      });
-    });
-
-    bb.on('finish', () => {
-      resolve({ fields, file: fileData });
-    });
-
-    bb.on('error', reject);
-    
-    if (request.body) {
-        webStreamToNodeStream(request.body).pipe(bb);
+  for (const [name, value] of formData.entries()) {
+    if (value instanceof File) {
+      const fileBuffer = Buffer.from(await value.arrayBuffer());
+      fileData = {
+        content: fileBuffer,
+        filename: value.name,
+        contentType: value.type,
+      };
     } else {
-        reject(new Error('Request body is null'));
+      fields[name] = value;
     }
-  });
+  }
+
+  return { fields, file: fileData };
 }
 
 export async function POST(request: Request) {
@@ -129,10 +87,12 @@ export async function POST(request: Request) {
 
   } catch (error: any) {
     console.error("Error sending email:", error);
+    // Log SendGrid-specific errors if available
     if (error.response && error.response.body && error.response.body.errors) {
         const sendGridErrors = error.response.body.errors.map((e: any) => e.message).join(', ');
         return NextResponse.json({ error: `Failed to send email via SendGrid: ${sendGridErrors}` }, { status: 500 });
     }
+    // Generic error fallback
     return NextResponse.json({ error: `Failed to send email. ${error.message || 'An unexpected error occurred.'}` }, { status: 500 });
   }
 }
