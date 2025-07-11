@@ -33,10 +33,9 @@ const includedFeatures = [
 ];
 
 const faqs = [
-  { q: 'How much does a new website cost?', a: 'The cost of a website depends on its complexity, features, and size. We provide custom quotes after an initial discovery call. Our typical projects start around £3,000.' },
-  { q: 'How long will it take to build my website?', a: 'A standard business website usually takes 6-8 weeks from start to launch. E-commerce or custom web apps can take longer, depending on the requirements.' },
+  { q: 'How much does a new website cost?', a: 'Each project is different. The range is £300 - £1000+ depending on time, but please contact us for a detailed quote tailored to your specific needs.' },
+  { q: 'How long will it take to build my website?', a: 'The timeline for a website build can range from one to eight weeks. The exact duration depends on the project\'s complexity, features, and the content required.' },
   { q: 'Can you help with content and SEO?', a: 'Yes, we build all our websites with an SEO-friendly foundation. We also offer content strategy and ongoing SEO services as an additional package to help you rank higher.' },
-  { q: 'Will I be able to update the website myself?', a: 'Absolutely! We build most of our websites on user-friendly Content Management Systems (CMS) and provide you with training so you can easily update content, images, and blog posts.' },
 ];
 
 const tranquilSitesImages = [
