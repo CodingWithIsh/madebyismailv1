@@ -2,21 +2,24 @@
 import { NextResponse } from 'next/server';
 import sgMail from '@sendgrid/mail';
 import busboy from 'busboy';
-import type { Readable } from 'stream';
+import { Readable } from 'stream';
 
 // Helper to convert a Web Stream to a Node.js Readable stream
-async function* streamIterator(stream: ReadableStream<Uint8Array>) {
+function webStreamToNodeStream(stream: ReadableStream<Uint8Array>): Readable {
   const reader = stream.getReader();
-  try {
-    while (true) {
+  const nodeStream = new Readable({
+    async read() {
       const { done, value } = await reader.read();
-      if (done) return;
-      yield value;
+      if (done) {
+        this.push(null);
+      } else {
+        this.push(Buffer.from(value));
+      }
     }
-  } finally {
-    reader.releaseLock();
-  }
+  });
+  return nodeStream;
 }
+
 
 // Helper function to process the multipart form data
 async function parseFormData(request: Request): Promise<{ fields: { [key: string]: string }, file?: { content: Buffer, filename: string, contentType: string } }> {
@@ -55,12 +58,10 @@ async function parseFormData(request: Request): Promise<{ fields: { [key: string
 
     bb.on('error', reject);
     
-    // Correctly pipe the request body stream to busboy
     if (request.body) {
-      const readable = Readable.from(streamIterator(request.body));
-      readable.pipe(bb);
+        webStreamToNodeStream(request.body).pipe(bb);
     } else {
-      reject(new Error('Request body is null'));
+        reject(new Error('Request body is null'));
     }
   });
 }
