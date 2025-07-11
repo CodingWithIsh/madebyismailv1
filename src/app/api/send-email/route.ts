@@ -1,15 +1,7 @@
 
 import { NextResponse } from 'next/server';
 import sgMail from '@sendgrid/mail';
-import type { NextApiRequest, NextApiResponse } from 'next';
 import busboy from 'busboy';
-
-// This is required for busboy to work in Next.js Edge/Serverless Functions
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
 
 // Helper function to process the multipart form data
 async function parseFormData(request: Request): Promise<{ fields: { [key: string]: string }, file?: { content: Buffer, filename: string, contentType: string } }> {
@@ -56,14 +48,13 @@ async function parseFormData(request: Request): Promise<{ fields: { [key: string
           controller.close();
         },
       });
-      // @ts-ignore
+      // @ts-ignore - This works in Node.js environments for piping streams
       stream.pipe(bb);
     } else {
         reject(new Error('Request body is null'));
     }
   });
 }
-
 
 export async function POST(request: Request) {
   // Check if the API key is available in environment variables
