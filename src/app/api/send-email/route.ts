@@ -2,6 +2,21 @@
 import { NextResponse } from 'next/server';
 import sgMail from '@sendgrid/mail';
 import busboy from 'busboy';
+import type { Readable } from 'stream';
+
+// Helper to convert a Web Stream to a Node.js Readable stream
+async function* streamIterator(stream: ReadableStream<Uint8Array>) {
+  const reader = stream.getReader();
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) return;
+      yield value;
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
 
 // Helper function to process the multipart form data
 async function parseFormData(request: Request): Promise<{ fields: { [key: string]: string }, file?: { content: Buffer, filename: string, contentType: string } }> {
@@ -35,23 +50,12 @@ async function parseFormData(request: Request): Promise<{ fields: { [key: string
 
     bb.on('error', reject);
     
-    // Pipe the request body to busboy
+    // Correctly pipe the request body stream to busboy
     if (request.body) {
-      const reader = request.body.getReader();
-      const stream = new ReadableStream({
-        async start(controller) {
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            controller.enqueue(value);
-          }
-          controller.close();
-        },
-      });
-      // @ts-ignore - This works in Node.js environments for piping streams
-      stream.pipe(bb);
+      const readable = Readable.from(streamIterator(request.body));
+      readable.pipe(bb);
     } else {
-        reject(new Error('Request body is null'));
+      reject(new Error('Request body is null'));
     }
   });
 }
