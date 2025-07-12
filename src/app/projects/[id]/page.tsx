@@ -4,7 +4,7 @@ import type { Project } from '@/lib/types';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, ExternalLink, MessageCircle, DraftingCompass, Rocket } from 'lucide-react';
+import { ArrowLeft, ExternalLink, MessageCircle, DraftingCompass, Rocket, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -69,8 +69,8 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
         <div className="space-y-20 md:space-y-24 py-8">
           <section>
             <header className="text-center max-w-3xl mx-auto">
-              <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-primary">Project Case Study: The First Step Digital Initiative</h1>
-              <p className="text-xl text-muted-foreground">Building a Secure & Welcoming Digital Front Door for Therapists</p>
+              <h1 className="text-4xl md:text-5xl font-headline font-bold mb-4 text-primary">The First Step Session</h1>
+              <p className="text-xl text-muted-foreground">Co-create your brand blueprint and get a free demo site.</p>
             </header>
             <div className="mt-12">
               <Image
@@ -86,10 +86,18 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
           </section>
 
           <section className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">The Challenge: Bridging the Digital Gap for Practitioners</h2>
+            <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">A New Way to Build Your Online Presence</h2>
             <p className="text-muted-foreground leading-relaxed">
-              Many of the UK's most skilled and compassionate therapists are dedicated to their clients' well-being, but their online presence doesn't reflect their expertise. A missing or outdated website can be a significant barrier for potential clients who are taking the brave first step of seeking help. They are looking for a digital space that feels as safe, professional, and trustworthy as the therapy room itself.
+              We've transformed the traditional web design process into an interactive, co-creative experience. Our "First Step Session" is a guided journey where you'll use our Brand Clarity AI to define your unique brand identity—from colors and fonts to your core message. Once you've created your brand kit, we'll use it to build you a free, no-obligation demo homepage. It's the perfect way to see your vision come to life before committing.
             </p>
+            <div className="mt-8">
+              <a href="https://studio--brand-clarity-ai-quezk.us-central1.hosted.app/" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                  <Sparkles className="mr-2" />
+                  Start Your Free Demo Session
+                </Button>
+              </a>
+            </div>
           </section>
 
           <section className="max-w-3xl mx-auto text-center">
