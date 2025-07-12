@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
               We've transformed the traditional web design process into an interactive, co-creative experience. Our "First Step Session" is a guided journey where you'll use our Brand Clarity AI to define your unique brand identity—from colors and fonts to your core message. Once you've created your brand kit, we'll use it to build you a free, no-obligation demo homepage. It's the perfect way to see your vision come to life before committing.
             </p>
             <div className="mt-8">
-              <a href="https://studio--brand-clarity-ai-quezk.us-central1.hosted.app/" target="_blank" rel="noopener noreferrer">
+              <a href="https://brandkit.madebyismail.com" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
                   <Sparkles className="mr-2" />
                   Start Your Free Demo Session
