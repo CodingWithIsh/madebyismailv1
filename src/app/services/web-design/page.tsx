@@ -127,9 +127,9 @@ export default function WebDesignPage() {
                   <CarouselNext className="right-4" />
                 </Carousel>
                 <p className="text-muted-foreground mb-6 leading-relaxed">
-                  This website for an individual practitioner focuses on creating a personal and welcoming online presence. The design highlights the therapist's unique approach and specialisms, making it easy for potential clients to connect and book a session.
+                  This website for an individual practitioner establishes a warm, professional, and trustworthy digital presence. The design uses a calming color scheme and a clean, user-friendly layout to make potential clients feel welcome and understood, highlighting the therapist's specialisms and making it easy to book a consultation.
                 </p>
-                <a href="#" target="_blank" rel="noopener noreferrer">
+                <a href="https://template.madebyismail.com" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
                     View Live Demo <ExternalLink className="ml-2 h-4 w-4" />
                   </Button>
