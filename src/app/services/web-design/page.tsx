@@ -52,11 +52,11 @@ const tranquilSitesImages = [
 ];
 
 const individualTherapistImages = [
-    { src: 'https://placehold.co/1200x800.png', alt: 'Individual therapist website homepage', hint: 'professional therapist website' },
-    { src: 'https://placehold.co/1200x800.png', alt: 'Specialisms section on therapist website', hint: 'therapy specialism icons' },
-    { src: 'https://placehold.co/1200x800.png', alt: 'About the therapist section', hint: 'therapist personal photo' },
-    { src: 'https://placehold.co/1200x800.png', alt: 'Mobile responsive view of the website', hint: 'responsive design' },
-    { src: 'https://placehold.co/1200x800.png', alt: 'Booking appointment call to action', hint: 'online booking' },
+    { src: '/Ben/1.png', alt: 'Individual therapist website homepage', hint: 'professional therapist website' },
+    { src: '/Ben/2.png', alt: 'Specialisms section on therapist website', hint: 'therapy specialism icons' },
+    { src: '/Ben/3.png', alt: 'About the therapist section', hint: 'therapist personal photo' },
+    { src: '/Ben/4.png', alt: 'Mobile responsive view of the website', hint: 'responsive design' },
+    { src: '/Ben/5.png', alt: 'Booking appointment call to action', hint: 'online booking' },
 ];
 
 export default function WebDesignPage() {
