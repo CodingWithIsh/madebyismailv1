@@ -1,29 +1,50 @@
 
+'use client';
+
 import { getProjectById, projects as staticProjectsList } from '@/lib/projects';
 import type { Project } from '@/lib/types';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, ExternalLink, MessageCircle, DraftingCompass, Rocket, Sparkles } from 'lucide-react';
+import { ArrowLeft, ExternalLink, MessageCircle, DraftingCompass, Rocket, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import ProjectGalleryClient from '@/components/sections/ProjectGalleryClient';
+import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
-interface ProjectPageParams {
-  id: string;
-}
+const liveDemos = [
+  {
+    title: 'Live Project Demo: Tranquil Sites',
+    description: 'Take a look at a live website built for a therapy practice. This demo showcases a clean, calming design focused on user trust, clear navigation, and a professional aesthetic.',
+    imageUrl: '/Tranquil/1.png',
+    imageAlt: 'Tranquil Sites live demo preview',
+    imageHint: 'calm website design',
+    liveUrl: 'https://studio--tranquil-sites.us-central1.hosted.app/fees',
+  },
+  {
+    title: 'Live Project Demo: Individual Therapist',
+    description: 'This website for an individual practitioner establishes a warm, professional, and trustworthy digital presence, making it easy to book a consultation.',
+    imageUrl: '/Ben/1.png',
+    imageAlt: 'Individual therapist website live demo preview',
+    imageHint: 'professional therapist website',
+    liveUrl: 'https://template.madebyismail.com',
+  },
+];
 
-export async function generateStaticParams() {
-  return staticProjectsList.map((project) => ({
-    id: project.id,
-  }));
-}
 
-export default async function ProjectPage({ params }: { params: ProjectPageParams }) {
-  const { id } = params;
-  const project = await (async () => getProjectById(id))();
+const ProjectPageClient = ({ project }: { project: Project | undefined }) => {
+  const [currentDemoIndex, setCurrentDemoIndex] = useState(0);
 
+  const nextDemo = () => {
+    setCurrentDemoIndex((prevIndex) => (prevIndex + 1) % liveDemos.length);
+  };
+
+  const prevDemo = () => {
+    setCurrentDemoIndex((prevIndex) => (prevIndex - 1 + liveDemos.length) % liveDemos.length);
+  };
+  
   if (!project) {
     return (
       <div className="text-center py-10">
@@ -131,35 +152,55 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
           </section>
 
           {/* Live Project Demo Section */}
-          <section className="bg-card border border-border rounded-lg p-8 md:p-12">
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-              <div className="relative aspect-video rounded-md overflow-hidden shadow-lg">
-                <Image
-                  src="/Tranquil/1.png"
-                  alt="Tranquil Sites live demo preview"
-                  fill
-                  className="object-cover"
-                  data-ai-hint="calm website design"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <div className="flex flex-col justify-center">
-                <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">Live Project Demo: Tranquil Sites</h2>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
-                  Take a look at a live website built for a therapy practice. This demo showcases a clean, calming design focused on user trust, clear navigation, and a professional aesthetic.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <a href="https://studio--tranquil-sites.us-central1.hosted.app/fees" target="_blank" rel="noopener noreferrer">
-                     <Button size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
-                       View Live Demo
-                       <ExternalLink className="ml-2" />
-                     </Button>
-                  </a>
-                  <Link href="/services/web-design">
-                    <Button size="lg" variant="outline" className="w-full sm:w-auto">See Web Design Services</Button>
-                  </Link>
+          <section className="bg-card border border-border rounded-lg p-8 md:p-12 relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentDemoIndex}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -50 }}
+                transition={{ duration: 0.3 }}
+                className="grid md:grid-cols-2 gap-8 md:gap-12 items-center"
+              >
+                <div className="relative aspect-video rounded-md overflow-hidden shadow-lg">
+                  <Image
+                    src={liveDemos[currentDemoIndex].imageUrl}
+                    alt={liveDemos[currentDemoIndex].imageAlt}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={liveDemos[currentDemoIndex].imageHint}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
                 </div>
-              </div>
+                <div className="flex flex-col justify-center">
+                  <h2 className="text-3xl font-headline font-semibold mb-4 text-primary">{liveDemos[currentDemoIndex].title}</h2>
+                  <p className="text-muted-foreground mb-8 leading-relaxed">
+                    {liveDemos[currentDemoIndex].description}
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <a href={liveDemos[currentDemoIndex].liveUrl} target="_blank" rel="noopener noreferrer">
+                       <Button size="lg" className="w-full sm:w-auto bg-accent text-accent-foreground hover:bg-accent/90">
+                         View Live Demo
+                         <ExternalLink className="ml-2" />
+                       </Button>
+                    </a>
+                    <Link href="/services/web-design">
+                      <Button size="lg" variant="outline" className="w-full sm:w-auto">See Web Design Services</Button>
+                    </Link>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+            
+            <div className="absolute inset-y-0 left-2 md:left-4 flex items-center z-10">
+              <Button variant="ghost" size="icon" onClick={prevDemo} className="rounded-full bg-black/30 hover:bg-black/50 text-white">
+                <ChevronLeft />
+              </Button>
+            </div>
+            <div className="absolute inset-y-0 right-2 md:right-4 flex items-center z-10">
+              <Button variant="ghost" size="icon" onClick={nextDemo} className="rounded-full bg-black/30 hover:bg-black/50 text-white">
+                <ChevronRight />
+              </Button>
             </div>
           </section>
 
@@ -273,4 +314,31 @@ export default async function ProjectPage({ params }: { params: ProjectPageParam
       </article>
     </div>
   );
+}
+
+// New Main Component to handle data fetching
+interface ProjectPageParams {
+  id: string;
+}
+
+export default function ProjectPage({ params }: { params: ProjectPageParams }) {
+  const [project, setProject] = useState<Project | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchProject = async () => {
+      const foundProject = await getProjectById(params.id);
+      setProject(foundProject);
+    };
+    fetchProject();
+  }, [params.id]);
+
+  return <ProjectPageClient project={project} />;
+}
+
+
+// This function should remain for static generation if you use it.
+export async function generateStaticParams() {
+  return staticProjectsList.map((project) => ({
+    id: project.id,
+  }));
 }
