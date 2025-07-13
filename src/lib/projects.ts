@@ -6,7 +6,7 @@ export const projects: Project[] = [
     id: 'first-step-session',
     title: 'The First Step Session',
     type: 'Branding & Web Design',
-    shortDescription: 'A co-creative session where you\'ll use our interactive form to build your brand blueprint. Together, we\'ll define your colors, fonts, and message. Once complete, your brand kit is sent to us, and we\'ll create a free, no-obligation demo homepage to bring your vision to life.',
+    shortDescription: 'A co-creative session specifically for therapists and counsellors. You\'ll use our interactive form to build your brand blueprint, and together, we\'ll define your colors, fonts, and message. Once complete, your brand kit is sent to us, and we\'ll create a free, no-obligation demo homepage to bring your vision to life.',
     imageUrl: '/brandkit.png',
     imageAlt: 'The Brand Clarity AI tool interface showing brand kit creation',
     aiHint: 'ai branding tool',
