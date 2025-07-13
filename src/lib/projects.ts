@@ -6,11 +6,11 @@ export const projects: Project[] = [
     id: 'first-step-session',
     title: 'The First Step Session',
     type: 'Branding & Web Design',
-    shortDescription: 'An interactive, AI-powered session to co-create your brand blueprint. Define your colors, fonts, and message, and receive a free, no-obligation demo homepage to see your vision come to life.',
+    shortDescription: 'A co-creative session where you\'ll use our interactive form to build your brand blueprint. Together, we\'ll define your colors, fonts, and message. Once complete, your brand kit is sent to us, and we\'ll create a free, no-obligation demo homepage to bring your vision to life.',
     imageUrl: '/brandkit.png',
     imageAlt: 'The Brand Clarity AI tool interface showing brand kit creation',
     aiHint: 'ai branding tool',
-    keywords: ['AI', 'branding', 'web design', 'co-creation', 'brand kit', 'therapists', 'free demo'],
+    keywords: ['branding', 'web design', 'co-creation', 'interactive form', 'brand kit', 'therapists', 'free demo'],
     externalUrl: 'https://brandkit.madebyismail.com/',
     caseStudy: {
       problem: 'Potential clients, especially those in service-based industries like therapy, often struggle to articulate their brand vision. This uncertainty can make committing to a full web design project feel daunting and risky.',
