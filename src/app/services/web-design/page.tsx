@@ -51,6 +51,14 @@ const tranquilSitesImages = [
     { src: '/Tranquil/5.png', alt: 'Tranquil Sites secure contact form', hint: 'secure contact form' },
 ];
 
+const individualTherapistImages = [
+    { src: 'https://placehold.co/1200x800.png', alt: 'Individual therapist website homepage', hint: 'professional therapist website' },
+    { src: 'https://placehold.co/1200x800.png', alt: 'Specialisms section on therapist website', hint: 'therapy specialism icons' },
+    { src: 'https://placehold.co/1200x800.png', alt: 'About the therapist section', hint: 'therapist personal photo' },
+    { src: 'https://placehold.co/1200x800.png', alt: 'Mobile responsive view of the website', hint: 'responsive design' },
+    { src: 'https://placehold.co/1200x800.png', alt: 'Booking appointment call to action', hint: 'online booking' },
+];
+
 export default function WebDesignPage() {
   return (
     <div className="space-y-20 md:space-y-32 py-12">
@@ -69,7 +77,7 @@ export default function WebDesignPage() {
         <Tabs defaultValue="tranquil-sites" className="w-full max-w-4xl mx-auto">
           <TabsList className="grid w-full grid-cols-1 md:grid-cols-4 h-auto">
             <TabsTrigger value="tranquil-sites">Tranquil Sites</TabsTrigger>
-            <TabsTrigger value="project-2">Project Two (Coming Soon)</TabsTrigger>
+            <TabsTrigger value="project-2">Individual Therapist</TabsTrigger>
             <TabsTrigger value="project-3">Project Three (Coming Soon)</TabsTrigger>
             <TabsTrigger value="project-4">Project Four (Coming Soon)</TabsTrigger>
           </TabsList>
@@ -102,7 +110,35 @@ export default function WebDesignPage() {
             </Card>
           </TabsContent>
           
-          {['project-2', 'project-3', 'project-4'].map(tab => (
+          <TabsContent value="project-2" className="mt-8">
+            <Card className="border-border bg-card overflow-hidden">
+              <CardContent className="p-6">
+                <Carousel className="w-full rounded-lg mb-6 border border-border">
+                  <CarouselContent>
+                    {individualTherapistImages.map((image, index) => (
+                      <CarouselItem key={index}>
+                        <div className="aspect-video relative">
+                          <Image src={image.src} fill alt={image.alt} className="object-cover" data-ai-hint={image.hint} />
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious className="left-4" />
+                  <CarouselNext className="right-4" />
+                </Carousel>
+                <p className="text-muted-foreground mb-6 leading-relaxed">
+                  This website for an individual practitioner focuses on creating a personal and welcoming online presence. The design highlights the therapist's unique approach and specialisms, making it easy for potential clients to connect and book a session.
+                </p>
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                    View Live Demo <ExternalLink className="ml-2 h-4 w-4" />
+                  </Button>
+                </a>
+              </CardContent>
+            </Card>
+          </TabsContent>
+          
+          {['project-3', 'project-4'].map(tab => (
             <TabsContent key={tab} value={tab} className="mt-8">
               <Card className="border-border bg-card">
                 <CardContent className="p-16 flex flex-col items-center justify-center text-center min-h-[400px]">
