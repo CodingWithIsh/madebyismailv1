@@ -3,6 +3,33 @@ import type { Project } from './types';
 
 export const projects: Project[] = [
   {
+    id: 'first-step-session',
+    title: 'The First Step Session',
+    type: 'Branding & Web Design',
+    shortDescription: 'An interactive, AI-powered session to co-create your brand blueprint. Define your colors, fonts, and message, and receive a free, no-obligation demo homepage to see your vision come to life.',
+    imageUrl: 'https://placehold.co/800x600/1a1a1a/ffffff?text=Brand+Clarity+AI',
+    imageAlt: 'The Brand Clarity AI tool interface showing brand kit creation',
+    aiHint: 'ai branding tool',
+    keywords: ['AI', 'branding', 'web design', 'co-creation', 'brand kit', 'therapists', 'free demo'],
+    externalUrl: 'https://brandkit.madebyismail.com/',
+    caseStudy: {
+      problem: 'Potential clients, especially those in service-based industries like therapy, often struggle to articulate their brand vision. This uncertainty can make committing to a full web design project feel daunting and risky.',
+      solution: 'The First Step Session is an interactive, AI-powered tool that empowers clients to co-create their brand blueprint. By answering a series of guided questions, users define their brand identity, including colors, typography, and core messaging. The tool then generates a comprehensive brand kit and a free, no-obligation demo homepage, providing a tangible preview of their future website. This de-risks the process and ensures the final product is perfectly aligned with their vision.',
+      process: [
+        'User accesses the Brand Clarity AI tool via the website.',
+        'The user is guided through an interactive questionnaire about their practice, values, and aesthetic preferences.',
+        'The AI analyzes the input and suggests a complete brand identity: color palettes, font pairings, and messaging tone.',
+        'The user can customize and finalize their brand kit.',
+        'Based on the final brand kit, a free demo homepage is instantly generated for the user to review.',
+        'The user can then choose to move forward with a full website build, with the brand foundation already established.'
+      ],
+      impact: 'This tool transforms the client onboarding process from a passive consultation into an active, creative partnership. It empowers clients, builds confidence, and provides immense value upfront, leading to higher-quality leads and projects that are perfectly aligned from the very beginning.',
+      images: [
+         { url: 'https://placehold.co/800x600.png', alt: 'AI tool interface', hint: 'ai interface' },
+      ]
+    }
+  },
+  {
     id: 'calm-london-branding',
     title: 'Calm London',
     type: 'Branding',

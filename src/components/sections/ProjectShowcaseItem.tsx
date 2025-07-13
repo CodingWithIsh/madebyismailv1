@@ -60,12 +60,15 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     isExternalLink = false;
     ActualLinkComponent = Link;
   } else {
-    // Default behavior for other projects
+    // Default behavior for other projects, including first-step-session
     isExternalLink = !!project.externalUrl;
     actualHref = project.externalUrl || `/projects/${project.id}`;
     ActualLinkComponent = isExternalLink ? 'a' : Link;
     if (isExternalLink) {
-      linkText = "Visit Website";
+      linkText = "Start Session"; // Customized text for the new project
+      if (project.id !== 'first-step-session') {
+        linkText = "Visit Website";
+      }
       LinkIconComponent = ExternalLinkIcon;
     } else {
       linkText = "Learn more";
@@ -91,14 +94,14 @@ export default function ProjectShowcaseItem({ project, index }: ProjectShowcaseI
     <article>
       <div className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${isReversed ? 'md:flex-row-reverse' : ''}`}>
         <div className="md:w-1/2 w-full">
-          {project.id === 'first-step-digital' || project.id === 'calm-london-branding' ? (
-            <Link href={actualHref} className={imageContainerClasses}>
+          {isExternalLink ? (
+             <a href={actualHref} target="_blank" rel="noopener noreferrer" className={imageContainerClasses}>
+               {projectImageElement}
+             </a>
+          ) : (
+             <Link href={actualHref} className={imageContainerClasses}>
               {projectImageElement}
             </Link>
-          ) : (
-            <div className={imageContainerClasses}>
-              {projectImageElement}
-            </div>
           )}
         </div>
         <div className="md:w-1/2 w-full md:px-4">

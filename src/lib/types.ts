@@ -1,3 +1,4 @@
+
 export type CaseStudy = {
   problem: string;
   solution: string;
@@ -9,7 +10,7 @@ export type CaseStudy = {
 export type Project = {
   id: string;
   title: string;
-  type: 'Website Design' | 'Branding';
+  type: 'Website Design' | 'Branding' | 'Branding & Web Design';
   shortDescription: string;
   imageUrl: string;
   imageAlt: string;
