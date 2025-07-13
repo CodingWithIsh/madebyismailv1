@@ -7,7 +7,7 @@ export const projects: Project[] = [
     title: 'The First Step Session',
     type: 'Branding & Web Design',
     shortDescription: 'An interactive, AI-powered session to co-create your brand blueprint. Define your colors, fonts, and message, and receive a free, no-obligation demo homepage to see your vision come to life.',
-    imageUrl: 'https://placehold.co/800x600/1a1a1a/ffffff?text=Brand+Clarity+AI',
+    imageUrl: '/brandkit.png',
     imageAlt: 'The Brand Clarity AI tool interface showing brand kit creation',
     aiHint: 'ai branding tool',
     keywords: ['AI', 'branding', 'web design', 'co-creation', 'brand kit', 'therapists', 'free demo'],
@@ -20,7 +20,7 @@ export const projects: Project[] = [
         'The user is guided through an interactive questionnaire about their practice, values, and aesthetic preferences.',
         'The AI analyzes the input and suggests a complete brand identity: color palettes, font pairings, and messaging tone.',
         'The user can customize and finalize their brand kit.',
-        'Based on the final brand kit, a free demo homepage is instantly generated for the user to review.',
+        'Based on a final brand kit, a free demo homepage is instantly generated for the user to review.',
         'The user can then choose to move forward with a full website build, with the brand foundation already established.'
       ],
       impact: 'This tool transforms the client onboarding process from a passive consultation into an active, creative partnership. It empowers clients, builds confidence, and provides immense value upfront, leading to higher-quality leads and projects that are perfectly aligned from the very beginning.',
